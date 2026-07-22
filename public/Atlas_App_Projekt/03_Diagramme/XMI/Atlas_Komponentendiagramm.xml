@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Claude Code" exporterVersion="1.0"/>
+  <uml:Model xmi:type="uml:Model" name="Atlas_Komponenten_Model" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_ROOT" name="Atlas Komponenten-Architektur">
+
+      <!-- ===== Frontend Layer ===== -->
+      <packagedElement xmi:type="uml:Package" xmi:id="PKG_FE" name="Frontend (React Native / Flutter)">
+        <packagedElement xmi:type="uml:Component" xmi:id="COMP_NAV" name="TabNavigator"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="COMP_TAB1" name="AtlasCoachScreen"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="COMP_TAB2" name="UebungsDatenbankScreen"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="COMP_TAB3" name="WissensArchivScreen"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="COMP_LOG" name="TrainingsLogbuch"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="COMP_CHAT" name="ChatInterface"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="COMP_VIDEO" name="VideoCapture_Player"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="COMP_PLAN" name="PlanBuilder"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="COMP_DASH" name="Dashboard_Charts"/>
+      </packagedElement>
+
+      <!-- ===== API Layer ===== -->
+      <packagedElement xmi:type="uml:Package" xmi:id="PKG_API" name="Backend API (FastAPI / Node.js)">
+        <packagedElement xmi:type="uml:Component" xmi:id="COMP_AUTH" name="AuthService"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="COMP_PLAN_API" name="PlanAPI"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="COMP_LOG_API" name="LogbuchAPI"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="COMP_UEB_API" name="UebungsAPI"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="COMP_WISSEN_API" name="WissensAPI"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="COMP_FORM_API" name="FormAnalyseAPI"/>
+      </packagedElement>
+
+      <!-- ===== KI Layer ===== -->
+      <packagedElement xmi:type="uml:Package" xmi:id="PKG_KI" name="KI Services">
+        <packagedElement xmi:type="uml:Component" xmi:id="COMP_CLAUDE" name="Claude_API"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="COMP_VISION" name="Vision_AI_MediaPipe"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="COMP_EMBED" name="EmbeddingService"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="COMP_THUMB" name="ThumbnailExtractor"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="COMP_AUTODESC" name="AutoBeschreibungGenerator"/>
+      </packagedElement>
+
+      <!-- ===== Data Layer ===== -->
+      <packagedElement xmi:type="uml:Package" xmi:id="PKG_DATA" name="Datenschicht">
+        <packagedElement xmi:type="uml:Component" xmi:id="COMP_PG" name="PostgreSQL_Supabase"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="COMP_PGVEC" name="pgvector_Extension"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="COMP_STORAGE" name="ObjectStorage"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="COMP_CACHE" name="Redis_Cache"/>
+      </packagedElement>
+
+      <!-- ===== Externe Services ===== -->
+      <packagedElement xmi:type="uml:Package" xmi:id="PKG_EXT" name="Externe Services">
+        <packagedElement xmi:type="uml:Component" xmi:id="COMP_YT" name="YouTube_oEmbed"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="COMP_IG" name="Instagram_oEmbed"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="COMP_PUSH" name="Push_FCM_APNS"/>
+      </packagedElement>
+
+      <!-- ===== Dependencies (Frontend -> API) ===== -->
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_01" client="COMP_TAB1" supplier="COMP_PLAN_API" name="HTTPS"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_02" client="COMP_TAB1" supplier="COMP_FORM_API" name="HTTPS"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_03" client="COMP_TAB2" supplier="COMP_UEB_API" name="HTTPS"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_04" client="COMP_TAB3" supplier="COMP_WISSEN_API" name="HTTPS"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_05" client="COMP_LOG" supplier="COMP_LOG_API" name="HTTPS"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_06" client="COMP_CHAT" supplier="COMP_FORM_API" name="HTTPS"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_07" client="COMP_NAV" supplier="COMP_AUTH" name="JWT"/>
+
+      <!-- ===== Dependencies (API -> KI) ===== -->
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_10" client="COMP_FORM_API" supplier="COMP_VISION" name="gRPC"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_11" client="COMP_FORM_API" supplier="COMP_CLAUDE" name="HTTPS"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_12" client="COMP_WISSEN_API" supplier="COMP_EMBED" name="gRPC"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_13" client="COMP_UEB_API" supplier="COMP_THUMB" name="HTTP"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_14" client="COMP_UEB_API" supplier="COMP_AUTODESC" name="HTTP"/>
+
+      <!-- ===== Dependencies (API -> Data) ===== -->
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_20" client="COMP_PLAN_API" supplier="COMP_PG" name="SQL"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_21" client="COMP_LOG_API" supplier="COMP_PG" name="SQL"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_22" client="COMP_UEB_API" supplier="COMP_PG" name="SQL"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_23" client="COMP_WISSEN_API" supplier="COMP_PGVEC" name="SQL"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_24" client="COMP_FORM_API" supplier="COMP_STORAGE" name="S3"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_25" client="COMP_AUTH" supplier="COMP_CACHE" name="Redis"/>
+
+      <!-- ===== Dependencies (KI -> Externe / Data) ===== -->
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_30" client="COMP_THUMB" supplier="COMP_YT" name="HTTPS"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_31" client="COMP_THUMB" supplier="COMP_IG" name="HTTPS"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_32" client="COMP_EMBED" supplier="COMP_PGVEC" name="SQL"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_33" client="COMP_LOG_API" supplier="COMP_PUSH" name="Push"/>
+
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <diagrams>
+      <diagram xmi:id="DGM_COMP" diagramType="Component">
+        <model package="PKG_ROOT" owner="PKG_ROOT"/>
+        <properties name="Atlas Komponentendiagramm" type="Component"/>
+      </diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>

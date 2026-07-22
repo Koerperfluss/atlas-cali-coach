@@ -1,0 +1,11 @@
+Klasse,Attribute,Methoden,Beschreibung
+SessionManager,"current_session_id, current_plan_id, active_set_index, logbook_context","start_session, log_set, advance_to_next_set, end_session, handle_kill_switch","Zentrale Runtime, orchestriert ZNS + SSC + Logbook"
+ZNSManager,"window_hours (72), fatigue_threshold, recovery_score","compute_fatigue, evaluate_kill_switch, update_recovery_score","Neural-Fatigue + Kill-Switch-Trigger"
+SSCEngine,"prilepin_table, tut_targets","compute_tut_per_set, compute_prilepin_optimal, recommend_pause_duration","TUT + Prilepin-Analyse fuer Volumen/Pause"
+VisionInterface,"active_recording_id, pose_keypoints","capture_video, upload_to_storage, trigger_analysis","Video-Capture + Upload an Backend"
+AtlasAICoach,"model, system_prompt, conversation_history, rag_context_window","chat, generate_plan, analyze_form_feedback, recommend_adaptation, weak_link_analysis","Claude-LLM Orchestrator inkl RAG"
+ProfileManager,"user_id, ziel, level, frequency, equipment, injuries","onboard, update_metrics","User-Profil + Onboarding-Metriken"
+LogbookContext,"session_id, entries","add_entry, get_pain_history","Set-State-Sync Container"
+ExerciseDB,"exercises, biomech_tags","find_by_tag, get_progressions","Uebungen + Biomechanik-Tags"
+ATLASKnowledgeBase,"snippets, embeddings","semantic_search, ingest_pdf, get_form_triggers","Wissensgraph mit pgvector"
+KillSwitch,"active, triggered_at, reason","trigger, emit_stop_alert, reset","Stop-Alert Emitter bei ZNS-Ueberlastung"

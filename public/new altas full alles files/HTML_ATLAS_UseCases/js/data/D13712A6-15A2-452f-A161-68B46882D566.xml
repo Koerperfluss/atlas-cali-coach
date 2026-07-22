@@ -1,0 +1,6 @@
+tocTab[tocTab.length] = new Array("0.1.1:1", "", "Adaptive Empfehlung erhalten", "EARoot/EA1/EA1/EA15.html", "7.png", "E135", "0", "", "UseCase0","{967CC245-9435-4b9a-A7FC-EE771BB7FE5B}");
+tocTab[tocTab.length] = new Array("0.1.1:2", "", "Coaching-Frage stellen", "EARoot/EA1/EA1/EA16.html", "7.png", "E134", "0", "", "UseCase0","{DBA03983-691B-4c45-8F61-30F6CFA22C9E}");
+tocTab[tocTab.length] = new Array("0.1.1:3", "", "Individualisierten Plan generieren", "EARoot/EA1/EA1/EA17.html", "7.png", "E133", "0", "", "UseCase0","{7BFF41CC-693F-4b52-9B6F-515DF7C66EAF}");
+tocTab[tocTab.length] = new Array("0.1.1:4", "", "Onboarding durchfuehren", "EARoot/EA1/EA1/EA18.html", "7.png", "E132", "0", "", "UseCase0","{CACB4453-DE23-419e-A386-11EC8754605E}");
+tocTab[tocTab.length] = new Array("0.1.1:5", "", "WeakLink-Analyse einsehen", "EARoot/EA1/EA1/EA19.html", "7.png", "E136", "0", "", "UseCase0","{559C39BC-8B66-4e26-8565-D25649E2F12D}");
+tocTab[tocTab.length] = new Array("0.1.1:6", "", "ZNS-Recovery-Status anzeigen", "EARoot/EA1/EA1/EA20.html", "7.png", "E137", "0", "", "UseCase0","{86C9C6B3-418F-4efd-8976-B84F87F0230B}");

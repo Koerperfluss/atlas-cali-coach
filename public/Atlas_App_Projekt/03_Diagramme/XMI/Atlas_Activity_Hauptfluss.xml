@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Claude Code" exporterVersion="1.0"/>
+  <uml:Model xmi:type="uml:Model" name="Atlas_Activity_Model" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_ACT" name="Atlas Programmablauf">
+
+      <packagedElement xmi:type="uml:Activity" xmi:id="ACT_MAIN" name="Hauptfluss_Training_Session">
+
+        <!-- Partitions (Swimlanes) -->
+        <group xmi:type="uml:ActivityPartition" xmi:id="PART_USER" name="Athlet"/>
+        <group xmi:type="uml:ActivityPartition" xmi:id="PART_APP" name="Atlas App"/>
+        <group xmi:type="uml:ActivityPartition" xmi:id="PART_KI" name="Atlas KI"/>
+
+        <!-- Initial Node -->
+        <node xmi:type="uml:InitialNode" xmi:id="PS_START" name="Start"/>
+
+        <!-- Common -->
+        <node xmi:type="uml:OpaqueAction" xmi:id="AS_001" name="App oeffnen und einloggen" inPartition="PART_USER"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="AS_002" name="Dashboard anzeigen" inPartition="PART_APP"/>
+        <node xmi:type="uml:DecisionNode" xmi:id="DEC_001" name="Aktion waehlen"/>
+
+        <!-- Pfad A: Training -->
+        <node xmi:type="uml:OpaqueAction" xmi:id="AS_100" name="Trainingsplan laden" inPartition="PART_APP"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="AS_101" name="Erste Uebung anzeigen" inPartition="PART_APP"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="AS_102" name="Set ausfuehren" inPartition="PART_USER"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="AS_103" name="Reps/Haltezeit/RPE eingeben" inPartition="PART_USER"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="AS_104" name="Set im Logbuch speichern" inPartition="PART_APP"/>
+        <node xmi:type="uml:DecisionNode" xmi:id="DEC_002" name="Weitere Sets?"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="AS_105" name="Naechstes Set vorbereiten" inPartition="PART_APP"/>
+        <node xmi:type="uml:DecisionNode" xmi:id="DEC_003" name="Weitere Uebungen?"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="AS_106" name="Naechste Uebung laden" inPartition="PART_APP"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="AS_107" name="Training abschliessen" inPartition="PART_USER"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="AS_108" name="Session-Zusammenfassung berechnen" inPartition="PART_APP"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="AS_109" name="Progressive Overload analysieren" inPartition="PART_KI"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="AS_110" name="Feedback anzeigen" inPartition="PART_APP"/>
+
+        <!-- Pfad B: Form-Check -->
+        <node xmi:type="uml:OpaqueAction" xmi:id="AS_200" name="Video aufnehmen/hochladen" inPartition="PART_USER"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="AS_201" name="Uebung waehlen" inPartition="PART_USER"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="AS_202" name="Pose Estimation" inPartition="PART_KI"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="AS_203" name="Symmetrie + Form-Score" inPartition="PART_KI"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="AS_204" name="Annotiertes Video anzeigen" inPartition="PART_APP"/>
+
+        <!-- Pfad C: Uebungs-DB -->
+        <node xmi:type="uml:OpaqueAction" xmi:id="AS_300" name="Link einfuegen" inPartition="PART_USER"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="AS_301" name="Thumbnail extrahieren" inPartition="PART_APP"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="AS_302" name="Auto-Beschreibung generieren" inPartition="PART_KI"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="AS_303" name="Kategorisieren + speichern" inPartition="PART_USER"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="AS_304" name="Progressionen verknuepfen" inPartition="PART_USER"/>
+
+        <!-- Pfad D: Chat -->
+        <node xmi:type="uml:OpaqueAction" xmi:id="AS_400" name="Coaching-Frage eingeben" inPartition="PART_USER"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="AS_401" name="RAG-Kontext laden" inPartition="PART_KI"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="AS_402" name="Coaching-Antwort generieren" inPartition="PART_KI"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="AS_403" name="Antwort + Quellen anzeigen" inPartition="PART_APP"/>
+
+        <!-- Final -->
+        <node xmi:type="uml:ActivityFinalNode" xmi:id="FS_END" name="Ende"/>
+
+        <!-- Control Flows -->
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_00" source="PS_START" target="AS_001"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_01" source="AS_001" target="AS_002"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_02" source="AS_002" target="DEC_001"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_10" source="DEC_001" target="AS_100" name="Training starten"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_20" source="DEC_001" target="AS_200" name="Form-Check"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_30" source="DEC_001" target="AS_300" name="Uebung hinzufuegen"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_40" source="DEC_001" target="AS_400" name="KI fragen"/>
+
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_11" source="AS_100" target="AS_101"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_12" source="AS_101" target="AS_102"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_13" source="AS_102" target="AS_103"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_14" source="AS_103" target="AS_104"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_15" source="AS_104" target="DEC_002"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_16" source="DEC_002" target="AS_105" name="Ja"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_17" source="AS_105" target="AS_102"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_18" source="DEC_002" target="DEC_003" name="Nein"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_19" source="DEC_003" target="AS_106" name="Ja"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_1A" source="AS_106" target="AS_101"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_1B" source="DEC_003" target="AS_107" name="Nein"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_1C" source="AS_107" target="AS_108"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_1D" source="AS_108" target="AS_109"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_1E" source="AS_109" target="AS_110"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_1F" source="AS_110" target="FS_END"/>
+
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_21" source="AS_200" target="AS_201"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_22" source="AS_201" target="AS_202"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_23" source="AS_202" target="AS_203"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_24" source="AS_203" target="AS_204"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_25" source="AS_204" target="FS_END"/>
+
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_31" source="AS_300" target="AS_301"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_32" source="AS_301" target="AS_302"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_33" source="AS_302" target="AS_303"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_34" source="AS_303" target="AS_304"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_35" source="AS_304" target="FS_END"/>
+
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_41" source="AS_400" target="AS_401"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_42" source="AS_401" target="AS_402"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_43" source="AS_402" target="AS_403"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="T_44" source="AS_403" target="FS_END"/>
+
+      </packagedElement>
+
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <diagrams>
+      <diagram xmi:id="DGM_ACT" diagramType="Activity">
+        <model package="PKG_ACT" owner="ACT_MAIN"/>
+        <properties name="Atlas Programmablaufdiagramm" type="Activity"/>
+      </diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>

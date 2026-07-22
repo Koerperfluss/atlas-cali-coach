@@ -1,0 +1,191 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>BPMN_Phase1</title>
+<link href="css/ea.css" rel="stylesheet" type="text/css" />
+<script>
+const guid_look = new Map([['02EE92CE-669A-4A04-BD27-1D30D8BF9F67', 'EA1.html'],
+['07124999-6E3B-4010-9D97-3C799B6FE8CC', 'EA2.html'],
+['0AB8CC15-4A11-4F59-956A-9F9670D1ACE6', 'EA1/EA3.html'],
+['07124999-6E3B-4010-9D97-3C799B6FE8CC', 'EA1/EA5.html'],
+['3DF30B95-D1A6-4FE3-8F57-0CEB628D727B', 'EA1/EA6.html'],
+['1C151986-151B-4714-B55B-BDCA107B5DAB', 'EA1/EA7.html'],
+['780C5721-A425-4B77-B33D-15CE92E1CC2D', 'EA1/EA8.html'],
+['F58C8E24-D640-4627-A881-EF40865F899B', 'EA1/EA9.html'],
+['178792AF-336C-49BC-8848-185A36A0C55B', 'EA1/EA10.html'],
+['E045A789-9D36-4F74-8241-7903E861DFAE', 'EA1/EA11.html'],
+['833006C3-3FE9-4BE3-AC8D-B6E649829E0B', 'EA1/EA12.html'],
+['174A4E51-5AC2-4395-B54D-81CF6427F748', 'EA1/EA13.html'],
+['F6A7690E-6C61-470F-8700-A9D7AD0D44E1', 'EA1/EA14.html'],
+['7407B8B6-D36A-4939-9161-036BC55D6DE8', 'EA1/EA15.html'],
+['D6A69C66-97A5-4F90-8C83-9FA7569F35CB', 'EA1/EA16.html'],
+['731FCB87-4403-48F6-9859-3AC6B56822D6', 'EA1/EA17.html'],
+['9716DE67-40F9-49D7-9FCF-25544FC1AD6A', 'EA1/EA18.html'],
+['637AB4CC-7B21-4FF5-BA1A-DB40393C252F', 'EA1/EA19.html'],
+['7D238784-BF7C-479D-9DFF-17ECC238A202', 'EA1/EA20.html'],
+['F7A787BF-3D07-4D5D-8770-98433E6320D3', 'EA1/EA21.html'],
+['C031FAF7-B18E-48A2-9B43-566043ED55BD', 'EA1/EA22.html'],
+['94401E2F-A460-492E-A6C8-2FF0A8EE586C', 'EA1/EA23.html'],
+['F3F38394-C924-4B18-ACAD-DB4AC7DA00C4', 'EA1/EA24.html'],
+['B51D7947-367D-42D0-8E45-2AE9B148D8C7', 'EA1/EA25.html'],
+['9DD9E3CF-2861-4820-9472-AAC30BC90398', 'EA1/EA26.html'],
+]);
+
+		function switchProjectProperties()
+		{
+			if (document.getElementById("proj00").style.display == "none")
+			{
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			}
+			else
+			{
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+		}
+
+		function switchAdvancedProperties()
+		{
+
+			if (document.getElementById("adv00").style.display == "none")
+			{
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			}
+			else
+			{
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+
+		function getAnchor() {
+			var currentUrl = document.URL,
+			urlParts   = currentUrl.split('#');
+			return (urlParts.length > 1) ? urlParts[1] : null;
+		}
+
+		function initPage()
+		{
+			const queryString = window.location.search;
+			const urlParams = new URLSearchParams(queryString);
+			const guidlink = urlParams.get('guid');
+
+			if (guidlink != null)
+			{
+				var link = guidlink.toUpperCase();
+				var page = guid_look.get(link);
+
+				if (page != null)
+				{
+					var pageredir = page;
+					const anchor = getAnchor();
+					if (anchor != null)
+						pageredir += "#" + anchor;
+					window.location.replace("EARoot/" + pageredir);
+					return;
+				}
+			}
+
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++)
+			{
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+			if (document.getElementById('TableGroup') != null)
+			{
+				toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+			}
+
+		}
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+			
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+				
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> BPMN_Phase1 </h1>
+			<img class="header_image" src="images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p></p>
+		</div>
+		
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="images/4.png" alt="Package"/> <a href="./EARoot/EA1/EA5.html">BPMN Phase 1 Data Ingestion</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell">
+						<div class="welcome_message">
+						<h2>Welcome to your model</h2>
+						<p>To get started navigate through the model via the index on the left</p> 
+						</div>
+						
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		
+
+</div>
+</body>
+</html>

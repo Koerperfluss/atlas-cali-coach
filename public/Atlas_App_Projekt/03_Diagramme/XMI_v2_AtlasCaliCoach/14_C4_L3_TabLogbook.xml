@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Claude Code" exporterVersion="1.0" comment="C4 Level 3 - Tab Logbook Component Drill-Down"/>
+  <uml:Model xmi:type="uml:Model" name="C4_L3_TabLogbook" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_T2_DETAIL" name="Tab Logbook Component Drill-Down">
+
+      <packagedElement xmi:type="uml:Component" xmi:id="T2_Grid" name="LogbookGrid_TanStack_Table"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T2_ExInput" name="ExerciseInput_Card"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T2_RepsStepper" name="RepsStepper_PlusMinus"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T2_RpeSlider" name="RPE_Slider_1_10"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T2_PainSlider" name="PainSlider_0_10_Live"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T2_LoadField" name="Load_Numeric_Field"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T2_HoldTimer" name="HoldTimeTimer_Isometric"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T2_RestTimer" name="RestTimer_Countdown_Ring"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T2_SetCounter" name="SetProgress_1of4_Indicator"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T2_SummaryCard" name="SessionSummary_Card"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T2_KillModal" name="KillSwitch_StopModal"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T2_LogStore" name="LogbookStore_Zustand_offline_first"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T2_IDB" name="IndexedDB_OfflineQueue"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T2_SyncWorker" name="ServiceWorker_BackgroundSync"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T2_SessionAPI" name="SessionAPI_Client"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T2_Haptics" name="HapticFeedback_Vibration_API"/>
+
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T2_D01" client="T2_Grid" supplier="T2_ExInput"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T2_D02" client="T2_ExInput" supplier="T2_RepsStepper"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T2_D03" client="T2_ExInput" supplier="T2_RpeSlider"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T2_D04" client="T2_ExInput" supplier="T2_PainSlider"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T2_D05" client="T2_ExInput" supplier="T2_LoadField"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T2_D06" client="T2_ExInput" supplier="T2_HoldTimer"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T2_D07" client="T2_ExInput" supplier="T2_LogStore"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T2_D08" client="T2_LogStore" supplier="T2_IDB" name="offline_persist"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T2_D09" client="T2_IDB" supplier="T2_SyncWorker" name="bg_sync"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T2_D10" client="T2_SyncWorker" supplier="T2_SessionAPI"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T2_D11" client="T2_Grid" supplier="T2_SetCounter"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T2_D12" client="T2_Grid" supplier="T2_RestTimer"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T2_D13" client="T2_ExInput" supplier="T2_Haptics"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T2_D14" client="T2_SessionAPI" supplier="T2_KillModal" name="zns_stop_event"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T2_D15" client="T2_LogStore" supplier="T2_SummaryCard"/>
+
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <diagrams>
+      <diagram xmi:id="DGM_T2" diagramType="Component"><model package="PKG_T2_DETAIL" owner="PKG_T2_DETAIL"/><properties name="C4 L3 Tab Logbook Components" type="Component"/></diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>

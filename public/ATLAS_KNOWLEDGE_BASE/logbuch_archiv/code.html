@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="de"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#773200",
+                    "background": "#0f141b",
+                    "surface-container-high": "#252a32",
+                    "surface-container-low": "#171c23",
+                    "on-secondary-container": "#027100",
+                    "secondary-fixed": "#77ff61",
+                    "primary-fixed": "#ffdbca",
+                    "on-error-container": "#ffdad6",
+                    "on-primary-fixed": "#331100",
+                    "surface-variant": "#30353d",
+                    "secondary": "#edffe1",
+                    "on-surface-variant": "#e1c0b0",
+                    "secondary-container": "#28ff1d",
+                    "inverse-on-surface": "#2c3138",
+                    "tertiary-container": "#d98c00",
+                    "primary-fixed-dim": "#ffb68f",
+                    "on-tertiary-fixed": "#2a1700",
+                    "outline": "#a88b7c",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "surface-container-highest": "#30353d",
+                    "surface-bright": "#353941",
+                    "surface": "#0f141b",
+                    "tertiary-fixed": "#ffddb7",
+                    "on-background": "#dee2ed",
+                    "on-tertiary": "#462a00",
+                    "on-secondary": "#013a00",
+                    "inverse-primary": "#9d4400",
+                    "surface-container": "#1b2027",
+                    "on-tertiary-container": "#4b2e00",
+                    "on-secondary-fixed": "#002200",
+                    "on-primary-container": "#5a2400",
+                    "outline-variant": "#594236",
+                    "tertiary-fixed-dim": "#ffb95c",
+                    "surface-tint": "#ffb68f",
+                    "surface-container-lowest": "#090e15",
+                    "primary-container": "#ff7300",
+                    "primary": "#ffb68f",
+                    "inverse-surface": "#dee2ed",
+                    "secondary-fixed-dim": "#02e600",
+                    "on-secondary-fixed-variant": "#015300",
+                    "error-container": "#93000a",
+                    "tertiary": "#ffb95c",
+                    "surface-dim": "#0f141b",
+                    "on-primary": "#542100",
+                    "on-error": "#690005",
+                    "on-surface": "#dee2ed",
+                    "error": "#ffb4ab"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body min-h-screen selection:bg-primary-container selection:text-white">
+<!-- TopAppBar -->
+<header class="bg-[#0F141B] flex justify-between items-center w-full px-6 py-4 z-50 fixed top-0 bg-gradient-to-b from-white/5 to-transparent shadow-[0_10px_30px_-15px_rgba(0,0,0,0.5)]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-white/10">
+<img class="w-full h-full object-cover" data-alt="Close-up profile of a muscular athlete with sharp lighting and dark athletic background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlQuJWg_Mq6KfjlNz_78K8I3AIe-AlkpHxSyk4LgTcc1LrQW0_0TCPN38fgobEOLwfQ5ISycb6y_rsO4j6v2KYN1YOf22Ku788g0QuV8IAOFTXIbnlg1dE2o_-Y0wwTW6z-tnZIRLRYi9km1irj_VcayhC2dvks1pMJvn0Fra_ZsrA7l0wrVitS0P0MknsMXaawtyauM3mh43Fk2SceYj0COrNHHXXqZOmeyQ6Z41vaZyZxBKaJJX5C-udQosidEiAlVIrCWIMZ_s"/>
+</div>
+<h1 class="text-lg font-black tracking-tighter text-[#DEE2ED] uppercase">GYMNIFY PRO V2.4</h1>
+</div>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-[#DEE2ED]/60 hover:text-[#FF7300] transition-colors cursor-pointer" data-icon="settings_input_component">settings_input_component</span>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-5xl mx-auto">
+<!-- Header Section -->
+<section class="mb-10">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<p class="text-[#FF7300] font-headline uppercase tracking-[0.2em] text-[11px] font-bold mb-2">Performance Data</p>
+<h2 class="text-4xl md:text-5xl font-black tracking-tight text-on-surface">Logbuch Archiv</h2>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface-container-high px-5 py-2.5 rounded-full text-xs font-bold tracking-widest border border-white/5 hover:bg-white/10 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="tune">tune</span> FILTER
+                    </button>
+<button class="bg-primary-container px-5 py-2.5 rounded-full text-xs font-bold tracking-widest text-white shadow-[0_4px_15px_rgba(255,115,0,0.3)] hover:scale-105 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="ios_share">ios_share</span> EXPORT
+                    </button>
+</div>
+</div>
+</section>
+<!-- Filters Asymmetric Layout -->
+<nav class="flex flex-wrap gap-4 mb-12">
+<div class="flex bg-surface-container-lowest p-1.5 rounded-full border border-white/5">
+<button class="px-6 py-2 rounded-full text-[11px] font-extrabold tracking-wider bg-primary-container text-white shadow-lg">ALLE</button>
+<button class="px-6 py-2 rounded-full text-[11px] font-extrabold tracking-wider text-on-surface/40 hover:text-on-surface transition-colors uppercase">Erfolg</button>
+<button class="px-6 py-2 rounded-full text-[11px] font-extrabold tracking-wider text-on-surface/40 hover:text-on-surface transition-colors uppercase">Form-Check</button>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-low px-5 py-2 rounded-full border border-white/5">
+<span class="material-symbols-outlined text-[16px] text-[#FF7300]" data-icon="calendar_month">calendar_month</span>
+<span class="text-[11px] font-bold text-on-surface/60 uppercase tracking-widest">Letzte 30 Tage</span>
+</div>
+</nav>
+<!-- Kinetic List -->
+<div class="grid gap-6">
+<!-- Entry 1 -->
+<div class="glass-panel group rounded-lg border border-white/5 overflow-hidden hover:border-[#FF7300]/30 transition-all duration-300">
+<div class="p-6 md:p-8 flex flex-col md:grid md:grid-cols-12 gap-6 items-center">
+<!-- Identity Cell -->
+<div class="md:col-span-4 w-full">
+<div class="flex items-center gap-4 mb-2">
+<span class="text-[10px] font-black bg-[#FF7300]/10 text-[#FF7300] px-3 py-1 rounded-full uppercase tracking-tighter">Hypertrophy</span>
+<span class="text-[11px] font-medium text-on-surface/40">12. Okt 2023</span>
+</div>
+<h3 class="text-2xl font-black text-on-surface tracking-tight group-hover:text-[#FF7300] transition-colors">Bankdrücken (Langhantel)</h3>
+<p class="text-sm text-on-surface/50 mt-1">Fokus: Mittlere Brust &amp; Trizeps</p>
+</div>
+<!-- Metric Stats -->
+<div class="md:col-span-6 grid grid-cols-3 gap-8 w-full">
+<div class="flex flex-col">
+<span class="text-[9px] font-bold text-on-surface/30 uppercase tracking-[0.2em] mb-1">Volumen</span>
+<div class="flex items-baseline gap-1">
+<span class="text-2xl font-black tracking-tighter">8.420</span>
+<span class="text-[10px] font-bold text-on-surface/40">Nm</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="text-[9px] font-bold text-on-surface/30 uppercase tracking-[0.2em] mb-1">Form-Qualität</span>
+<div class="flex items-baseline gap-1">
+<span class="text-2xl font-black tracking-tighter text-[#00FF00]">9.2</span>
+<span class="text-[10px] font-bold text-on-surface/40">/10</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="text-[9px] font-bold text-on-surface/30 uppercase tracking-[0.2em] mb-1">Dsn. RPE</span>
+<div class="flex items-baseline gap-1">
+<span class="text-2xl font-black tracking-tighter">8.5</span>
+<span class="material-symbols-outlined text-[14px] text-[#FFA500]" data-icon="bolt">bolt</span>
+</div>
+</div>
+</div>
+<!-- Action -->
+<div class="md:col-span-2 flex justify-end w-full">
+<button class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-[#FF7300] hover:border-none transition-all duration-300 group/btn">
+<span class="material-symbols-outlined text-on-surface group-hover/btn:text-white" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Entry 2 - Success Highlight -->
+<div class="glass-panel group rounded-lg border border-[#00FF00]/20 overflow-hidden relative">
+<div class="absolute top-0 right-0 p-4">
+<span class="flex items-center gap-1.5 text-[#00FF00] font-black text-[9px] uppercase tracking-widest bg-[#00FF00]/10 px-3 py-1 rounded-full">
+<span class="material-symbols-outlined text-[14px]" data-icon="stars">stars</span> PERSÖNLICHER REKORD
+                    </span>
+</div>
+<div class="p-6 md:p-8 flex flex-col md:grid md:grid-cols-12 gap-6 items-center">
+<div class="md:col-span-4 w-full">
+<div class="flex items-center gap-4 mb-2">
+<span class="text-[10px] font-black bg-[#FF7300]/10 text-[#FF7300] px-3 py-1 rounded-full uppercase tracking-tighter">Strength</span>
+<span class="text-[11px] font-medium text-on-surface/40">09. Okt 2023</span>
+</div>
+<h3 class="text-2xl font-black text-on-surface tracking-tight group-hover:text-[#FF7300] transition-colors">Kniebeugen (Back Squat)</h3>
+<p class="text-sm text-on-surface/50 mt-1">Fokus: Bein-Explosivität</p>
+</div>
+<div class="md:col-span-6 grid grid-cols-3 gap-8 w-full">
+<div class="flex flex-col">
+<span class="text-[9px] font-bold text-on-surface/30 uppercase tracking-[0.2em] mb-1">Volumen</span>
+<div class="flex items-baseline gap-1">
+<span class="text-2xl font-black tracking-tighter">12.150</span>
+<span class="text-[10px] font-bold text-on-surface/40">Nm</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="text-[9px] font-bold text-on-surface/30 uppercase tracking-[0.2em] mb-1">Form-Qualität</span>
+<div class="flex items-baseline gap-1">
+<span class="text-2xl font-black tracking-tighter text-[#00FF00]">8.8</span>
+<span class="text-[10px] font-bold text-on-surface/40">/10</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="text-[9px] font-bold text-on-surface/30 uppercase tracking-[0.2em] mb-1">Dsn. RPE</span>
+<div class="flex items-baseline gap-1">
+<span class="text-2xl font-black tracking-tighter">9.0</span>
+<span class="material-symbols-outlined text-[14px] text-[#FF0000]" data-icon="bolt">bolt</span>
+</div>
+</div>
+</div>
+<div class="md:col-span-2 flex justify-end w-full">
+<button class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-all">
+<span class="material-symbols-outlined text-on-surface" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Expanded Content Mockup (Detailed Set Analysis) -->
+<div class="border-t border-white/5 bg-white/[0.02] p-8">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<div class="bg-surface-container-low p-5 rounded-2xl border border-white/5">
+<p class="text-[10px] font-black text-on-surface/30 uppercase tracking-widest mb-4">Satz 01</p>
+<div class="space-y-4">
+<div class="flex justify-between">
+<span class="text-xs text-on-surface/50">Last:</span>
+<span class="text-sm font-black">100 kg</span>
+</div>
+<div class="flex justify-between">
+<span class="text-xs text-on-surface/50">Reps:</span>
+<span class="text-sm font-black">10</span>
+</div>
+<div class="h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-[#00FF00] w-[95%]"></div>
+</div>
+<p class="text-[10px] text-[#00FF00] font-bold">Sauber: 9.5/10</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-5 rounded-2xl border border-white/5">
+<p class="text-[10px] font-black text-on-surface/30 uppercase tracking-widest mb-4">Satz 02</p>
+<div class="space-y-4">
+<div class="flex justify-between">
+<span class="text-xs text-on-surface/50">Last:</span>
+<span class="text-sm font-black">105 kg</span>
+</div>
+<div class="flex justify-between">
+<span class="text-xs text-on-surface/50">Reps:</span>
+<span class="text-sm font-black">8</span>
+</div>
+<div class="h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-[#00FF00] w-[90%]"></div>
+</div>
+<p class="text-[10px] text-[#00FF00] font-bold">Sauber: 9.0/10</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-5 rounded-2xl border border-white/5">
+<p class="text-[10px] font-black text-on-surface/30 uppercase tracking-widest mb-4">Satz 03</p>
+<div class="space-y-4">
+<div class="flex justify-between">
+<span class="text-xs text-on-surface/50">Last:</span>
+<span class="text-sm font-black">110 kg</span>
+</div>
+<div class="flex justify-between">
+<span class="text-xs text-on-surface/50">Reps:</span>
+<span class="text-sm font-black">6</span>
+</div>
+<div class="h-1 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-[#FFA500] w-[80%]"></div>
+</div>
+<p class="text-[10px] text-[#FFA500] font-bold">Sauber: 8.0/10</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-5 rounded-2xl border border-white/5 border-dashed border-white/10 flex flex-col items-center justify-center opacity-50">
+<span class="material-symbols-outlined text-on-surface/40 mb-2" data-icon="add_circle">add_circle</span>
+<span class="text-[10px] font-bold text-on-surface/40 uppercase tracking-widest">Satz hinzufügen</span>
+</div>
+</div>
+<div class="mt-8 flex justify-end">
+<button class="text-[11px] font-black text-[#FF7300] uppercase tracking-widest flex items-center gap-2 hover:translate-x-1 transition-transform">
+                            KOMPLETTE ANALYSE ANSEHEN <span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Entry 3 -->
+<div class="glass-panel group rounded-lg border border-white/5 overflow-hidden hover:border-[#FF7300]/30 transition-all duration-300">
+<div class="p-6 md:p-8 flex flex-col md:grid md:grid-cols-12 gap-6 items-center">
+<div class="md:col-span-4 w-full">
+<div class="flex items-center gap-4 mb-2">
+<span class="text-[10px] font-black bg-[#FF7300]/10 text-[#FF7300] px-3 py-1 rounded-full uppercase tracking-tighter">Stability</span>
+<span class="text-[11px] font-medium text-on-surface/40">07. Okt 2023</span>
+</div>
+<h3 class="text-2xl font-black text-on-surface tracking-tight group-hover:text-[#FF7300] transition-colors">Überkopfdrücken</h3>
+<p class="text-sm text-on-surface/50 mt-1">Fokus: Schulter-Stabilität</p>
+</div>
+<div class="md:col-span-6 grid grid-cols-3 gap-8 w-full">
+<div class="flex flex-col">
+<span class="text-[9px] font-bold text-on-surface/30 uppercase tracking-[0.2em] mb-1">Volumen</span>
+<div class="flex items-baseline gap-1">
+<span class="text-2xl font-black tracking-tighter">4.200</span>
+<span class="text-[10px] font-bold text-on-surface/40">Nm</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="text-[9px] font-bold text-on-surface/30 uppercase tracking-[0.2em] mb-1">Form-Qualität</span>
+<div class="flex items-baseline gap-1">
+<span class="text-2xl font-black tracking-tighter text-[#FFA500]">7.5</span>
+<span class="text-[10px] font-bold text-on-surface/40">/10</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="text-[9px] font-bold text-on-surface/30 uppercase tracking-[0.2em] mb-1">Dsn. RPE</span>
+<div class="flex items-baseline gap-1">
+<span class="text-2xl font-black tracking-tighter">7.0</span>
+<span class="material-symbols-outlined text-[14px] text-[#00FF00]" data-icon="bolt">bolt</span>
+</div>
+</div>
+</div>
+<div class="md:col-span-2 flex justify-end w-full">
+<button class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/10 transition-all">
+<span class="material-symbols-outlined text-on-surface" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination/Load More -->
+<div class="mt-16 flex flex-col items-center gap-6">
+<div class="w-24 h-[1px] bg-white/10"></div>
+<button class="px-10 py-4 bg-surface-container-high rounded-full text-xs font-black tracking-[0.3em] hover:bg-white/5 border border-white/5 transition-all text-on-surface/60">
+                MEHR LADEN
+            </button>
+<p class="text-[10px] font-bold text-on-surface/20 uppercase tracking-widest">Zeige 3 von 142 Einheiten</p>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-8 pb-6 pt-2 bg-[#0F141B]/80 backdrop-blur-xl border-t border-white/5 shadow-[0_-10px_40px_rgba(0,0,0,0.8)] rounded-t-[2rem]">
+<div class="flex flex-col items-center justify-center text-[#DEE2ED]/40 p-3 hover:text-[#FF7300] transition-all cursor-pointer">
+<span class="material-symbols-outlined mb-1" data-icon="bolt">bolt</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-extrabold tracking-widest uppercase">TORQUE</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-gradient-to-br from-[#FF7300] to-[#FF8C33] text-white rounded-full p-3 shadow-[0_0_20px_rgba(255,115,0,0.4)] translate-y-[-2px] cursor-pointer">
+<span class="material-symbols-outlined mb-1" data-icon="psychology" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-extrabold tracking-widest uppercase">ATLAS</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#DEE2ED]/40 p-3 hover:text-[#FF7300] transition-all cursor-pointer">
+<span class="material-symbols-outlined mb-1" data-icon="visibility">visibility</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-extrabold tracking-widest uppercase">VISION</span>
+</div>
+</nav>
+</body></html>

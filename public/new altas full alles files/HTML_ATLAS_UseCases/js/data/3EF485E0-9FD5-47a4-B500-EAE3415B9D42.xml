@@ -1,0 +1,4 @@
+tocTab[tocTab.length] = new Array("0.1.5:1", "", "Adaptive Plan-Update aus Form erhalten", "EARoot/EA1/EA5/EA40.html", "7.png", "E160", "0", "", "UseCase0","{91187DA0-2433-48ef-96C8-B22C6427AEC7}");
+tocTab[tocTab.length] = new Array("0.1.5:2", "", "Annotiertes Video einsehen", "EARoot/EA1/EA5/EA41.html", "7.png", "E159", "0", "", "UseCase0","{709A9A1A-7C91-4b0c-8C4C-04B4CADDDF97}");
+tocTab[tocTab.length] = new Array("0.1.5:3", "", "Pose-Estimation anstossen", "EARoot/EA1/EA5/EA42.html", "7.png", "E158", "0", "", "UseCase0","{255A0422-6789-433b-9AD2-84E6A4843EDF}");
+tocTab[tocTab.length] = new Array("0.1.5:4", "", "Video aufzeichnen oder hochladen", "EARoot/EA1/EA5/EA43.html", "7.png", "E157", "0", "", "UseCase0","{BC997C83-6109-4f73-971F-0C7BF83B2AB9}");

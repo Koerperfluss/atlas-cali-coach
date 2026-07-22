@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>ATLAS Cali Coach V2 — Alle Diagramme</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.0/dist/mermaid.min.js"></script>
+<style>
+  @media print {
+    body { background: white; }
+    .mermaid { page-break-inside: avoid; }
+    h2 { page-break-before: always; }
+    h2:first-of-type { page-break-before: avoid; }
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+         max-width: 1400px; margin: 1rem auto; padding: 0 1.5rem; background: #f8fafc; color: #0f172a; }
+  h1 { color: #1e3a8a; border-bottom: 4px solid #3b82f6; padding-bottom: .5rem; font-size: 2rem; }
+  h2 { color: #1e40af; margin-top: 2.5rem; padding: .8rem 1.2rem; background: linear-gradient(90deg, #2563eb, #60a5fa); color: white; border-radius: 8px; font-size: 1.3rem; }
+  h3 { color: #334155; margin-top: 1.5rem; }
+  .mermaid { background: white; padding: 2rem; border-radius: 10px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,.06); margin: 1rem 0; }
+  .info { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 1rem 1.2rem; margin: 1.5rem 0; border-radius: 6px; }
+  .legend { font-size: .9rem; color: #475569; margin: .5rem 0; }
+  code { background: #e2e8f0; padding: .15rem .4rem; border-radius: 3px; }
+  .nav { background: #1e293b; color: white; padding: 1rem; border-radius: 8px; }
+  .nav a { color: #93c5fd; margin-right: .8rem; text-decoration: none; font-size: .9rem; }
+  .nav a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<h1>ATLAS Cali Coach V2 — Komplette Diagramm-Suite</h1>
+
+<div class="info">
+  <strong>So machst du daraus PDF:</strong> Diese Datei in Safari/Chrome öffnen → <code>Cmd+P</code> (Mac) bzw. <code>Strg+P</code> (Win) → Ziel: <strong>"Als PDF sichern"</strong> → speichert alle 16 Diagramme als ein Dokument.<br>
+  <strong>Einzelnes Diagramm als PNG:</strong> Rechtsklick auf das Diagramm → "Bild speichern unter…" (im Browser) bzw. Screenshot via <code>Cmd+Shift+4</code> (Mac).
+</div>
+
+<div class="nav">
+  <a href="#c4-l1">1. C4 L1 System Context</a>
+  <a href="#c4-l2">2. C4 L2 Container</a>
+  <a href="#tabcoach">3. Tab Coach</a>
+  <a href="#tablogbook">4. Tab Logbook</a>
+  <a href="#tabdb">5. Tab Database</a>
+  <a href="#tabovr">6. Tab Overview</a>
+  <a href="#classes">7. Domain Klassen</a>
+  <a href="#usecases">8. Use Cases</a>
+  <a href="#hubspoke">9. Hub-Spoke Flow</a>
+  <a href="#bpmn1">10. BPMN Phase 1</a>
+  <a href="#bpmn2">11. BPMN Phase 2</a>
+  <a href="#bpmn3">12. BPMN Phase 3</a>
+  <a href="#bpmn4">13. BPMN Phase 4</a>
+  <a href="#state">14. State Machine</a>
+  <a href="#sequence">15. Sequence Vision</a>
+  <a href="#deploy">16. Deployment</a>
+</div>
+
+<!-- ===== 1. C4 L1 ===== -->
+<h2 id="c4-l1">1. C4 Level 1 — System Context</h2>
+<p class="legend">System ATLAS Cali Coach V2 mit Akteuren und externen Systemen.</p>
+<div class="mermaid">
+flowchart LR
+  Athlet(["👤 Athlet"]):::actor
+  Trainer(["🏋️ Trainer"]):::actor
+  Admin(["⚙️ Admin"]):::actor
+  ATLAS{{"ATLAS Cali Coach V2 (PWA)"}}:::sut
+  Claude["Anthropic Claude API"]:::ext
+  OpenAI["OpenAI Embeddings"]:::ext
+  Studies["20 externe Ordner<br/>Studien + PDFs"]:::ext
+  YT["YouTube/Instagram<br/>oEmbed"]:::ext
+  Push["FCM/APNS Push"]:::ext
+
+  Athlet -->|trainiert| ATLAS
+  Trainer -->|überwacht Pläne| ATLAS
+  Admin -->|pflegt KB| ATLAS
+  ATLAS -->|Coaching+Vision| Claude
+  ATLAS -->|RAG-Embeddings| OpenAI
+  Studies -->|Knowledge Ingestion| ATLAS
+  ATLAS -->|Thumbnails| YT
+  ATLAS -->|Reminder| Push
+
+  classDef actor fill:#fde68a,stroke:#92400e,stroke-width:2px
+  classDef sut fill:#3b82f6,stroke:#1e40af,stroke-width:3px,color:#fff
+  classDef ext fill:#cbd5e1,stroke:#475569
+</div>
+
+<!-- ===== 2. C4 L2 ===== -->
+<h2 id="c4-l2">2. C4 Level 2 — Container (Hub-and-Spoke)</h2>
+<p class="legend">5 Boundaries: UI-Layer, Backend-Engines (SessionManager als Hub), AI-Infrastructure, Data-Layer, API-Layer.</p>
+<div class="mermaid">
+flowchart TB
+  subgraph UI["🖼️ UI-LAYER (PWA)"]
+    Shell[ModularShell]
+    Hub[MainHub]
+    T1[Tab-Coach]
+    T2[Tab-Logbook]
+    T3[Tab-Database]
+    T4[Tab-Overview]
+    VI_UI[VisionInterface UI]
+  end
+  subgraph API["🔌 API-LAYER"]
+    CHAT_API[/api/v1/chat/]
+    SES_API[/api/v1/session/]
+    EX_API[/api/v1/exercise/]
+    VIS_API[/api/v1/vision/]
+    AUTH_API[/api/v1/auth/]
+  end
+  subgraph BE["⚙️ BACKEND-ENGINES"]
+    SM[SessionManager]
+    ZNS[ZNSManager]
+    SSC[SSCEngine]
+    PM[ProfileManager]
+    LC[LogbookContext]
+    AR[AdaptiveRec]
+    KS[KillSwitch]
+  end
+  subgraph AI["🤖 AI-INFRA"]
+    AC[AtlasAICoach]
+    VAI[VisionAI MediaPipe]
+    WL[WeakLinkAnalyzer]
+    EMB[EmbeddingService]
+  end
+  subgraph DATA["💾 DATA-LAYER"]
+    PG[(Postgres)]
+    KB[(ATLAS_KB)]
+    EXDB[(ExerciseDB)]
+    PROF_DB[(ProfileDB)]
+    PGVEC[(pgvector)]
+    STORE[(ObjectStorage)]
+    REDIS[(Redis)]
+  end
+
+  Shell --> Hub
+  Hub --> T1 & T2 & T3 & T4 & VI_UI
+  T1 --> CHAT_API
+  T2 --> SES_API
+  T3 --> EX_API
+  VI_UI --> VIS_API
+  Shell --> AUTH_API
+  CHAT_API --> AC
+  SES_API --> SM
+  EX_API --> EXDB
+  VIS_API --> VAI
+  SM --> ZNS & SSC & LC & PM & AR
+  ZNS --> KS
+  KS --> Hub
+  AC --> KB
+  AC --> EXDB
+  VAI --> WL
+  WL --> KB
+  KB --> PGVEC
+  EMB --> PGVEC
+  SM --> REDIS
+  PM --> PROF_DB
+  VAI --> STORE
+  AR --> T1
+</div>
+
+<!-- ===== 3. Tab Coach ===== -->
+<h2 id="tabcoach">3. Tab Coach — Component Drill-Down</h2>
+<div class="mermaid">
+flowchart TB
+  ChatUI[ChatUI Bubble Stack]
+  Voice[VoiceInput Button]
+  Plan[PlanRecommendation Card]
+  Sources[RAG Sources Box]
+  Zns[ZNS Readiness Tile]
+  Adapt[Adaptive Banner]
+  Store[ChatStore Zustand]
+  Stream[useStreamingResponse]
+  API[ChatAPI Client]
+  VTrig[VisionCheck Quick Trigger]
+
+  ChatUI --> Store
+  Voice --> Store
+  Store --> API
+  API --> Stream
+  ChatUI --> Sources
+  Plan --> Store
+  Zns --> API
+  Adapt --> API
+  VTrig --> Store
+</div>
+
+<!-- ===== 4. Tab Logbook ===== -->
+<h2 id="tablogbook">4. Tab Logbook — Component Drill-Down</h2>
+<div class="mermaid">
+flowchart TB
+  Grid[LogbookGrid]
+  Ex[ExerciseInput Card]
+  Reps[RepsStepper +/-]
+  RPE[RPE Slider 1-10]
+  Pain[PainSlider 0-10 Live]
+  Load[Load Numeric Field]
+  Hold[HoldTimer Isometric]
+  Rest[RestTimer Countdown Ring]
+  Counter[SetProgress 1of4]
+  Sum[SessionSummary Card]
+  Kill[KillSwitch StopModal]
+  Store[LogbookStore Zustand]
+  IDB[IndexedDB OfflineQueue]
+  Worker[ServiceWorker BgSync]
+  API[SessionAPI Client]
+  Haptic[Haptic Vibration]
+
+  Grid --> Ex
+  Ex --> Reps & RPE & Pain & Load & Hold
+  Ex --> Store
+  Store --> IDB
+  IDB --> Worker
+  Worker --> API
+  Grid --> Counter & Rest
+  Ex --> Haptic
+  API -.->|zns_stop| Kill
+  Store --> Sum
+</div>
+
+<!-- ===== 5. Tab Database ===== -->
+<h2 id="tabdb">5. Tab Database — Component Drill-Down</h2>
+<div class="mermaid">
+flowchart TB
+  GridDB[Masonry Grid]
+  Card[ExerciseCard]
+  Filter[FilterPills Push/Pull/Legs/Core/Skill]
+  Search[Semantic Search Box]
+  Bio[BiomechTags]
+  Modal[Detail Modal]
+  Video[VideoPlayer]
+  Cues[CoachingCues List]
+  ProgChain[ProgressionChain Visual]
+  Add[AddExercise Modal]
+  Link[YouTube/IG Link Input]
+  Upload[OwnVideo Uploader]
+  Thumb[AutoThumbnail Extractor]
+  Desc[AutoDescription Generator]
+  Store[ExerciseStore ReactQuery]
+  API[ExerciseAPI]
+
+  GridDB --> Card & Filter & Search
+  Card --> Bio & Modal
+  Modal --> Video & Cues & ProgChain
+  GridDB --> Add
+  Add --> Link & Upload
+  Link --> Thumb & Desc
+  GridDB --> Store
+  Store --> API
+</div>
+
+<!-- ===== 6. Tab Overview ===== -->
+<h2 id="tabovr">6. Tab Overview — Component Drill-Down</h2>
+<div class="mermaid">
+flowchart TB
+  Dash[Performance Dashboard]
+  Streak[Streak Tile]
+  Ready[Readiness Tile ZNS]
+  VolChart[Volume Chart]
+  RpeChart[RPE Heatmap]
+  ZnsCurve[ZNS Recovery 72h Curve]
+  SscEff[SSC Efficiency TUT vs Target]
+  Pril[Prilepin VolumeBand]
+  Form[FormScore VisionAI Cards]
+  Sym[Symmetry Donut Ring]
+  WeakL[Weak Link Top Joints]
+  PR[PR Badge neue Records]
+  Store[Overview Store React-Query]
+  Tele[Telemetry API]
+
+  Dash --> Streak & Ready & VolChart & RpeChart & ZnsCurve & SscEff & Pril & Form & PR
+  Form --> Sym & WeakL
+  Dash --> Store
+  Store --> Tele
+</div>
+
+<!-- ===== 7. Domain Klassen ===== -->
+<h2 id="classes">7. Domain Class Model</h2>
+<div class="mermaid">
+classDiagram
+  class SessionManager {
+    +String current_session_id
+    +String current_plan_id
+    +int active_set_index
+    +LogbookContext logbook_context
+    +start_session()
+    +log_set()
+    +advance_to_next_set()
+    +end_session()
+    +handle_kill_switch()
+  }
+  class ZNSManager {
+    +int window_hours
+    +float fatigue_threshold
+    +float recovery_score
+    +compute_fatigue()
+    +evaluate_kill_switch()
+    +update_recovery_score()
+  }
+  class SSCEngine {
+    +Dict prilepin_table
+    +Dict tut_targets
+    +compute_tut_per_set()
+    +compute_prilepin_optimal()
+    +recommend_pause_duration()
+  }
+  class VisionInterface {
+    +String active_recording_id
+    +List pose_keypoints
+    +capture_video()
+    +upload_to_storage()
+    +trigger_analysis()
+  }
+  class AtlasAICoach {
+    +String model
+    +String system_prompt
+    +List conversation_history
+    +chat()
+    +generate_plan()
+    +analyze_form_feedback()
+    +recommend_adaptation()
+    +weak_link_analysis()
+  }
+  class ProfileManager {
+    +UUID user_id
+    +String ziel
+    +String level
+    +int frequency
+    +List equipment
+    +List injuries
+    +onboard()
+    +update_metrics()
+  }
+  class LogbookContext {
+    +UUID session_id
+    +List entries
+    +add_entry()
+    +get_pain_history()
+  }
+  class ExerciseDB {
+    +List exercises
+    +Dict biomech_tags
+    +find_by_tag()
+    +get_progressions()
+  }
+  class ATLASKnowledgeBase {
+    +List snippets
+    +List embeddings
+    +semantic_search()
+    +ingest_pdf()
+    +get_form_triggers()
+  }
+  class KillSwitch {
+    +bool active
+    +DateTime triggered_at
+    +String reason
+    +trigger()
+    +emit_stop_alert()
+    +reset()
+  }
+
+  SessionManager --> ZNSManager
+  SessionManager --> SSCEngine
+  SessionManager --> LogbookContext
+  ZNSManager --> KillSwitch
+  AtlasAICoach --> ATLASKnowledgeBase
+  AtlasAICoach --> VisionInterface
+  AtlasAICoach --> ProfileManager
+  AtlasAICoach --> ExerciseDB
+</div>
+
+<!-- ===== 8. Use Cases ===== -->
+<h2 id="usecases">8. Use Case Diagramm</h2>
+<div class="mermaid">
+flowchart LR
+  Athlet(["👤 Athlet"]):::actor
+  Trainer(["🏋️ Trainer"]):::actor
+  KI(["🤖 AtlasAICoach"]):::actor
+  VAI(["📹 VisionAI"]):::actor
+  ZNS(["⚡ ZNSManager"]):::actor
+
+  subgraph Coach["Tab-Coach"]
+    UC_C01((Onboarding))
+    UC_C02((Plan generieren))
+    UC_C03((Coaching Frage))
+    UC_C04((Adaptive Empfehlung))
+    UC_C05((WeakLink Analyse))
+    UC_C06((ZNS Status))
+  end
+  subgraph Log["Tab-Logbook"]
+    UC_L01((Workout starten))
+    UC_L02((Set loggen mit Pain))
+    UC_L03((Pause Timer))
+    UC_L04((SessionSummary))
+    UC_L05((Kill-Switch akzeptieren))
+  end
+  subgraph DB["Tab-Database"]
+    UC_D01((Übungen browsen))
+    UC_D02((Medien hochladen))
+    UC_D03((Auto-Beschreibung))
+    UC_D04((Progression verknüpfen))
+    UC_D05((In Plan einfügen))
+  end
+  subgraph Ovr["Tab-Overview"]
+    UC_O01((Performance Telemetry))
+    UC_O02((Volumen Verlauf))
+    UC_O03((Readiness Tile))
+    UC_O04((ZNS Kurven))
+    UC_O05((SSC Efficiency))
+  end
+  subgraph Vis["Vision"]
+    UC_V01((Video aufnehmen))
+    UC_V02((Pose Estimation))
+    UC_V03((Annotated Video))
+    UC_V04((Adaptive Plan Update))
+  end
+
+  Athlet --- UC_C01
+  Athlet --- UC_C03
+  Athlet --- UC_L01
+  Athlet --- UC_L02
+  Athlet --- UC_V01
+  Trainer --- UC_C02
+  KI --- UC_C02
+  KI --- UC_C04
+  KI --- UC_D03
+  KI --- UC_C05
+  VAI --- UC_V02
+  ZNS --- UC_L05
+  ZNS --- UC_C06
+
+  classDef actor fill:#fde68a,stroke:#92400e
+</div>
+
+<!-- ===== 9. Hub-Spoke ===== -->
+<h2 id="hubspoke">9. Hub-and-Spoke Runtime Flow</h2>
+<div class="mermaid">
+flowchart TD
+  Start([PWA Boot]) --> Shell[ModularShell]
+  Shell --> Hub[MainHub]
+  Hub --> T1[Tab Coach] & T2[Tab Logbook] & T3[Tab Database] & T4[Tab Overview]
+  Hub ==>|zentrale Runtime| SM{{SessionManager}}
+  SM --> ZNS[ZNSManager]
+  SM --> SSC[SSCEngine]
+  SM --> LC[LogbookContext]
+  SM --> PM[ProfileManager]
+  T1 --> AC[AtlasAICoach]
+  AC --> ZNS
+  AC --> SSC
+  AC --> KB[(KnowledgeBase)]
+  AC --> AdaptRec[AdaptiveRec]
+  T2 --> Grid[LogbookGrid] & Input[ExerciseInput] & Timer[Timer] & Sum[Summary]
+  Grid --> LC
+  Input --> LC
+  T3 --> DBView[ExerciseDB View]
+  DBView --> Bio[BiomechTags]
+  DBView --> Media[Media Details]
+  T4 --> Dash[PerformanceDashboard]
+  Dash --> ZNS & SSC & SM
+  Hub --> Vision[VisionInterface]
+  Vision --> Cam[Camera/Video]
+  Cam --> Ang[JointAngle/Form]
+  Ang --> Feedback[VisionFeedback]
+  Feedback --> SM
+  Ang --> Kill[Kill-Switch]
+  Kill --> SM
+  Kill -.->|Stop-Alert| Grid
+</div>
+
+<!-- ===== 10. BPMN Phase 1 ===== -->
+<h2 id="bpmn1">10. BPMN Phase 1 — Data Ingestion / Knowledge Bootstrap</h2>
+<div class="mermaid">
+flowchart TD
+  Start([Trigger Bootstrap]) --> A1["scan 20 externe Ordner<br/>{IngestionPipeline}"]
+  A1 --> A2["extract PDFs + Markdowns"]
+  A2 --> A3["archiviere Rohdaten"]
+  A3 --> A4["parse + normalisiere Text"]
+  A4 --> A5["chunke in Knowledge-Snippets"]
+  A5 --> A6["generiere Embeddings 1536d<br/>{AI Processing}"]
+  A6 --> A7["klassifiziere Tags via Claude"]
+  A7 --> A8["extrahiere Biomechanik-Tags"]
+  A8 --> A9["baue Dezisionsbaum pro Übung"]
+  A9 --> A10["INSERT in ATLAS_KB<br/>{Data Layer}"]
+  A10 --> A11["INSERT in ExerciseDB"]
+  A11 --> A12["pgvector HNSW Index"]
+  A12 --> A13["validate KG Konsistenz<br/>{AI}"]
+  A13 --> A14["Bootstrap-Report an Admin<br/>{Admin}"]
+  A14 --> Ende([Ende])
+</div>
+
+<!-- ===== 11. BPMN Phase 2 ===== -->
+<h2 id="bpmn2">11. BPMN Phase 2 — Onboarding</h2>
+<div class="mermaid">
+flowchart TD
+  Start([App First Open]) --> O1["Begrüssung durch AtlasCoach"]
+  O1 --> O2["Frage Ziel?<br/>Hypertrophie/Kraft/Skill"]
+  O2 --> O3["Antwort Ziel{Athlet}"]
+  O3 --> O4["Frage Level<br/>Anfänger-Pro"]
+  O4 --> O5["Frage Frequenz<br/>3-5x/Woche"]
+  O5 --> O6["Frage Equipment<br/>Stange/Boden/Reck"]
+  O6 --> O7["Frage Verletzungen/Mobility"]
+  O7 --> O8["Eingabe Metriken{Athlet}"]
+  O8 --> O9["Speichere Profil{ProfileManager}"]
+  O9 --> O10["Trigger PlanGenerator"]
+  O10 --> O11["Lade passende Übungen aus ExDB"]
+  O11 --> O12["Apply 12-Set Dual-Skill-Protokoll"]
+  O12 --> O13["Berechne Volumen+Frequenz+RPE"]
+  O13 --> O14["Erstelle individualisierten Plan"]
+  O14 --> O15["Init LogbookGrid"]
+  O15 --> O16["Zeige Plan-Vorschau"]
+  O16 --> Dec{Akzeptiert?}
+  Dec -->|ändern| O11
+  Dec -->|akzeptieren| O17["Trainings-Modus"]
+  O17 --> Ende([Ready Phase 3])
+</div>
+
+<!-- ===== 12. BPMN Phase 3 ===== -->
+<h2 id="bpmn3">12. BPMN Phase 3 — Training Execution + Kill-Switch</h2>
+<div class="mermaid">
+flowchart TD
+  Start([Workout Start]) --> T1["Lade heutigen Plan<br/>{SessionManager}"]
+  T1 --> T2["Zeige erste Übung<br/>{LogbookGrid UI}"]
+  T2 --> T3["Set ausführen{Athlet}"]
+  T3 --> T4["Eingabe Reps/Load/RPE/Pain"]
+  T4 --> T5["emit SetCompleteEvent"]
+  T5 --> T6["sync Set-State{SessionManager}"]
+  T6 --> T7["TUT + Prilepin{SSCEngine}"]
+  T6 --> T8["neural Fatigue 72h{ZNSManager}"]
+  T8 --> Dec1{ZNS Überlastung?}
+  Dec1 -->|ja| K1["🚨 KILL-SWITCH<br/>Stop-Alert"]
+  K1 --> K2["zeige STOP Modal"]
+  K2 --> Sum1["SessionSummary"]
+  Dec1 -->|nein| L1["logge Set"]
+  L1 --> L2["starte Pause-Timer aus SSC"]
+  L2 --> Dec2{weitere Sets?}
+  Dec2 -->|ja| T3
+  Dec2 -->|nein| Dec3{weitere Übungen?}
+  Dec3 -->|ja| N1["nächste Übung laden"]
+  N1 --> T2
+  Dec3 -->|nein| Sum1
+  Sum1 --> S1["Volumen+Dauer+RPE aggregieren"]
+  S1 --> S2["Update 72h ZNS-Score"]
+  S2 --> S3["zeige Summary"]
+  S3 --> Ende([Workout Ende])
+</div>
+
+<!-- ===== 13. BPMN Phase 4 ===== -->
+<h2 id="bpmn4">13. BPMN Phase 4 — Vision-AI Feedback Loop</h2>
+<div class="mermaid">
+flowchart TD
+  Trig([Video Upload<br/>vor/während/nach Training]) --> V1["Video + Übungs-Tag<br/>{VisionInterface UI}"]
+  V1 --> V2["MediaPipe Pose-Keypoints<br/>33 Landmarks{VisionAI}"]
+  V2 --> V3["Gelenkwinkel Hüfte/Schulter/Knie/Ellbogen"]
+  V3 --> V4["Symmetrie links/rechts"]
+  V4 --> V5["WeakLink-Analyse kinetische Kette<br/>{AtlasAICoach}"]
+  V5 --> V6["Abgleich ATLAS-KB Form-Triggers"]
+  V6 --> V7["Top-3 Biomech-Fehler"]
+  V7 --> V8["Messe Übungs-Schwere + Fatigue"]
+  V8 --> V9["Claude generiert Coaching-Text"]
+  V9 --> V10["annotiertes Video Skelett-Overlay"]
+  V10 --> V11["Display im VisionInterface"]
+  V11 --> V12["🔄 ADAPTIVE PLAN UPDATE<br/>{AdaptiveRec}"]
+  V12 --> V13["Push an TabCoach + TabLogbook"]
+  V13 --> V14["adjustiere nächste Session"]
+  V14 --> Loop([Loop zurück → Phase 2/3])
+</div>
+
+<!-- ===== 14. State Machine ===== -->
+<h2 id="state">14. SessionManager State Machine (mit Kill-Switch)</h2>
+<div class="mermaid">
+stateDiagram-v2
+  [*] --> Idle
+  Idle --> Warmup: start_workout
+  Warmup --> ExerciseActive: warmup_complete
+  ExerciseActive --> SetInProgress: begin_set
+  SetInProgress --> LoggingSet: set_finished
+  LoggingSet --> RestPeriod: set_saved
+  RestPeriod --> SetInProgress: rest_done, weitere Sets
+  RestPeriod --> ExerciseActive: letzte Set, weitere Übungen
+  RestPeriod --> VisionCheckOptional: optional form-check
+  VisionCheckOptional --> RestPeriod: check_complete
+  RestPeriod --> SessionSummary: letztes Set+Übung
+
+  SetInProgress --> ZNSKillSwitch: zns_alert
+  LoggingSet --> ZNSKillSwitch: zns_alert
+  RestPeriod --> ZNSKillSwitch: zns_alert
+  ZNSKillSwitch --> SessionSummary: acknowledged
+
+  ExerciseActive --> SessionSummary: user_abort
+  SessionSummary --> [*]: confirmed
+</div>
+
+<!-- ===== 15. Sequence Vision ===== -->
+<h2 id="sequence">15. Sequence — Vision Feedback Loop End-to-End</h2>
+<div class="mermaid">
+sequenceDiagram
+  actor Athlet
+  participant VI as VisionInterface
+  participant API as VisionAPI
+  participant VAI as VisionAI
+  participant KB as KnowledgeBase
+  participant AC as AtlasAICoach
+  participant AR as AdaptiveRec
+  participant SM as SessionManager
+  participant Hub as MainHub
+
+  Athlet->>VI: 1. Video hoch+Übung
+  VI->>API: 2. POST multipart
+  API->>VAI: 3. extract_pose 33 Landmarks
+  VAI-->>API: 4. keypoints+winkel+symmetrie
+  API->>AC: 5. analyze_form_weak_link
+  AC->>KB: 6. get_form_triggers+studien
+  KB-->>AC: 7. relevante Snippets
+  AC-->>API: 8. coaching_feedback+verbesserungen
+  API->>AR: 9. trigger adaptive plan update
+  AR->>SM: 10. update nächste Session-Volumen
+  AR->>Hub: 11. push update an TabCoach/Logbook
+  Hub-->>Athlet: 12. zeige Feedback+neuen Plan
+</div>
+
+<!-- ===== 16. Deployment ===== -->
+<h2 id="deploy">16. Deployment — PWA + Backend Cloud-Topologie</h2>
+<div class="mermaid">
+flowchart LR
+  subgraph Client["📱 Client"]
+    Browser[Browser iOS/Android/Desktop]
+  end
+  subgraph Edge["🌐 Edge (Vercel)"]
+    PWA[atlas-cali-coach.pwa<br/>React/TS Bundle]
+  end
+  subgraph CloudRun["☁️ Cloud Run eu-west"]
+    API[atlas-api<br/>FastAPI]
+    Vision[atlas-vision<br/>MediaPipe]
+    Ingest[atlas-ingest<br/>Celery Job]
+  end
+  subgraph Data["💾 Data"]
+    DB[(Supabase Postgres<br/>+pgvector)]
+    Store[(Supabase Storage)]
+    Cache[(Upstash Redis)]
+  end
+  subgraph AI["🤖 AI"]
+    Anthr[Anthropic API]
+    OAI[OpenAI Embeddings]
+  end
+  subgraph DevOps["🛠️ DevOps"]
+    GH[GitHub Actions CI/CD]
+    Sen[Sentry Monitoring]
+  end
+
+  Browser --> PWA
+  Browser --> API
+  API --> DB
+  API --> Vision
+  API --> Anthr
+  API --> OAI
+  API --> Cache
+  Ingest --> Store
+  Ingest --> DB
+  GH --> PWA
+  GH --> API
+  API --> Sen
+</div>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'default',
+    flowchart: { curve: 'basis', useMaxWidth: true, htmlLabels: true },
+    sequence: { useMaxWidth: true, showSequenceNumbers: false },
+    classDiagram: { useMaxWidth: true },
+    stateDiagram: { useMaxWidth: true }
+  });
+</script>
+
+</body>
+</html>

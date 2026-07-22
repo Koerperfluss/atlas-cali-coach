@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Claude Code" exporterVersion="1.0" comment="Atlas Backend-Code-Generation (Python 3.12 / SQLAlchemy 2.0 / Pydantic v2)"/>
+  <uml:Model xmi:type="uml:Model" name="Atlas_CodeGen_Python" visibility="public">
+
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_ATLAS" name="atlas">
+
+      <!-- Sub-Package: atlas.models (SQLAlchemy ORM Entities) -->
+      <packagedElement xmi:type="uml:Package" xmi:id="PKG_MODELS" name="models">
+
+        <packagedElement xmi:type="uml:Class" xmi:id="PY_USER" name="User" visibility="public">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_USER_id" name="id" visibility="public">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_USER_email" name="email" visibility="public">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_USER_name" name="name" visibility="public">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_USER_rolle" name="rolle" visibility="public">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_USER_created_at" name="created_at" visibility="public">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_USER_streak" name="trainings_streak" visibility="public">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer"/>
+          </ownedAttribute>
+          <ownedOperation xmi:type="uml:Operation" xmi:id="PY_USER_op1" name="login" visibility="public"/>
+          <ownedOperation xmi:type="uml:Operation" xmi:id="PY_USER_op2" name="get_trainings_history" visibility="public"/>
+        </packagedElement>
+
+        <packagedElement xmi:type="uml:Class" xmi:id="PY_PLAN" name="TrainingsPlan" visibility="public">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_PLAN_id" name="id" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_PLAN_user_id" name="user_id" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_PLAN_name" name="name" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_PLAN_ziel" name="ziel" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_PLAN_dauer" name="dauer_wochen" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_PLAN_phase" name="phase" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_PLAN_aktiv" name="ist_aktiv" visibility="public"/>
+        </packagedElement>
+
+        <packagedElement xmi:type="uml:Class" xmi:id="PY_TAG" name="TrainingsTag" visibility="public">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_TAG_id" name="id" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_TAG_plan_id" name="plan_id" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_TAG_wochentag" name="wochentag" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_TAG_fokus" name="fokus" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_TAG_reihenfolge" name="reihenfolge" visibility="public"/>
+        </packagedElement>
+
+        <packagedElement xmi:type="uml:Class" xmi:id="PY_UEB" name="Uebung" visibility="public">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_UEB_id" name="id" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_UEB_name" name="name" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_UEB_kategorie" name="kategorie" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_UEB_muskel" name="primaere_muskelgruppen" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_UEB_video" name="video_url" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_UEB_thumb" name="thumbnail_url" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_UEB_diff" name="schwierigkeit" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_UEB_cues" name="coaching_cues" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_UEB_prog" name="progression_von" visibility="public"/>
+        </packagedElement>
+
+        <packagedElement xmi:type="uml:Class" xmi:id="PY_SESS" name="TrainingsSession" visibility="public">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_SESS_id" name="id" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_SESS_user_id" name="user_id" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_SESS_plan_id" name="plan_id" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_SESS_datum" name="datum" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_SESS_dauer" name="dauer_min" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_SESS_volumen" name="gesamtvolumen" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_SESS_rpe" name="durchschnitt_rpe" visibility="public"/>
+        </packagedElement>
+
+        <packagedElement xmi:type="uml:Class" xmi:id="PY_LOG" name="LogEintrag" visibility="public">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_LOG_id" name="id" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_LOG_session_id" name="session_id" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_LOG_uebung_id" name="uebung_id" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_LOG_set_nr" name="set_nummer" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_LOG_ist_reps" name="ist_reps" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_LOG_ist_rpe" name="ist_rpe" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_LOG_ts" name="timestamp" visibility="public"/>
+        </packagedElement>
+
+        <packagedElement xmi:type="uml:Class" xmi:id="PY_FORM" name="FormAnalyse" visibility="public">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_FORM_id" name="id" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_FORM_user_id" name="user_id" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_FORM_uebung_id" name="uebung_id" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_FORM_video" name="video_url" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_FORM_score" name="form_score" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_FORM_sym" name="symmetrie_score" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_FORM_winkel" name="gelenkwinkel" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_FORM_verb" name="verbesserungen" visibility="public"/>
+        </packagedElement>
+
+        <packagedElement xmi:type="uml:Class" xmi:id="PY_WISSEN" name="WissensEintrag" visibility="public">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_WISSEN_id" name="id" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_WISSEN_user_id" name="user_id" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_WISSEN_typ" name="typ" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_WISSEN_titel" name="titel" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_WISSEN_inhalt" name="inhalt" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_WISSEN_tags" name="tags" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="PY_WISSEN_embedding" name="embedding" visibility="public"/>
+        </packagedElement>
+
+      </packagedElement>
+
+      <!-- Sub-Package: atlas.schemas (Pydantic DTOs) -->
+      <packagedElement xmi:type="uml:Package" xmi:id="PKG_SCHEMAS" name="schemas">
+
+        <packagedElement xmi:type="uml:Class" xmi:id="DTO_USER" name="UserSchema" visibility="public">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="DTO_USER_id" name="id" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="DTO_USER_email" name="email" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="DTO_USER_name" name="name" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="DTO_USER_rolle" name="rolle" visibility="public"/>
+        </packagedElement>
+
+        <packagedElement xmi:type="uml:Class" xmi:id="DTO_USER_CREATE" name="UserCreate" visibility="public">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="DTO_USER_CREATE_email" name="email" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="DTO_USER_CREATE_pw" name="password" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="DTO_USER_CREATE_name" name="name" visibility="public"/>
+        </packagedElement>
+
+        <packagedElement xmi:type="uml:Class" xmi:id="DTO_LOG_CREATE" name="LogEintragCreate" visibility="public">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="DTO_LOG_CREATE_uebung" name="uebung_id" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="DTO_LOG_CREATE_set" name="set_nummer" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="DTO_LOG_CREATE_reps" name="ist_reps" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="DTO_LOG_CREATE_rpe" name="ist_rpe" visibility="public"/>
+        </packagedElement>
+
+        <packagedElement xmi:type="uml:Class" xmi:id="DTO_FORM_RESULT" name="FormAnalyseResult" visibility="public">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="DTO_FORM_RESULT_score" name="form_score" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="DTO_FORM_RESULT_sym" name="symmetrie_score" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="DTO_FORM_RESULT_verb" name="verbesserungen" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="DTO_FORM_RESULT_video" name="annotiertes_video_url" visibility="public"/>
+        </packagedElement>
+
+      </packagedElement>
+
+      <!-- Sub-Package: atlas.services -->
+      <packagedElement xmi:type="uml:Package" xmi:id="PKG_SERVICES" name="services">
+
+        <packagedElement xmi:type="uml:Class" xmi:id="SVC_KI" name="AtlasKIService" visibility="public">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="SVC_KI_model" name="model" visibility="private"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="SVC_KI_sysprompt" name="system_prompt" visibility="private"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="SVC_KI_window" name="rag_context_window" visibility="private"/>
+          <ownedOperation xmi:type="uml:Operation" xmi:id="SVC_KI_op1" name="chat" visibility="public"/>
+          <ownedOperation xmi:type="uml:Operation" xmi:id="SVC_KI_op2" name="analyze_form" visibility="public"/>
+          <ownedOperation xmi:type="uml:Operation" xmi:id="SVC_KI_op3" name="generate_plan" visibility="public"/>
+          <ownedOperation xmi:type="uml:Operation" xmi:id="SVC_KI_op4" name="recommend_progression" visibility="public"/>
+          <ownedOperation xmi:type="uml:Operation" xmi:id="SVC_KI_op5" name="load_rag_context" visibility="public"/>
+        </packagedElement>
+
+        <packagedElement xmi:type="uml:Class" xmi:id="SVC_FORM" name="FormCheckService" visibility="public">
+          <ownedOperation xmi:type="uml:Operation" xmi:id="SVC_FORM_op1" name="upload_and_analyze" visibility="public"/>
+          <ownedOperation xmi:type="uml:Operation" xmi:id="SVC_FORM_op2" name="extract_pose" visibility="public"/>
+          <ownedOperation xmi:type="uml:Operation" xmi:id="SVC_FORM_op3" name="compute_symmetry" visibility="public"/>
+          <ownedOperation xmi:type="uml:Operation" xmi:id="SVC_FORM_op4" name="generate_overlay" visibility="public"/>
+        </packagedElement>
+
+      </packagedElement>
+
+    </packagedElement>
+  </uml:Model>
+
+  <!-- ===== Sparx EA Extensions: code-gen metadata ===== -->
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <elements>
+      <!-- ORM Entity-Klassen: Python + SQLAlchemy Stereotype -->
+      <element xmi:idref="PY_USER" xmi:type="uml:Class" name="User" scope="public">
+        <model package="PKG_MODELS" tpos="0"/>
+        <properties documentation="SQLAlchemy ORM Entity: users-Table. Repraesentiert einen Athleten oder Trainer." stereotype="entity" sType="Class" nType="0" scope="public" isSpecification="false" isActive="false" gentype="Python" genfile="atlas/models/user.py"/>
+        <project author="Atlas" version="1.0" phase="1.0" status="Proposed"/>
+        <code gentype="Python" genoptions="GenerateNamespace=0;PrintHeaders=1;UseAttributesInGetterSetter=0;" genlinks="Generate Links=0;"/>
+        <style appearance="BackColor=-1;BorderColor=-1;BorderLineWidth=-1;FontColor=-1;VSwimLanes=1;HSwimLanes=1;BorderStyle=0;"/>
+        <extendedProperties tagged="" package_name="atlas.models"/>
+      </element>
+      <element xmi:idref="PY_PLAN" xmi:type="uml:Class" name="TrainingsPlan" scope="public">
+        <model package="PKG_MODELS" tpos="1"/>
+        <properties documentation="SQLAlchemy ORM Entity: trainings_plaene-Table." stereotype="entity" sType="Class" nType="0" scope="public" gentype="Python" genfile="atlas/models/trainings_plan.py"/>
+        <code gentype="Python"/>
+        <extendedProperties package_name="atlas.models"/>
+      </element>
+      <element xmi:idref="PY_TAG" xmi:type="uml:Class" name="TrainingsTag" scope="public">
+        <model package="PKG_MODELS" tpos="2"/>
+        <properties documentation="SQLAlchemy ORM Entity: Wochentag im TrainingsPlan." stereotype="entity" sType="Class" nType="0" scope="public" gentype="Python" genfile="atlas/models/trainings_tag.py"/>
+        <code gentype="Python"/>
+        <extendedProperties package_name="atlas.models"/>
+      </element>
+      <element xmi:idref="PY_UEB" xmi:type="uml:Class" name="Uebung" scope="public">
+        <model package="PKG_MODELS" tpos="3"/>
+        <properties documentation="SQLAlchemy ORM Entity: uebungen-Table. Calisthenics-Uebung mit Video, Cues, Progression-Verknuepfung." stereotype="entity" sType="Class" nType="0" scope="public" gentype="Python" genfile="atlas/models/uebung.py"/>
+        <code gentype="Python"/>
+        <extendedProperties package_name="atlas.models"/>
+      </element>
+      <element xmi:idref="PY_SESS" xmi:type="uml:Class" name="TrainingsSession" scope="public">
+        <model package="PKG_MODELS" tpos="4"/>
+        <properties documentation="SQLAlchemy ORM Entity: trainings_sessions-Table." stereotype="entity" sType="Class" nType="0" scope="public" gentype="Python" genfile="atlas/models/trainings_session.py"/>
+        <code gentype="Python"/>
+        <extendedProperties package_name="atlas.models"/>
+      </element>
+      <element xmi:idref="PY_LOG" xmi:type="uml:Class" name="LogEintrag" scope="public">
+        <model package="PKG_MODELS" tpos="5"/>
+        <properties documentation="SQLAlchemy ORM Entity: log_eintraege-Table. Set-by-Set Logbuch." stereotype="entity" sType="Class" nType="0" scope="public" gentype="Python" genfile="atlas/models/log_eintrag.py"/>
+        <code gentype="Python"/>
+        <extendedProperties package_name="atlas.models"/>
+      </element>
+      <element xmi:idref="PY_FORM" xmi:type="uml:Class" name="FormAnalyse" scope="public">
+        <model package="PKG_MODELS" tpos="6"/>
+        <properties documentation="SQLAlchemy ORM Entity: form_analysen-Table." stereotype="entity" sType="Class" nType="0" scope="public" gentype="Python" genfile="atlas/models/form_analyse.py"/>
+        <code gentype="Python"/>
+        <extendedProperties package_name="atlas.models"/>
+      </element>
+      <element xmi:idref="PY_WISSEN" xmi:type="uml:Class" name="WissensEintrag" scope="public">
+        <model package="PKG_MODELS" tpos="7"/>
+        <properties documentation="SQLAlchemy ORM Entity: wissens_eintraege-Table mit pgvector-Embedding." stereotype="entity" sType="Class" nType="0" scope="public" gentype="Python" genfile="atlas/models/wissens_eintrag.py"/>
+        <code gentype="Python"/>
+        <extendedProperties package_name="atlas.models"/>
+      </element>
+
+      <!-- DTOs: Pydantic v2 BaseModel -->
+      <element xmi:idref="DTO_USER" xmi:type="uml:Class" name="UserSchema" scope="public">
+        <model package="PKG_SCHEMAS" tpos="0"/>
+        <properties documentation="Pydantic Response-Schema fuer User-Daten." stereotype="dto" sType="Class" nType="0" scope="public" gentype="Python" genfile="atlas/schemas/user.py"/>
+        <code gentype="Python"/>
+        <extendedProperties package_name="atlas.schemas"/>
+      </element>
+      <element xmi:idref="DTO_USER_CREATE" xmi:type="uml:Class" name="UserCreate" scope="public">
+        <model package="PKG_SCHEMAS" tpos="1"/>
+        <properties documentation="Pydantic Request-Schema fuer User-Registration." stereotype="dto" sType="Class" nType="0" scope="public" gentype="Python" genfile="atlas/schemas/user_create.py"/>
+        <code gentype="Python"/>
+        <extendedProperties package_name="atlas.schemas"/>
+      </element>
+      <element xmi:idref="DTO_LOG_CREATE" xmi:type="uml:Class" name="LogEintragCreate" scope="public">
+        <model package="PKG_SCHEMAS" tpos="2"/>
+        <properties documentation="Pydantic Request-Schema fuer Set-Logging." stereotype="dto" sType="Class" nType="0" scope="public" gentype="Python" genfile="atlas/schemas/log_eintrag_create.py"/>
+        <code gentype="Python"/>
+        <extendedProperties package_name="atlas.schemas"/>
+      </element>
+      <element xmi:idref="DTO_FORM_RESULT" xmi:type="uml:Class" name="FormAnalyseResult" scope="public">
+        <model package="PKG_SCHEMAS" tpos="3"/>
+        <properties documentation="Pydantic Response-Schema fuer Form-Check-Output." stereotype="dto" sType="Class" nType="0" scope="public" gentype="Python" genfile="atlas/schemas/form_analyse_result.py"/>
+        <code gentype="Python"/>
+        <extendedProperties package_name="atlas.schemas"/>
+      </element>
+
+      <!-- Services: Plain Python class -->
+      <element xmi:idref="SVC_KI" xmi:type="uml:Class" name="AtlasKIService" scope="public">
+        <model package="PKG_SERVICES" tpos="0"/>
+        <properties documentation="Service-Wrapper fuer Claude-API + RAG-Pipeline." stereotype="service" sType="Class" nType="0" scope="public" gentype="Python" genfile="atlas/services/atlas_ki_service.py"/>
+        <code gentype="Python"/>
+        <extendedProperties package_name="atlas.services"/>
+      </element>
+      <element xmi:idref="SVC_FORM" xmi:type="uml:Class" name="FormCheckService" scope="public">
+        <model package="PKG_SERVICES" tpos="1"/>
+        <properties documentation="Service: Video-Upload -> Pose-Estimation -> Symmetrie-Score -> Annotation." stereotype="service" sType="Class" nType="0" scope="public" gentype="Python" genfile="atlas/services/form_check_service.py"/>
+        <code gentype="Python"/>
+        <extendedProperties package_name="atlas.services"/>
+      </element>
+    </elements>
+    <diagrams>
+      <diagram xmi:id="DGM_PY" diagramType="Logical">
+        <model package="PKG_ATLAS" owner="PKG_ATLAS"/>
+        <properties name="Atlas Backend Code-Gen (Python)" type="Logical"/>
+      </diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>

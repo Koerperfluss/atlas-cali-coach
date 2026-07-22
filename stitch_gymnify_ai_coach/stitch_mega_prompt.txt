@@ -1,0 +1,45 @@
+# MISSION: BUILD GYMNIFY PRO (92KG CALISTHENICS COACH)
+
+## 1. PROJECT ARCHITECTURE & LOGIC
+I am providing the core logic of my app. Use this to generate a high-fidelity visual UI.
+
+### THE SCIENTIFIC ENGINE (Swift)
+```swift
+// Logic for 92kg Athlete
+public class ScientificEngine {
+    public var bodyWeight: Double = 92.0
+    public var height: Double = 185.0
+    public let plancheNegativeIntensityFactor: Double = 2.36
+    
+    // Torque Calculation: τ = L * m * g * cos(θ)
+    public func calculateTorque(for skill: SkillType, progression: ProgressionLevel) -> Double {
+        let m = bodyWeight
+        let L = estimateLeverLength(height: height, progression: progression)
+        return L * m * 9.81 / 100.0
+    }
+}
+```
+
+### THE 5-5-5 SYSTEM (Research Data)
+- **Goal:** 3 sets of 5s clean holds (High/Mid/Low position).
+- **SSC (Steady State Cycle):** 8-12 weeks at one level for tendon health.
+- **Progression:** Only move to the next 'Gate' if form is 'Clean'.
+
+### DATA MODELS (SwiftData)
+- **WorkoutLog:** Stores sets, RPE, Form Quality (clean/breaking/failed).
+- **ZNSLog:** Calculates Readiness Score (0-100%) based on Sleep and Soreness.
+
+## 2. UI DESIGN SYSTEM (Tokens)
+- **Background:** #0D1219 (Deep Navy/Black)
+- **Primary:** #FF7300 (Gymnastics Orange)
+- **Status Colors:** Ready Green (#00FF00), Warning Orange (#FFA500), Fail Red (#FF0000).
+- **Style:** Futuristic, Data-Driven, 'Cyber-Science'.
+
+## 3. CORE SCREENS TO GENERATE
+1. **DASHBOARD:** Show ZNS Readiness %, Current Torque (Nm), and SSC Progress.
+2. **5-5-5 TIMER:** A specialized workout screen with 3 'Gate' indicators and a 5s countdown.
+3. **ATLAS COACH CHAT:** A clinical AI assistant interface (Loki/Atlas).
+4. **VISION FEEDBACK:** A video overlay showing 'PPT-Stability' (Hollow Body) checkpoints.
+
+## 4. CODE CONTEXT (SwiftUI / React)
+The app uses a mix of React for the web-dashboard and SwiftUI for the native iOS app. Generate the new UI specifically as a **modern mobile interface**.

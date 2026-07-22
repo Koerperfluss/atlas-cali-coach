@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise Architect — Import-Anleitung</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    max-width: 1000px; margin: 40px auto; padding: 0 24px;
+    background: #f8f9fa; color: #1a1a2e; line-height: 1.7;
+  }
+  h1 { font-size: 2em; color: #0f3460; border-bottom: 3px solid #e94560; padding-bottom: 12px; margin: 24px 0 16px; }
+  h2 { font-size: 1.5em; color: #16213e; margin: 20px 0 12px; }
+  h3 { font-size: 1.2em; color: #0f3460; margin: 16px 0 8px; }
+  p { margin: 8px 0; }
+  ul, ol { padding-left: 24px; margin: 8px 0; }
+  li { margin: 4px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+  th, td { border: 1px solid #ddd; padding: 10px 14px; text-align: left; }
+  th { background: #0f3460; color: white; font-weight: 600; }
+  tr:nth-child(even) { background: #f0f0f5; }
+  code { font-family: 'JetBrains Mono', monospace; background: #e8e8ee; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #1a1a2e; color: #e0e0e0; padding: 20px; border-radius: 8px; overflow-x: auto; margin: 16px 0; font-family: 'JetBrains Mono', monospace; font-size: 0.85em; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; }
+  .badge { display: inline-block; background: #e94560; color: white; padding: 2px 10px; border-radius: 12px; font-size: 0.8em; margin: 2px; }
+  .header-bar { background: linear-gradient(135deg, #0f3460 0%, #16213e 100%); color: white; padding: 24px; border-radius: 12px; margin-bottom: 24px; }
+  .header-bar h1 { color: white; border-bottom: 2px solid #e94560; }
+  .header-bar p { color: #b0b0cc; }
+  hr { border: none; border-top: 2px solid #ddd; margin: 24px 0; }
+  .sql-keyword { color: #569cd6; font-weight: bold; }
+  .sql-comment { color: #6a9955; font-style: italic; }
+  .sql-string { color: #ce9178; }
+  .sql-type { color: #4ec9b0; }
+  @media print {
+    body { max-width: 100%; margin: 0; padding: 16px; background: white; }
+    .header-bar { break-after: avoid; }
+    pre { white-space: pre-wrap; word-break: break-all; }
+  }
+</style>
+</head>
+<body>
+<div class="header-bar"><h1>Enterprise Architect — Import-Anleitung</h1><p>Quelle: 03_Diagramme\EA_IMPORT_ANLEITUNG.md | Atlas App Projekt</p></div>
+<h1>Enterprise Architect — Import-Anleitung</h1>
+<br>
+<h2>XMI-Dateien in EA importieren</h2>
+<br>
+<h3>Schritt 1: Neues Projekt erstellen</h3>
+<p>1. Enterprise Architect oeffnen</p>
+<p>2. <strong>File → New Project</strong></p>
+<p>3. Name: <code>Atlas_Calisthenics_App</code></p>
+<p>4. Speicherort: <code>C:\Users\lechn\Desktop\Atlas_App_Projekt\03_Diagramme\EA_Projekt\Atlas.eapx</code></p>
+<p>5. <strong>Create</strong> klicken</p>
+<br>
+<h3>Schritt 2: XMI-Dateien importieren</h3>
+<p>Fuer JEDE der 5 XML-Dateien:</p>
+<br>
+<p>1. Rechtsklick auf <strong>Model</strong> im Browser-Panel (links)</p>
+<p>2. <strong>Import/Export → Import Package from XMI File...</strong></p>
+<p>3. Datei auswaehlen:</p>
+<ul>
+<li><code>Atlas_UseCase.xml</code> — Use-Case-Diagramm (Akteure + Anwendungsfaelle)</li>
+<li><code>Atlas_Activity_Hauptfluss.xml</code> — Programmablaufdiagramm (Activity Diagram)</li>
+<li><code>Atlas_Klassendiagramm.xml</code> — Datenmodell (9 Klassen)</li>
+<li><code>Atlas_Komponentendiagramm.xml</code> — Systemarchitektur (4 Schichten)</li>
+<li><code>Atlas_Sequenz_FormCheck.xml</code> — Sequenzdiagramm (Form-Check Ablauf)</li>
+<li><code>Atlas_Zustandsdiagramm.xml</code> — Zustandsautomat (Training Session)</li>
+<p>4. <strong>Import</strong> klicken</p>
+<p>5. Diagramm wird unter dem Model-Knoten angelegt</p>
+</ul>
+<br>
+<h3>Schritt 3: Diagramme visuell anordnen</h3>
+<p>Nach dem Import sind die Elemente da, aber noch nicht angeordnet:</p>
+<p>1. Rechtsklick auf importiertes Package → <strong>Add Diagram</strong></p>
+<p>2. Diagrammtyp waehlen (Use Case / Activity / Class / Component / Sequence / State)</p>
+<p>3. Elemente aus dem Browser per Drag-and-Drop ins Diagramm ziehen</p>
+<p>4. EA&#x27;s Auto-Layout nutzen: <strong>Diagram → Layout → Auto Layout</strong></p>
+<br>
+<h3>Alternative: Manuell erstellen</h3>
+<p>Falls XMI-Import Probleme macht, nutze die Dateien als <strong>Vorlage</strong> und erstelle die Diagramme manuell:</p>
+<ul>
+<li>Alle Elemente, Attribute, Methoden und Beziehungen sind in den XML-Dateien dokumentiert</li>
+<li>Einfach die Struktur 1:1 in EA nachbauen</li>
+</ul>
+<br>
+<hr>
+<br>
+<h2>Diagramm-Uebersicht</h2>
+<br>
+<table>
+<tr><th>Nr</th><th>Datei</th><th>Diagrammtyp</th><th>Inhalt</th></tr>
+<tr><td>1</td><td>Atlas_UseCase.xml</td><td>Use Case</td><td>4 Akteure, 24 Use Cases in 4 Packages</td></tr>
+<tr><td>2</td><td>Atlas_Activity_Hauptfluss.xml</td><td>Activity (PAD)</td><td>Hauptfluss mit 4 Pfaden (Training/FormCheck/UebungsDB/Chat)</td></tr>
+<tr><td>3</td><td>Atlas_Klassendiagramm.xml</td><td>Class</td><td>9 Klassen, 12 Assoziationen, Calisthenics-Datenmodell</td></tr>
+<tr><td>4</td><td>Atlas_Komponentendiagramm.xml</td><td>Component</td><td>4-Schichten-Architektur (FE/API/KI/Data)</td></tr>
+<tr><td>5</td><td>Atlas_Sequenz_FormCheck.xml</td><td>Sequence</td><td>17-Schritt Form-Check-Ablauf mit 7 Lifelines</td></tr>
+<tr><td>6</td><td>Atlas_Zustandsdiagramm.xml</td><td>State Machine</td><td>Training-Session Lebenszyklus (8 States)</td></tr>
+</table>
+<br>
+</body></html>

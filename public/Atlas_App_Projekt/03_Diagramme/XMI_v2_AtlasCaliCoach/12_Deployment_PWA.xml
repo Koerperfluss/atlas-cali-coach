@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Claude Code" exporterVersion="1.0" comment="ATLAS Cali Coach V2 - PWA Deployment Topology"/>
+  <uml:Model xmi:type="uml:Model" name="Deployment_PWA" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_DEP" name="Deployment PWA und Backend">
+
+      <packagedElement xmi:type="uml:Node" xmi:id="N_BROWSER" name="Browser (Safari iOS_Chrome Android_Desktop)"/>
+      <packagedElement xmi:type="uml:Node" xmi:id="N_VERCEL" name="Vercel Edge (PWA Hosting)"/>
+      <packagedElement xmi:type="uml:Node" xmi:id="N_CLOUDRUN_API" name="Cloud Run (FastAPI Backend)"/>
+      <packagedElement xmi:type="uml:Node" xmi:id="N_CLOUDRUN_VISION" name="Cloud Run (VisionAI MediaPipe Service)"/>
+      <packagedElement xmi:type="uml:Node" xmi:id="N_CLOUDRUN_INGEST" name="Cloud Run (Knowledge Ingestion Job)"/>
+      <packagedElement xmi:type="uml:Node" xmi:id="N_SUPABASE" name="Supabase Managed (Postgres und pgvector)"/>
+      <packagedElement xmi:type="uml:Node" xmi:id="N_STORAGE" name="Supabase Storage (S3 API)"/>
+      <packagedElement xmi:type="uml:Node" xmi:id="N_UPSTASH" name="Upstash Redis Serverless"/>
+      <packagedElement xmi:type="uml:Node" xmi:id="N_CDN" name="Cloudflare CDN (Static Assets)"/>
+      <packagedElement xmi:type="uml:Node" xmi:id="N_ANTHROPIC" name="Anthropic API (Claude Sonnet plus Haiku)"/>
+      <packagedElement xmi:type="uml:Node" xmi:id="N_OPENAI" name="OpenAI API (Embeddings)"/>
+      <packagedElement xmi:type="uml:Node" xmi:id="N_GH" name="GitHub Actions (CI_CD)"/>
+      <packagedElement xmi:type="uml:Node" xmi:id="N_SENTRY" name="Sentry (Error_Monitoring)"/>
+
+      <!-- Artifacts -->
+      <packagedElement xmi:type="uml:Artifact" xmi:id="A_PWA" name="atlas-cali-coach.pwa (React_TS Bundle)"/>
+      <packagedElement xmi:type="uml:Artifact" xmi:id="A_API" name="atlas-api.docker (Python 3.12 FastAPI)"/>
+      <packagedElement xmi:type="uml:Artifact" xmi:id="A_VISION" name="atlas-vision.docker (MediaPipe plus OpenCV)"/>
+      <packagedElement xmi:type="uml:Artifact" xmi:id="A_INGEST" name="atlas-ingest.docker (Celery Knowledge_Ingestion)"/>
+      <packagedElement xmi:type="uml:Artifact" xmi:id="A_DB" name="atlas_db (Postgres15 plus pgvector)"/>
+      <packagedElement xmi:type="uml:Artifact" xmi:id="A_BUCKET_V" name="atlas-videos (Bucket)"/>
+      <packagedElement xmi:type="uml:Artifact" xmi:id="A_BUCKET_PDF" name="atlas-knowledge-pdfs (Bucket)"/>
+
+      <!-- Deployments -->
+      <packagedElement xmi:type="uml:Deployment" xmi:id="DPL_01" client="A_PWA" supplier="N_VERCEL"/>
+      <packagedElement xmi:type="uml:Deployment" xmi:id="DPL_02" client="A_API" supplier="N_CLOUDRUN_API"/>
+      <packagedElement xmi:type="uml:Deployment" xmi:id="DPL_03" client="A_VISION" supplier="N_CLOUDRUN_VISION"/>
+      <packagedElement xmi:type="uml:Deployment" xmi:id="DPL_04" client="A_INGEST" supplier="N_CLOUDRUN_INGEST"/>
+      <packagedElement xmi:type="uml:Deployment" xmi:id="DPL_05" client="A_DB" supplier="N_SUPABASE"/>
+      <packagedElement xmi:type="uml:Deployment" xmi:id="DPL_06" client="A_BUCKET_V" supplier="N_STORAGE"/>
+      <packagedElement xmi:type="uml:Deployment" xmi:id="DPL_07" client="A_BUCKET_PDF" supplier="N_STORAGE"/>
+
+      <!-- Communication Paths -->
+      <packagedElement xmi:type="uml:Association" xmi:id="CP_01" memberEnd="CP_01_e1 CP_01_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="CP_01_e1" type="N_BROWSER" association="CP_01"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="CP_01_e2" type="N_VERCEL" association="CP_01"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="CP_02" memberEnd="CP_02_e1 CP_02_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="CP_02_e1" type="N_BROWSER" association="CP_02"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="CP_02_e2" type="N_CLOUDRUN_API" association="CP_02"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="CP_03" memberEnd="CP_03_e1 CP_03_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="CP_03_e1" type="N_CLOUDRUN_API" association="CP_03"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="CP_03_e2" type="N_SUPABASE" association="CP_03"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="CP_04" memberEnd="CP_04_e1 CP_04_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="CP_04_e1" type="N_CLOUDRUN_API" association="CP_04"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="CP_04_e2" type="N_CLOUDRUN_VISION" association="CP_04"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="CP_05" memberEnd="CP_05_e1 CP_05_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="CP_05_e1" type="N_CLOUDRUN_API" association="CP_05"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="CP_05_e2" type="N_ANTHROPIC" association="CP_05"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="CP_06" memberEnd="CP_06_e1 CP_06_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="CP_06_e1" type="N_CLOUDRUN_API" association="CP_06"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="CP_06_e2" type="N_OPENAI" association="CP_06"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="CP_07" memberEnd="CP_07_e1 CP_07_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="CP_07_e1" type="N_CLOUDRUN_API" association="CP_07"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="CP_07_e2" type="N_UPSTASH" association="CP_07"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="CP_08" memberEnd="CP_08_e1 CP_08_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="CP_08_e1" type="N_CLOUDRUN_INGEST" association="CP_08"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="CP_08_e2" type="N_STORAGE" association="CP_08"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="CP_09" memberEnd="CP_09_e1 CP_09_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="CP_09_e1" type="N_GH" association="CP_09"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="CP_09_e2" type="N_VERCEL" association="CP_09"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="CP_10" memberEnd="CP_10_e1 CP_10_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="CP_10_e1" type="N_GH" association="CP_10"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="CP_10_e2" type="N_CLOUDRUN_API" association="CP_10"/>
+      </packagedElement>
+
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <diagrams>
+      <diagram xmi:id="DGM_DEP" diagramType="Deployment">
+        <model package="PKG_DEP" owner="PKG_DEP"/>
+        <properties name="ATLAS PWA Deployment" type="Deployment"/>
+      </diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>

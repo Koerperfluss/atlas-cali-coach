@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Claude Code" exporterVersion="1.0" comment="ATLAS Cali Coach V2 - Use Case Diagramm"/>
+  <uml:Model xmi:type="uml:Model" name="ATLAS_UseCases" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_UC" name="ATLAS Cali Coach Use Cases">
+
+      <packagedElement xmi:type="uml:Actor" xmi:id="UCA_01" name="Athlet"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="UCA_02" name="Trainer"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="UCA_03" name="AtlasAICoach"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="UCA_04" name="VisionAI"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="UCA_05" name="ZNSManager"/>
+
+      <packagedElement xmi:type="uml:Package" xmi:id="UC_PKG_COACH" name="UseCases TabCoach">
+        <packagedElement xmi:type="uml:UseCase" xmi:id="UC_C01" name="Onboarding durchfuehren"/>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="UC_C02" name="Individualisierten Plan generieren"/>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="UC_C03" name="Coaching-Frage stellen"/>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="UC_C04" name="Adaptive Empfehlung erhalten"/>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="UC_C05" name="WeakLink-Analyse einsehen"/>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="UC_C06" name="ZNS-Recovery-Status anzeigen"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Package" xmi:id="UC_PKG_LOG" name="UseCases TabLogbook">
+        <packagedElement xmi:type="uml:UseCase" xmi:id="UC_L01" name="Workout starten"/>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="UC_L02" name="Set loggen mit Pain-Slider"/>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="UC_L03" name="Pause-Timer nutzen"/>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="UC_L04" name="SessionSummary einsehen"/>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="UC_L05" name="Kill-Switch akzeptieren"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Package" xmi:id="UC_PKG_DB" name="UseCases TabDatabase">
+        <packagedElement xmi:type="uml:UseCase" xmi:id="UC_D01" name="Uebungen browsen mit Biomech-Tags"/>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="UC_D02" name="Medien hochladen (Video/Bild)"/>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="UC_D03" name="Auto-Beschreibung generieren"/>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="UC_D04" name="Progression/Regression verknuepfen"/>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="UC_D05" name="Uebung in Plan einfuegen"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Package" xmi:id="UC_PKG_OVR" name="UseCases TabOverview">
+        <packagedElement xmi:type="uml:UseCase" xmi:id="UC_O01" name="Performance-Telemetry einsehen"/>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="UC_O02" name="Volumen-Verlauf analysieren"/>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="UC_O03" name="Readiness-Tile checken"/>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="UC_O04" name="ZNS-Kurven betrachten"/>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="UC_O05" name="SSC-Efficiency analysieren"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Package" xmi:id="UC_PKG_VISION" name="UseCases VisionInterface">
+        <packagedElement xmi:type="uml:UseCase" xmi:id="UC_V01" name="Video aufzeichnen oder hochladen"/>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="UC_V02" name="Pose-Estimation anstossen"/>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="UC_V03" name="Annotiertes Video einsehen"/>
+        <packagedElement xmi:type="uml:UseCase" xmi:id="UC_V04" name="Adaptive Plan-Update aus Form erhalten"/>
+      </packagedElement>
+
+      <!-- Assoziationen -->
+      <packagedElement xmi:type="uml:Association" xmi:id="UCAS_01" memberEnd="UCAS_01_e1 UCAS_01_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="UCAS_01_e1" type="UCA_01" association="UCAS_01"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="UCAS_01_e2" type="UC_C01" association="UCAS_01"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="UCAS_02" memberEnd="UCAS_02_e1 UCAS_02_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="UCAS_02_e1" type="UCA_01" association="UCAS_02"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="UCAS_02_e2" type="UC_C03" association="UCAS_02"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="UCAS_03" memberEnd="UCAS_03_e1 UCAS_03_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="UCAS_03_e1" type="UCA_01" association="UCAS_03"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="UCAS_03_e2" type="UC_L01" association="UCAS_03"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="UCAS_04" memberEnd="UCAS_04_e1 UCAS_04_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="UCAS_04_e1" type="UCA_01" association="UCAS_04"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="UCAS_04_e2" type="UC_L02" association="UCAS_04"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="UCAS_05" memberEnd="UCAS_05_e1 UCAS_05_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="UCAS_05_e1" type="UCA_01" association="UCAS_05"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="UCAS_05_e2" type="UC_V01" association="UCAS_05"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="UCAS_10" memberEnd="UCAS_10_e1 UCAS_10_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="UCAS_10_e1" type="UCA_02" association="UCAS_10"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="UCAS_10_e2" type="UC_C02" association="UCAS_10"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="UCAS_20" memberEnd="UCAS_20_e1 UCAS_20_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="UCAS_20_e1" type="UCA_03" association="UCAS_20"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="UCAS_20_e2" type="UC_C02" association="UCAS_20"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="UCAS_21" memberEnd="UCAS_21_e1 UCAS_21_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="UCAS_21_e1" type="UCA_03" association="UCAS_21"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="UCAS_21_e2" type="UC_C04" association="UCAS_21"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="UCAS_22" memberEnd="UCAS_22_e1 UCAS_22_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="UCAS_22_e1" type="UCA_03" association="UCAS_22"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="UCAS_22_e2" type="UC_D03" association="UCAS_22"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="UCAS_30" memberEnd="UCAS_30_e1 UCAS_30_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="UCAS_30_e1" type="UCA_04" association="UCAS_30"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="UCAS_30_e2" type="UC_V02" association="UCAS_30"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="UCAS_31" memberEnd="UCAS_31_e1 UCAS_31_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="UCAS_31_e1" type="UCA_04" association="UCAS_31"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="UCAS_31_e2" type="UC_C05" association="UCAS_31"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="UCAS_40" memberEnd="UCAS_40_e1 UCAS_40_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="UCAS_40_e1" type="UCA_05" association="UCAS_40"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="UCAS_40_e2" type="UC_L05" association="UCAS_40"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="UCAS_41" memberEnd="UCAS_41_e1 UCAS_41_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="UCAS_41_e1" type="UCA_05" association="UCAS_41"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="UCAS_41_e2" type="UC_C06" association="UCAS_41"/>
+      </packagedElement>
+
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <diagrams>
+      <diagram xmi:id="DGM_UC2" diagramType="UseCase">
+        <model package="PKG_UC" owner="PKG_UC"/>
+        <properties name="ATLAS Use Cases" type="UseCase"/>
+      </diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>

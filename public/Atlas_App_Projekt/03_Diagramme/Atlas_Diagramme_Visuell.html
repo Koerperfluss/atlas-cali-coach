@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Atlas — Alle Diagramme visuell</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.0/dist/mermaid.min.js"></script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         max-width: 1400px; margin: 2rem auto; padding: 0 2rem; background: #fafafa; color: #222; }
+  h1 { color: #1a3a5c; border-bottom: 3px solid #3b82f6; padding-bottom: .5rem; }
+  h2 { color: #1a3a5c; margin-top: 3rem; padding: .8rem 1rem; background: linear-gradient(90deg, #3b82f6, #60a5fa); color: white; border-radius: 8px; }
+  details { background: white; border-radius: 8px; padding: 1rem 1.5rem; margin: 1rem 0; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  summary { font-weight: 600; cursor: pointer; padding: .5rem; font-size: 1.1rem; }
+  .mermaid { background: white; padding: 2rem; border-radius: 8px; text-align: center; }
+  .info { background: #eff6ff; border-left: 4px solid #3b82f6; padding: 1rem; margin: 1rem 0; border-radius: 4px; }
+  nav a { margin-right: 1rem; color: #3b82f6; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  code { background: #f0f0f0; padding: .15rem .4rem; border-radius: 3px; font-size: .9em; }
+</style>
+</head>
+<body>
+
+<h1>Atlas Calisthenics App — Alle Diagramme visuell</h1>
+<div class="info">
+  <strong>Tipp:</strong> Diese Datei rendert alle 6 UML-Diagramme direkt im Browser (via Mermaid.js).
+  Zum Drucken/Exportieren: rechtsklick auf ein Diagramm &rarr; "Speichern als..." oder Browser-Print &rarr; PDF.
+</div>
+
+<nav>
+  <a href="#usecase">1. Use Case</a>
+  <a href="#activity">2. Activity</a>
+  <a href="#klassen">3. Klassen</a>
+  <a href="#komponenten">4. Komponenten</a>
+  <a href="#sequenz">5. Sequenz</a>
+  <a href="#zustand">6. Zustand</a>
+</nav>
+
+<!-- ============== 1. USE CASE ============== -->
+<h2 id="usecase">1. Use Case Diagramm — 4 Akteure, 29 Use Cases</h2>
+<div class="mermaid">
+flowchart LR
+  Athlet(["👤 Athlet"]):::actor
+  Trainer(["🏋️ Trainer"]):::actor
+  KI(["🤖 Atlas KI"]):::actor
+  Media(["📺 Medien-API"]):::actor
+
+  subgraph Coach["Tab 1: KI Coach"]
+    UC101(("Training planen"))
+    UC102(("Plan adaptieren"))
+    UC103(("Video hochladen"))
+    UC104(("Form-Feedback"))
+    UC105(("Symmetrie prüfen"))
+    UC106(("Coaching-Frage"))
+    UC107(("Progression Empfehlung"))
+    UC108(("RPE anpassen"))
+    UC109(("Deload Empfehlung"))
+  end
+
+  subgraph DB["Tab 2: Übungs-DB"]
+    UC201(("YouTube-Link"))
+    UC202(("Instagram-Link"))
+    UC203(("Eigenes Video"))
+    UC204(("Auto-Thumbnail"))
+    UC205(("Auto-Beschreibung"))
+    UC206(("Kategorisieren"))
+    UC207(("In Plan einfügen"))
+    UC208(("Progression verknüpfen"))
+    UC209(("Suchen/Filtern"))
+  end
+
+  subgraph Wissen["Tab 3: Wissensarchiv"]
+    UC301(("Plan archivieren"))
+    UC302(("Studie hinzufügen"))
+    UC303(("Notiz erstellen"))
+    UC304(("Volltext-Suche"))
+    UC305(("Inhalte taggen"))
+    UC306(("KI-Kontext laden"))
+  end
+
+  subgraph Log["Logbuch"]
+    UC401(("Session starten"))
+    UC402(("Set loggen"))
+    UC403(("Zusammenfassung"))
+    UC404(("Historischer Vergleich"))
+    UC405(("Progressive Overload"))
+  end
+
+  Athlet --- UC101
+  Athlet --- UC103
+  Athlet --- UC106
+  Athlet --- UC201
+  Athlet --- UC401
+  Athlet --- UC402
+
+  Trainer --- UC101
+  Trainer --- UC102
+  Trainer --- UC301
+
+  KI --- UC104
+  KI --- UC105
+  KI --- UC205
+  KI --- UC306
+  KI --- UC107
+
+  Media --- UC204
+
+  classDef actor fill:#fde68a,stroke:#92400e,stroke-width:2px,color:#000
+</div>
+
+<!-- ============== 2. ACTIVITY ============== -->
+<h2 id="activity">2. Programmablaufdiagramm — Hauptfluss mit 4 Pfaden</h2>
+<div class="mermaid">
+flowchart TD
+  Start([Start]) --> A1["App öffnen, einloggen<br/>{Athlet}"]
+  A1 --> A2["Dashboard anzeigen<br/>{App}"]
+  A2 --> D1{Aktion wählen?}
+
+  D1 -- "Training starten" --> T1["Plan laden<br/>{App}"]
+  T1 --> T2["Erste Übung anzeigen<br/>{App}"]
+  T2 --> T3["Set ausführen<br/>{Athlet}"]
+  T3 --> T4["Reps/RPE eingeben<br/>{Athlet}"]
+  T4 --> T5["Set speichern<br/>{App}"]
+  T5 --> D2{Weitere Sets?}
+  D2 -- Ja --> T6["Pause vorbereiten<br/>{App}"]
+  T6 --> T3
+  D2 -- Nein --> D3{Weitere Übungen?}
+  D3 -- Ja --> T7["Nächste Übung<br/>{App}"]
+  T7 --> T2
+  D3 -- Nein --> T8["Training abschließen<br/>{Athlet}"]
+  T8 --> T9["Zusammenfassung<br/>{App}"]
+  T9 --> T10["Progressive Overload<br/>{KI}"]
+  T10 --> T11["Feedback anzeigen<br/>{App}"]
+  T11 --> Ende([Ende])
+
+  D1 -- "Form-Check" --> F1["Video aufnehmen<br/>{Athlet}"]
+  F1 --> F2["Übung wählen<br/>{Athlet}"]
+  F2 --> F3["Pose Estimation<br/>{KI}"]
+  F3 --> F4["Symmetrie + Score<br/>{KI}"]
+  F4 --> F5["Annotiertes Video<br/>{App}"]
+  F5 --> Ende
+
+  D1 -- "Übung hinzufügen" --> U1["Link einfügen<br/>{Athlet}"]
+  U1 --> U2["Thumbnail extrahieren<br/>{App}"]
+  U2 --> U3["Auto-Beschreibung<br/>{KI}"]
+  U3 --> U4["Kategorisieren<br/>{Athlet}"]
+  U4 --> U5["Progressionen verknüpfen<br/>{Athlet}"]
+  U5 --> Ende
+
+  D1 -- "KI fragen" --> K1["Frage eingeben<br/>{Athlet}"]
+  K1 --> K2["RAG-Kontext laden<br/>{KI}"]
+  K2 --> K3["Antwort generieren<br/>{KI}"]
+  K3 --> K4["Antwort + Quellen<br/>{App}"]
+  K4 --> Ende
+</div>
+
+<!-- ============== 3. KLASSEN ============== -->
+<h2 id="klassen">3. Klassendiagramm — 10 Klassen, 12 Assoziationen</h2>
+<div class="mermaid">
+classDiagram
+  class User {
+    -UUID id
+    -String email
+    -String name
+    -Enum rolle
+    -DateTime created_at
+    -Integer trainings_streak
+    +login()
+    +getTrainingsHistory()
+    +updateProfil()
+  }
+  class TrainingsPlan {
+    -UUID id
+    -String name
+    -String ziel
+    -Integer dauer_wochen
+    -Enum phase
+    -Boolean ist_aktiv
+    +getHeutigerTag()
+    +exportAsPDF()
+    +duplizieren()
+  }
+  class TrainingsTag {
+    -UUID id
+    -Enum wochentag
+    -String fokus
+    -Integer reihenfolge
+    +getUebungen()
+    +addUebung(uebung_id, sets)
+  }
+  class Uebung {
+    -UUID id
+    -String name
+    -Enum kategorie
+    -String[] primaere_muskelgruppen
+    -Integer schwierigkeit
+    -String video_url
+    -String thumbnail_url
+    -String[] coaching_cues
+    +autoGenerateBeschreibung()
+    +extractThumbnail()
+    +getProgressionen()
+  }
+  class SetVorlage {
+    -UUID id
+    -Integer soll_reps
+    -Integer soll_haltezeit_sek
+    -Float soll_rpe
+    -Integer pause_sek
+  }
+  class TrainingsSession {
+    -UUID id
+    -UUID user_id
+    -DateTime datum
+    -Float dauer_min
+    -Float gesamtvolumen
+    -Float durchschnitt_rpe
+    +berechneZusammenfassung()
+    +vergleicheMitLetzter()
+  }
+  class LogEintrag {
+    -UUID id
+    -UUID session_id
+    -Integer set_nummer
+    -Integer ist_reps
+    -Float ist_rpe
+    -DateTime timestamp
+  }
+  class FormAnalyse {
+    -UUID id
+    -String video_url
+    -Float form_score
+    -Float symmetrie_score
+    -JSON gelenkwinkel
+    -String[] verbesserungen
+    +analyzePose()
+    +berechneSymmetrie()
+    +generiereOverlay()
+  }
+  class WissensEintrag {
+    -UUID id
+    -Enum typ
+    -String titel
+    -String inhalt
+    -String[] tags
+    -Vector embedding
+    +generateEmbedding()
+    +semanticSearch(query)
+  }
+  class AtlasKI {
+    -String model
+    -String system_prompt
+    -Integer rag_context_window
+    +chat(frage, context)
+    +analyzeForm(video)
+    +generatePlan(ziel, level)
+    +empfehleProgression(log)
+    +loadRAGContext(query)
+    +autoDescribeExercise(url)
+  }
+
+  User "1" --> "0..*" TrainingsPlan : erstellt
+  TrainingsPlan "1" --> "1..7" TrainingsTag : enthaelt
+  TrainingsTag "1" --> "1..*" Uebung : beinhaltet
+  Uebung "1" --> "1..*" SetVorlage : hat_vorlage
+  User "1" --> "0..*" TrainingsSession : absolviert
+  TrainingsSession "1" --> "1..*" LogEintrag : protokolliert
+  LogEintrag "0..*" --> "1" Uebung : referenziert
+  User "1" --> "0..*" FormAnalyse : analysiert
+  User "1" --> "0..*" WissensEintrag : archiviert
+  AtlasKI "1" --> "0..*" WissensEintrag : nutzt_kontext
+  AtlasKI "1" --> "0..*" FormAnalyse : fuehrt_aus
+  Uebung "0..*" --> "0..1" Uebung : progression_von
+</div>
+
+<!-- ============== 4. KOMPONENTEN ============== -->
+<h2 id="komponenten">4. Komponentendiagramm — 4-Schichten-Architektur</h2>
+<div class="mermaid">
+flowchart TB
+  subgraph FE["🖼️ FRONTEND (React Native)"]
+    direction LR
+    NAV[TabNavigator]
+    TAB1[AtlasCoachScreen]
+    TAB2[UebungsDatenbank]
+    TAB3[Wissensarchiv]
+    LOG[Logbuch]
+    CHAT[ChatInterface]
+    VIDEO[VideoCapture]
+    PLAN[PlanBuilder]
+    DASH[Dashboard]
+  end
+
+  subgraph API["⚙️ BACKEND API (FastAPI)"]
+    direction LR
+    AUTH[AuthService]
+    PLAN_API[PlanAPI]
+    LOG_API[LogbuchAPI]
+    UEB_API[UebungsAPI]
+    WISSEN_API[WissensAPI]
+    FORM_API[FormAnalyseAPI]
+  end
+
+  subgraph KI["🤖 KI SERVICES"]
+    direction LR
+    CLAUDE[Claude API]
+    VISION[MediaPipe Vision]
+    EMBED[Embeddings]
+    THUMB[ThumbnailExtractor]
+    AUTODESC[AutoBeschreibung]
+  end
+
+  subgraph DATA["💾 DATENSCHICHT"]
+    direction LR
+    PG[(PostgreSQL)]
+    PGVEC[(pgvector)]
+    STORAGE[(Object Storage)]
+    CACHE[(Redis)]
+  end
+
+  subgraph EXT["🌐 EXTERN"]
+    YT[YouTube oEmbed]
+    IG[Instagram oEmbed]
+    PUSH[FCM/APNS]
+  end
+
+  TAB1 -->|HTTPS| PLAN_API
+  TAB1 -->|HTTPS| FORM_API
+  TAB2 -->|HTTPS| UEB_API
+  TAB3 -->|HTTPS| WISSEN_API
+  LOG -->|HTTPS| LOG_API
+  CHAT -->|HTTPS| FORM_API
+  NAV -->|JWT| AUTH
+
+  FORM_API -->|gRPC| VISION
+  FORM_API -->|HTTPS| CLAUDE
+  WISSEN_API -->|gRPC| EMBED
+  UEB_API -->|HTTP| THUMB
+  UEB_API -->|HTTP| AUTODESC
+
+  PLAN_API -->|SQL| PG
+  LOG_API -->|SQL| PG
+  UEB_API -->|SQL| PG
+  WISSEN_API -->|SQL| PGVEC
+  FORM_API -->|S3| STORAGE
+  AUTH -->|Redis| CACHE
+
+  THUMB -->|HTTPS| YT
+  THUMB -->|HTTPS| IG
+  EMBED -->|SQL| PGVEC
+  LOG_API -->|Push| PUSH
+</div>
+
+<!-- ============== 5. SEQUENZ ============== -->
+<h2 id="sequenz">5. Sequenzdiagramm Form-Check — 17 Schritte, 7 Lifelines</h2>
+<div class="mermaid">
+sequenceDiagram
+  actor Athlet
+  participant App as Atlas App
+  participant API as FormAnalyse API
+  participant Vision as Vision AI
+  participant Claude as Claude API
+  participant DB as PostgreSQL
+  participant Storage as Object Storage
+
+  Athlet->>App: 1. videoAufnehmen()
+  Athlet->>App: 2. uebungAuswaehlen(uebung_id)
+  App->>Storage: 3. uploadVideo(video_file)
+  Storage-->>App: 4. video_url
+
+  App->>API: 5. analyzeForm(video_url, uebung_id)
+  API->>Vision: 6. extractPoseKeypoints(video_url)
+  Vision-->>API: 7. keypoints[] (33 Landmarks/Frame)
+
+  Note over API: 8. berechneGelenkwinkel(keypoints)
+  Note over API: 9. berechneSymmetrie(links, rechts)
+
+  API->>Claude: 10. generateFeedback(winkel, sym, referenz)
+  Claude-->>API: 11. coaching_feedback + verbesserungen[]
+
+  API->>Vision: 12. generiereOverlay(video, keypoints)
+  Vision-->>API: 13. annotated_video_url
+
+  API->>Storage: 14. uploadAnnotatedVideo()
+  API->>DB: 15. saveFormAnalyse(result)
+  API-->>App: 16. FormAnalyse(score, sym, feedback, video)
+  App-->>Athlet: 17. zeigeErgebnis(annotiertes_video, score, tipps)
+</div>
+
+<!-- ============== 6. ZUSTAND ============== -->
+<h2 id="zustand">6. Zustandsdiagramm — TrainingsSession Lebenszyklus (8 States)</h2>
+<div class="mermaid">
+stateDiagram-v2
+  [*] --> Idle: Initial
+
+  Idle --> PlanGewaehlt: Plan auswählen
+  PlanGewaehlt --> Idle: Zurück
+  PlanGewaehlt --> TrainingAktiv: Training starten
+
+  TrainingAktiv --> SetAusgefuehrt: Set beginnen
+  SetAusgefuehrt --> SetLoggen: Set beendet
+  SetLoggen --> PauseZwischenSets: Gespeichert, weitere Sets
+  PauseZwischenSets --> SetAusgefuehrt: Pause abgelaufen
+  SetLoggen --> NaechsteUebung: Letztes Set der Übung
+  NaechsteUebung --> SetAusgefuehrt: Weitere Übungen
+  NaechsteUebung --> SessionZusammenfassung: Letzte Übung fertig
+
+  TrainingAktiv --> SessionZusammenfassung: Training abbrechen
+  SessionZusammenfassung --> [*]: Bestätigt
+
+  state Idle {
+    Eintritt_Idle : Dashboard anzeigen, Plan laden
+  }
+  state TrainingAktiv {
+    Eintritt_Aktiv : Session-Timer starten
+  }
+  state SessionZusammenfassung {
+    Eintritt_Sum : Volumen / Dauer / RPE berechnen
+  }
+</div>
+
+<div class="info" style="margin-top: 3rem">
+  <strong>Export zu PDF/PNG</strong>: Browser-Print (<code>Strg+P</code>) → Ziel: "Als PDF speichern".
+  Für einzelne PNGs: rechtsklick auf Diagramm → "Bild speichern unter...".
+  <br><br>
+  <strong>EA-Import (separat)</strong>: Die XMI-Dateien in <code>03_Diagramme/XMI/</code> haben die gleichen
+  Elemente strukturiert für Enterprise Architect — nur ohne automatisches Layout. Nach Import in EA: Elemente
+  per Drag-and-Drop auf Diagramm-Canvas ziehen → <code>F5</code> Auto-Layout.
+</div>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'default',
+    flowchart: { curve: 'basis', useMaxWidth: true },
+    sequence: { useMaxWidth: true, showSequenceNumbers: false },
+    classDiagram: { useMaxWidth: true },
+    stateDiagram: { useMaxWidth: true }
+  });
+</script>
+
+</body>
+</html>

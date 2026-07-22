@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Claude Code" exporterVersion="1.0" comment="C4 Level 3 - Tab Database Component Drill-Down (Chimneyfire-Style)"/>
+  <uml:Model xmi:type="uml:Model" name="C4_L3_TabDatabase" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_T3_DETAIL" name="Tab Database Component Drill-Down">
+
+      <packagedElement xmi:type="uml:Component" xmi:id="T3_Grid" name="ExerciseGrid_Masonry"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T3_Card" name="ExerciseCard_Thumbnail_Rating"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T3_FilterBar" name="FilterPills_Push_Pull_Legs_Core_Skill"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T3_SearchBox" name="SemanticSearchBox_pgvector"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T3_BiomechTags" name="BiomechTagsBadges"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T3_DetailModal" name="ExerciseDetailModal"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T3_VideoPlayer" name="VideoPlayer_react_player"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T3_CoachingCues" name="CoachingCues_BulletList"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T3_ProgressionChain" name="ProgressionChain_Visual"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T3_AddModal" name="AddExerciseModal"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T3_LinkInput" name="YouTubeInstagramLinkInput"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T3_VideoUpload" name="OwnVideoUploader_dropzone"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T3_AutoThumb" name="AutoThumbnailExtractor_API"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T3_AutoDesc" name="AutoDescriptionGenerator_Claude_Haiku"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T3_ExStore" name="ExerciseStore_ReactQuery"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T3_ExAPI" name="ExerciseAPI_Client"/>
+
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T3_D01" client="T3_Grid" supplier="T3_Card"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T3_D02" client="T3_Grid" supplier="T3_FilterBar"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T3_D03" client="T3_Grid" supplier="T3_SearchBox"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T3_D04" client="T3_Card" supplier="T3_BiomechTags"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T3_D05" client="T3_Card" supplier="T3_DetailModal"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T3_D06" client="T3_DetailModal" supplier="T3_VideoPlayer"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T3_D07" client="T3_DetailModal" supplier="T3_CoachingCues"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T3_D08" client="T3_DetailModal" supplier="T3_ProgressionChain"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T3_D09" client="T3_Grid" supplier="T3_AddModal"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T3_D10" client="T3_AddModal" supplier="T3_LinkInput"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T3_D11" client="T3_AddModal" supplier="T3_VideoUpload"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T3_D12" client="T3_LinkInput" supplier="T3_AutoThumb"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T3_D13" client="T3_LinkInput" supplier="T3_AutoDesc"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T3_D14" client="T3_Grid" supplier="T3_ExStore"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T3_D15" client="T3_ExStore" supplier="T3_ExAPI"/>
+
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <diagrams>
+      <diagram xmi:id="DGM_T3" diagramType="Component"><model package="PKG_T3_DETAIL" owner="PKG_T3_DETAIL"/><properties name="C4 L3 Tab Database Components" type="Component"/></diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>

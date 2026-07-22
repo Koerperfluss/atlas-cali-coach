@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlas — Klassendiagramm (Datenmodell)</title>
+<style>
+  body { font-family: Inter, -apple-system, sans-serif; margin: 0; padding: 20px; background: #f8f9fa; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  h1 { color: #0f3460; border-bottom: 3px solid #e94560; padding-bottom: 10px; }
+  .diagram { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin: 20px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+  svg { width: 100%; height: auto; }
+  .info { background: #e8f4fd; padding: 12px 16px; border-radius: 6px; border-left: 4px solid #0f3460; margin: 16px 0; font-size: 14px; }
+  @media print { body { background: white; } .diagram { box-shadow: none; border: 1px solid #ccc; } }
+</style></head>
+<body>
+<div class="container">
+<h1>Atlas — Klassendiagramm (Datenmodell)</h1>
+<div class="info">Dieses Diagramm kann in jedem Browser angezeigt und ueber <strong>Strg+P / Cmd+P</strong> als PDF gedruckt werden. Rechtsklick auf das Diagramm → "Bild speichern als..." fuer PNG-Export.</div>
+<div class="diagram"><svg viewBox="0 0 1100 900" xmlns="http://www.w3.org/2000/svg" style="font-family: Inter, sans-serif;">
+<rect width="1100" height="900" fill="#fafafa" rx="8"/>
+<text x="550" y="25" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f3460">Atlas — Klassendiagramm (Datenmodell)</text>
+<rect x="20" y="40" width="240" height="160" fill="white" stroke="#0f3460" stroke-width="2" rx="4"/>
+<rect x="20" y="40" width="240" height="24" fill="#0f3460" rx="4"/>
+<rect x="20" y="60" width="240" height="4" fill="#0f3460"/>
+<text x="140" y="56" text-anchor="middle" font-size="12" font-weight="bold" fill="white">User</text>
+<line x1="20" y1="147" x2="260" y2="147" stroke="#0f3460" stroke-width="1"/>
+<text x="28" y="78" font-size="9" fill="#333">- id: UUID</text>
+<text x="28" y="93" font-size="9" fill="#333">- email: String</text>
+<text x="28" y="108" font-size="9" fill="#333">- name: String</text>
+<text x="28" y="123" font-size="9" fill="#333">- rolle: Enum</text>
+<text x="28" y="138" font-size="9" fill="#333">- streak: Integer</text>
+<text x="28" y="161" font-size="9" fill="#0f3460">+ login()</text>
+<text x="28" y="176" font-size="9" fill="#0f3460">+ getHistory()</text>
+<text x="28" y="191" font-size="9" fill="#0f3460">+ updateProfil()</text>
+<rect x="20" y="300" width="240" height="175" fill="white" stroke="#0f3460" stroke-width="2" rx="4"/>
+<rect x="20" y="300" width="240" height="24" fill="#0f3460" rx="4"/>
+<rect x="20" y="320" width="240" height="4" fill="#0f3460"/>
+<text x="140" y="316" text-anchor="middle" font-size="12" font-weight="bold" fill="white">TrainingsPlan</text>
+<line x1="20" y1="422" x2="260" y2="422" stroke="#0f3460" stroke-width="1"/>
+<text x="28" y="338" font-size="9" fill="#333">- id: UUID</text>
+<text x="28" y="353" font-size="9" fill="#333">- name: String</text>
+<text x="28" y="368" font-size="9" fill="#333">- ziel: String</text>
+<text x="28" y="383" font-size="9" fill="#333">- dauer_wochen: Int</text>
+<text x="28" y="398" font-size="9" fill="#333">- phase: Enum</text>
+<text x="28" y="413" font-size="9" fill="#333">- ist_aktiv: Bool</text>
+<text x="28" y="436" font-size="9" fill="#0f3460">+ getHeutigerTag()</text>
+<text x="28" y="451" font-size="9" fill="#0f3460">+ exportPDF()</text>
+<text x="28" y="466" font-size="9" fill="#0f3460">+ duplizieren()</text>
+<rect x="280" y="300" width="240" height="130" fill="white" stroke="#0f3460" stroke-width="2" rx="4"/>
+<rect x="280" y="300" width="240" height="24" fill="#0f3460" rx="4"/>
+<rect x="280" y="320" width="240" height="4" fill="#0f3460"/>
+<text x="400" y="316" text-anchor="middle" font-size="12" font-weight="bold" fill="white">TrainingsTag</text>
+<line x1="280" y1="392" x2="520" y2="392" stroke="#0f3460" stroke-width="1"/>
+<text x="288" y="338" font-size="9" fill="#333">- id: UUID</text>
+<text x="288" y="353" font-size="9" fill="#333">- wochentag: Enum</text>
+<text x="288" y="368" font-size="9" fill="#333">- fokus: String</text>
+<text x="288" y="383" font-size="9" fill="#333">- reihenfolge: Int</text>
+<text x="288" y="406" font-size="9" fill="#0f3460">+ getUebungen()</text>
+<text x="288" y="421" font-size="9" fill="#0f3460">+ addUebung()</text>
+<rect x="280" y="40" width="240" height="220" fill="white" stroke="#0f3460" stroke-width="2" rx="4"/>
+<rect x="280" y="40" width="240" height="24" fill="#0f3460" rx="4"/>
+<rect x="280" y="60" width="240" height="4" fill="#0f3460"/>
+<text x="400" y="56" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Uebung</text>
+<line x1="280" y1="207" x2="520" y2="207" stroke="#0f3460" stroke-width="1"/>
+<text x="288" y="78" font-size="9" fill="#333">- id: UUID</text>
+<text x="288" y="93" font-size="9" fill="#333">- name: String</text>
+<text x="288" y="108" font-size="9" fill="#333">- kategorie: Enum</text>
+<text x="288" y="123" font-size="9" fill="#333">- muskelgruppen: String[]</text>
+<text x="288" y="138" font-size="9" fill="#333">- schwierigkeit: 1-10</text>
+<text x="288" y="153" font-size="9" fill="#333">- video_url: String</text>
+<text x="288" y="168" font-size="9" fill="#333">- thumbnail: String</text>
+<text x="288" y="183" font-size="9" fill="#333">- coaching_cues: String[]</text>
+<text x="288" y="198" font-size="9" fill="#333">- ist_isometrisch: Bool</text>
+<text x="288" y="221" font-size="9" fill="#0f3460">+ autoDescribe()</text>
+<text x="288" y="236" font-size="9" fill="#0f3460">+ extractThumb()</text>
+<text x="288" y="251" font-size="9" fill="#0f3460">+ getProgress()</text>
+<rect x="540" y="300" width="240" height="100" fill="white" stroke="#0f3460" stroke-width="2" rx="4"/>
+<rect x="540" y="300" width="240" height="24" fill="#0f3460" rx="4"/>
+<rect x="540" y="320" width="240" height="4" fill="#0f3460"/>
+<text x="660" y="316" text-anchor="middle" font-size="12" font-weight="bold" fill="white">SetVorlage</text>
+<line x1="540" y1="392" x2="780" y2="392" stroke="#0f3460" stroke-width="1"/>
+<text x="548" y="338" font-size="9" fill="#333">- soll_reps: Int</text>
+<text x="548" y="353" font-size="9" fill="#333">- soll_haltezeit: Int</text>
+<text x="548" y="368" font-size="9" fill="#333">- soll_rpe: Float</text>
+<text x="548" y="383" font-size="9" fill="#333">- pause_sek: Int</text>
+<rect x="540" y="40" width="240" height="160" fill="white" stroke="#0f3460" stroke-width="2" rx="4"/>
+<rect x="540" y="40" width="240" height="24" fill="#0f3460" rx="4"/>
+<rect x="540" y="60" width="240" height="4" fill="#0f3460"/>
+<text x="660" y="56" text-anchor="middle" font-size="12" font-weight="bold" fill="white">TrainingsSession</text>
+<line x1="540" y1="162" x2="780" y2="162" stroke="#0f3460" stroke-width="1"/>
+<text x="548" y="78" font-size="9" fill="#333">- id: UUID</text>
+<text x="548" y="93" font-size="9" fill="#333">- datum: DateTime</text>
+<text x="548" y="108" font-size="9" fill="#333">- dauer_min: Float</text>
+<text x="548" y="123" font-size="9" fill="#333">- volumen: Float</text>
+<text x="548" y="138" font-size="9" fill="#333">- avg_rpe: Float</text>
+<text x="548" y="153" font-size="9" fill="#333">- stimmung: 1-5</text>
+<text x="548" y="176" font-size="9" fill="#0f3460">+ berechneZusammenfassung()</text>
+<text x="548" y="191" font-size="9" fill="#0f3460">+ vergleicheMitLetzter()</text>
+<rect x="780" y="40" width="240" height="130" fill="white" stroke="#0f3460" stroke-width="2" rx="4"/>
+<rect x="780" y="40" width="240" height="24" fill="#0f3460" rx="4"/>
+<rect x="780" y="60" width="240" height="4" fill="#0f3460"/>
+<text x="900" y="56" text-anchor="middle" font-size="12" font-weight="bold" fill="white">LogEintrag</text>
+<line x1="780" y1="162" x2="1020" y2="162" stroke="#0f3460" stroke-width="1"/>
+<text x="788" y="78" font-size="9" fill="#333">- id: UUID</text>
+<text x="788" y="93" font-size="9" fill="#333">- set_nummer: Int</text>
+<text x="788" y="108" font-size="9" fill="#333">- ist_reps: Int</text>
+<text x="788" y="123" font-size="9" fill="#333">- ist_haltezeit: Int</text>
+<text x="788" y="138" font-size="9" fill="#333">- ist_rpe: Float</text>
+<text x="788" y="153" font-size="9" fill="#333">- ist_gewicht: Float</text>
+<rect x="780" y="300" width="240" height="160" fill="white" stroke="#0f3460" stroke-width="2" rx="4"/>
+<rect x="780" y="300" width="240" height="24" fill="#0f3460" rx="4"/>
+<rect x="780" y="320" width="240" height="4" fill="#0f3460"/>
+<text x="900" y="316" text-anchor="middle" font-size="12" font-weight="bold" fill="white">FormAnalyse</text>
+<line x1="780" y1="422" x2="1020" y2="422" stroke="#0f3460" stroke-width="1"/>
+<text x="788" y="338" font-size="9" fill="#333">- id: UUID</text>
+<text x="788" y="353" font-size="9" fill="#333">- video_url: String</text>
+<text x="788" y="368" font-size="9" fill="#333">- form_score: 0-100</text>
+<text x="788" y="383" font-size="9" fill="#333">- symmetrie_score: 0-100</text>
+<text x="788" y="398" font-size="9" fill="#333">- gelenkwinkel: JSON</text>
+<text x="788" y="413" font-size="9" fill="#333">- verbesserungen: String[]</text>
+<text x="788" y="436" font-size="9" fill="#0f3460">+ analyzePose()</text>
+<text x="788" y="451" font-size="9" fill="#0f3460">+ berechneSymmetrie()</text>
+<rect x="20" y="580" width="240" height="160" fill="white" stroke="#0f3460" stroke-width="2" rx="4"/>
+<rect x="20" y="580" width="240" height="24" fill="#0f3460" rx="4"/>
+<rect x="20" y="600" width="240" height="4" fill="#0f3460"/>
+<text x="140" y="596" text-anchor="middle" font-size="12" font-weight="bold" fill="white">WissensEintrag</text>
+<line x1="20" y1="702" x2="260" y2="702" stroke="#0f3460" stroke-width="1"/>
+<text x="28" y="618" font-size="9" fill="#333">- id: UUID</text>
+<text x="28" y="633" font-size="9" fill="#333">- typ: Enum</text>
+<text x="28" y="648" font-size="9" fill="#333">- titel: String</text>
+<text x="28" y="663" font-size="9" fill="#333">- inhalt: String</text>
+<text x="28" y="678" font-size="9" fill="#333">- tags: String[]</text>
+<text x="28" y="693" font-size="9" fill="#333">- embedding: Vector(1536)</text>
+<text x="28" y="716" font-size="9" fill="#0f3460">+ generateEmbedding()</text>
+<text x="28" y="731" font-size="9" fill="#0f3460">+ semanticSearch()</text>
+<rect x="350" y="580" width="240" height="145" fill="white" stroke="#0f3460" stroke-width="2" rx="4"/>
+<rect x="350" y="580" width="240" height="24" fill="#0f3460" rx="4"/>
+<rect x="350" y="600" width="240" height="4" fill="#0f3460"/>
+<text x="470" y="596" text-anchor="middle" font-size="12" font-weight="bold" fill="white">AtlasKI</text>
+<line x1="350" y1="657" x2="590" y2="657" stroke="#0f3460" stroke-width="1"/>
+<text x="358" y="618" font-size="9" fill="#333">- model: String</text>
+<text x="358" y="633" font-size="9" fill="#333">- system_prompt: String</text>
+<text x="358" y="648" font-size="9" fill="#333">- conversation_history: Msg[]</text>
+<text x="358" y="671" font-size="9" fill="#0f3460">+ chat()</text>
+<text x="358" y="686" font-size="9" fill="#0f3460">+ analyzeForm()</text>
+<text x="358" y="701" font-size="9" fill="#0f3460">+ generatePlan()</text>
+<text x="358" y="716" font-size="9" fill="#0f3460">+ loadRAG()</text>
+</svg></div>
+</div>
+</body></html>

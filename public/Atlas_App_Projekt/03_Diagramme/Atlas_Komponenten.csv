@@ -1,0 +1,37 @@
+Layer,Boundary,Komponente,Typ,Technologie,Datei
+UI,UI-Layer,ModularShell,Component,React 18 + Vite + PWA,src/ModularShell.tsx
+UI,UI-Layer,MainHub,Component,React + radix-ui Tabs,src/MainHub.tsx
+UI,UI-Layer,Tab-Coach,MicroFE,React + Zustand + AI-SDK,src/tabs/Coach/
+UI,UI-Layer,Tab-Logbook,MicroFE,React + react-hook-form + zod,src/tabs/Logbook/
+UI,UI-Layer,Tab-Database,MicroFE,React + Tailwind,src/tabs/Database/
+UI,UI-Layer,Tab-Overview,MicroFE,React + Recharts,src/tabs/Overview/
+UI,UI-Layer,VisionInterface,Component,navigator.mediaDevices,src/VisionInterface.tsx
+API,API-Layer,api_v1_chat,Endpoint,FastAPI POST stream,backend/routers/chat.py
+API,API-Layer,api_v1_session,Endpoint,FastAPI CRUD,backend/routers/session.py
+API,API-Layer,api_v1_exercise,Endpoint,FastAPI CRUD,backend/routers/exercise.py
+API,API-Layer,api_v1_vision,Endpoint,FastAPI multipart,backend/routers/vision.py
+API,API-Layer,api_v1_auth,Endpoint,Supabase Auth + JWT,backend/routers/auth.py
+Backend,Backend-Engines,SessionManager,Service,Python 3.12 + SQLAlchemy 2.0 async,backend/services/session.py
+Backend,Backend-Engines,ZNSManager,Service,pandas/numpy,backend/services/zns.py
+Backend,Backend-Engines,SSCEngine,Service,Pure Python,backend/services/ssc.py
+Backend,Backend-Engines,ProfileManager,Service,Python + Pydantic,backend/services/profile.py
+Backend,Backend-Engines,LogbookContext,Service,Python,backend/services/logbook.py
+Backend,Backend-Engines,AdaptiveRecommendations,Service,Python,backend/services/adaptive.py
+Backend,Backend-Engines,KillSwitch,Service,Python EventEmitter,backend/services/kill_switch.py
+AI,AI-Infrastructure,AtlasAICoach,Service,anthropic SDK + Prompt-Caching,backend/ai/coach.py
+AI,AI-Infrastructure,VisionAI,Service,MediaPipe + OpenCV + ffmpeg,backend/ai/vision.py
+AI,AI-Infrastructure,WeakLinkAnalyzer,Service,Python,backend/ai/weak_link.py
+AI,AI-Infrastructure,EmbeddingService,Service,openai SDK 1536d,backend/ai/embed.py
+Data,Data-Layer,PostgreSQL,Database,Postgres 15 + Supabase,supabase/migrations/
+Data,Data-Layer,pgvector,Extension,pgvector HNSW Index,supabase/migrations/0001_pgvector.sql
+Data,Data-Layer,ATLAS_KNOWLEDGE_BASE,Table,wissens_eintrag in Postgres,supabase/migrations/
+Data,Data-Layer,ExerciseDB,Table,uebungen in Postgres,supabase/migrations/
+Data,Data-Layer,ProfileDB,Table,users + profiles RLS,supabase/migrations/
+Data,Data-Layer,ObjectStorage,Storage,Supabase Storage S3-API,via SDK
+Data,Data-Layer,RedisCache,Cache,Upstash Serverless,via SDK
+External,External,Anthropic Claude API,Service,Sonnet 4 + Haiku 4.5,api.anthropic.com
+External,External,OpenAI Embeddings,Service,text-embedding-3-small,api.openai.com
+External,External,YouTube oEmbed,Service,GET request,youtube.com/oembed
+External,External,Instagram oEmbed,Service,Graph API,graph.facebook.com
+External,External,FCM,Service,Firebase Cloud Messaging,via firebase-admin
+External,External,APNs,Service,Apple Push,via py-vapid

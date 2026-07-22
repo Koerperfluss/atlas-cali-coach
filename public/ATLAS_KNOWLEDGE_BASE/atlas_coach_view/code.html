@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KINETIC PRECISION | ATLAS Coach</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0F141B;
+            color: #dee2ed;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F141B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #30353d;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-background": "#dee2ed",
+                        "surface-tint": "#ffb68f",
+                        "tertiary": "#ffb95c",
+                        "primary-container": "#ff7300",
+                        "on-primary-container": "#5a2400",
+                        "surface-container-low": "#171c23",
+                        "surface-container-highest": "#30353d",
+                        "background": "#0f141b",
+                        "surface": "#0f141b",
+                        "on-surface": "#dee2ed",
+                        "readyGreen": "#00FF00",
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#0F141B]/80 backdrop-blur-xl shadow-[0_8px_32px_0_rgba(0,0,0,0.36)]">
+<div class="flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-primary-container/30">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Intense close-up of a professional athlete's face in high-contrast cinematic lighting with dark shadows and orange highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANYPznT3zR4ntu0iv1Kozl1k9ZJhVGGrHzCchanYDMJnmV8cEyx9qbhUxRm_aRAHQNWiZomFWfLSpybJgjTZJmK3hMMfcuE1Tg1gqW5LQGtI6f57uHBzb3cO61d1u-hagfYrE9oCgSTGC_AseTEoz8vIcuw6QBjpJyS6lMeWDfBhTB0KuqHYqCv7vUHMGvgU0eRZK1CPZcWdKcvdPCoOo-0BC_zyByhDBq0JfdrCLTC4G28FrlnKqMLhIOgfHG6OQBSZaawGGO_zM"/>
+</div>
+<h1 class="text-lg font-black tracking-tighter text-[#FF7300]">KINETIC PRECISION</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-plus-jakarta tracking-widest uppercase text-[10px] font-bold text-[#DEE2ED]/60">v1.0.4-beta</span>
+<span class="material-symbols-outlined text-readyGreen text-xs" style="font-variation-settings: 'FILL' 1;">circle</span>
+</div>
+</div>
+<div class="bg-gradient-to-b from-white/5 to-transparent h-[1px]"></div>
+</header>
+<main class="pt-24 px-6 max-w-4xl mx-auto space-y-8">
+<!-- Status Bar: Multi-Agent Indicators -->
+<div class="grid grid-cols-3 gap-3">
+<div class="glass-panel p-3 rounded-xl flex items-center gap-2 border border-white/5">
+<div class="w-1.5 h-1.5 bg-readyGreen rounded-full shadow-[0_0_8px_#00FF00]"></div>
+<span class="text-[9px] font-bold tracking-widest uppercase text-on-background/40">ScientificEngine</span>
+</div>
+<div class="glass-panel p-3 rounded-xl flex items-center gap-2 border border-white/5">
+<div class="w-1.5 h-1.5 bg-primary-container rounded-full shadow-[0_0_8px_#FF7300]"></div>
+<span class="text-[9px] font-bold tracking-widest uppercase text-on-background/40">KineticFlow</span>
+</div>
+<div class="glass-panel p-3 rounded-xl flex items-center gap-2 border border-white/5">
+<div class="w-1.5 h-1.5 bg-tertiary rounded-full shadow-[0_0_8px_#ffb95c]"></div>
+<span class="text-[9px] font-bold tracking-widest uppercase text-on-background/40">92kg_Baseline</span>
+</div>
+</div>
+<!-- Metric Snapshot Asymmetric Bento -->
+<section class="grid grid-cols-12 gap-4">
+<div class="col-span-8 glass-panel p-6 rounded-lg border border-white/5 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl">analytics</span>
+</div>
+<p class="text-[10px] font-bold tracking-[0.2em] uppercase text-primary-container mb-1">Optimized Mass</p>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-extrabold tracking-tighter">92.00</span>
+<span class="text-xl font-light text-on-background/40">KG</span>
+</div>
+<p class="mt-4 text-xs text-on-background/60 leading-relaxed max-w-[200px]">
+                    Structural integrity verified. Load distribution calculated for T-1 session.
+                </p>
+</div>
+<div class="col-span-4 bg-primary-container p-6 rounded-lg flex flex-col justify-between">
+<span class="material-symbols-outlined text-on-primary-container text-3xl">bolt</span>
+<div>
+<p class="text-[10px] font-bold tracking-tighter text-on-primary-container/70 uppercase">Recovery</p>
+<p class="text-3xl font-black text-on-primary-container tracking-tighter">98%</p>
+</div>
+</div>
+</section>
+<!-- Conversational Interface -->
+<section class="space-y-6">
+<!-- User Question -->
+<div class="flex justify-end ml-12">
+<div class="bg-surface-container-highest/50 p-5 rounded-t-2xl rounded-bl-2xl border-b-2 border-primary-container/20 max-w-md">
+<p class="text-sm font-medium leading-relaxed">
+                        Why no max-hold today? I feel strong enough for the full planche transition.
+                    </p>
+<div class="mt-3 flex justify-end">
+<span class="text-[8px] font-bold uppercase tracking-widest text-on-background/30">14:22 User Query</span>
+</div>
+</div>
+</div>
+<!-- AI Response -->
+<div class="flex justify-start mr-12 gap-4">
+<div class="flex-shrink-0 mt-2">
+<div class="w-8 h-8 rounded-full bg-gradient-to-tr from-primary-container to-tertiary flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-on-primary-container text-sm">psychology</span>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-t-2xl rounded-br-2xl border-l-2 border-primary-container max-w-xl">
+<div class="flex items-center gap-2 mb-4">
+<span class="text-[10px] font-extrabold tracking-[0.15em] uppercase text-primary-container">ScientificEngine Response</span>
+<div class="h-px flex-grow bg-white/5"></div>
+</div>
+<p class="text-sm leading-relaxed text-on-background/90">
+                        Analyzing neuromuscular fatigue patterns. While your perceived exertion is low, the <span class="text-primary-container font-bold underline decoration-white/10">92kg Baseline Formula</span> indicates a 4.2% increase in tendon stress markers from yesterday's isometric block.
+                    </p>
+<div class="mt-4 p-4 rounded bg-surface-container-low/50 border border-white/5 space-y-2">
+<div class="flex justify-between items-center">
+<span class="text-[9px] uppercase tracking-widest text-on-background/40">Kinetic Load Limit</span>
+<span class="text-[10px] font-mono text-readyGreen">SAFE</span>
+</div>
+<div class="w-full bg-white/5 h-1 rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[88%]"></div>
+</div>
+</div>
+<p class="mt-4 text-sm leading-relaxed text-on-background/90">
+                        I have suppressed the max-hold to prevent micro-trauma. Today's protocol focuses on <span class="italic text-tertiary">Dynamic Centration</span> at 70% intensity to optimize tomorrow's peaking phase.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Suggested Actions -->
+<div class="flex flex-wrap gap-2 pt-4">
+<button class="px-4 py-2 rounded-full glass-panel border border-white/10 text-[10px] font-bold uppercase tracking-widest hover:border-primary-container transition-all">Show Raw Physics Data</button>
+<button class="px-4 py-2 rounded-full glass-panel border border-white/10 text-[10px] font-bold uppercase tracking-widest hover:border-primary-container transition-all">Recalculate Volume</button>
+<button class="px-4 py-2 rounded-full glass-panel border border-white/10 text-[10px] font-bold uppercase tracking-widest hover:border-primary-container transition-all">Compare with 90kg Phase</button>
+</div>
+</main>
+<!-- Floating Input Container -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 w-[90%] max-w-2xl z-40">
+<div class="glass-panel p-2 rounded-full border border-white/10 flex items-center shadow-2xl">
+<button class="p-3 text-on-background/40 hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+<input class="bg-transparent border-none focus:ring-0 flex-grow text-sm font-medium px-2 text-on-background placeholder:text-on-background/20" placeholder="Inquire ScientificEngine..." type="text"/>
+<button class="bg-primary-container text-on-primary-container p-3 rounded-full hover:scale-105 active:scale-95 transition-all shadow-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">arrow_upward</span>
+</button>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-8 pb-8 pt-4 bg-[#0F141B]/90 backdrop-blur-2xl z-50 border-t border-white/10">
+<a class="flex flex-col items-center justify-center text-[#DEE2ED]/40 py-2 hover:text-[#FF7300] transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">bolt</span>
+<span class="font-plus-jakarta text-[10px] font-bold tracking-[0.1em] uppercase mt-1">TORQUE</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#FF7300] text-[#0F141B] rounded-full px-6 py-2 scale-110 -translate-y-2 transition-all shadow-[0_0_20px_rgba(255,115,0,0.4)]" href="#">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="font-plus-jakarta text-[10px] font-bold tracking-[0.1em] uppercase mt-1">ATLAS</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#DEE2ED]/40 py-2 hover:text-[#FF7300] transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">visibility</span>
+<span class="font-plus-jakarta text-[10px] font-bold tracking-[0.1em] uppercase mt-1">VISION</span>
+</a>
+</nav>
+</body></html>

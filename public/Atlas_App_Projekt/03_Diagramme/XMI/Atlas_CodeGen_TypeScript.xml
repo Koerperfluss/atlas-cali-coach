@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Claude Code" exporterVersion="1.0" comment="Atlas Frontend-Code-Generation (TypeScript 5 / React Native / Expo)"/>
+  <uml:Model xmi:type="uml:Model" name="Atlas_CodeGen_TypeScript" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_TS" name="src">
+
+      <packagedElement xmi:type="uml:Package" xmi:id="PKG_TS_TYPES" name="types">
+
+        <packagedElement xmi:type="uml:Interface" xmi:id="TS_USER" name="User">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TS_USER_id" name="id" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TS_USER_email" name="email" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TS_USER_name" name="name" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TS_USER_rolle" name="rolle" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TS_USER_streak" name="trainings_streak" visibility="public"/>
+        </packagedElement>
+
+        <packagedElement xmi:type="uml:Interface" xmi:id="TS_PLAN" name="TrainingsPlan">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TS_PLAN_id" name="id" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TS_PLAN_name" name="name" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TS_PLAN_ziel" name="ziel" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TS_PLAN_phase" name="phase" visibility="public"/>
+        </packagedElement>
+
+        <packagedElement xmi:type="uml:Interface" xmi:id="TS_UEB" name="Uebung">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TS_UEB_id" name="id" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TS_UEB_name" name="name" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TS_UEB_kategorie" name="kategorie" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TS_UEB_video" name="video_url" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TS_UEB_thumb" name="thumbnail_url" visibility="public"/>
+        </packagedElement>
+
+        <packagedElement xmi:type="uml:Interface" xmi:id="TS_SESS" name="TrainingsSession">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TS_SESS_id" name="id" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TS_SESS_datum" name="datum" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TS_SESS_dauer" name="dauer_min" visibility="public"/>
+        </packagedElement>
+
+        <packagedElement xmi:type="uml:Interface" xmi:id="TS_FORM" name="FormAnalyseResult">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TS_FORM_score" name="form_score" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TS_FORM_sym" name="symmetrie_score" visibility="public"/>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TS_FORM_verb" name="verbesserungen" visibility="public"/>
+        </packagedElement>
+
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Package" xmi:id="PKG_TS_SCREENS" name="screens">
+        <packagedElement xmi:type="uml:Class" xmi:id="SCR_LOGIN" name="LoginScreen"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="SCR_COACH" name="AtlasCoachScreen"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="SCR_DB" name="UebungsDatenbankScreen"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="SCR_WISSEN" name="WissensArchivScreen"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="SCR_LOG" name="TrainingsLogbuchScreen"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="SCR_FORM" name="FormCheckScreen"/>
+      </packagedElement>
+
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <elements>
+      <element xmi:idref="TS_USER" xmi:type="uml:Interface" name="User" scope="public">
+        <model package="PKG_TS_TYPES" tpos="0"/>
+        <properties documentation="TypeScript Interface fuer User-Daten." stereotype="interface" sType="Interface" nType="0" scope="public" gentype="TypeScript" genfile="src/types/User.ts"/>
+        <code gentype="TypeScript"/>
+        <extendedProperties package_name="src/types"/>
+      </element>
+      <element xmi:idref="TS_PLAN" xmi:type="uml:Interface" name="TrainingsPlan" scope="public">
+        <model package="PKG_TS_TYPES" tpos="1"/>
+        <properties stereotype="interface" gentype="TypeScript" genfile="src/types/TrainingsPlan.ts"/>
+        <code gentype="TypeScript"/>
+        <extendedProperties package_name="src/types"/>
+      </element>
+      <element xmi:idref="TS_UEB" xmi:type="uml:Interface" name="Uebung" scope="public">
+        <model package="PKG_TS_TYPES" tpos="2"/>
+        <properties stereotype="interface" gentype="TypeScript" genfile="src/types/Uebung.ts"/>
+        <code gentype="TypeScript"/>
+        <extendedProperties package_name="src/types"/>
+      </element>
+      <element xmi:idref="TS_SESS" xmi:type="uml:Interface" name="TrainingsSession" scope="public">
+        <model package="PKG_TS_TYPES" tpos="3"/>
+        <properties stereotype="interface" gentype="TypeScript" genfile="src/types/TrainingsSession.ts"/>
+        <code gentype="TypeScript"/>
+        <extendedProperties package_name="src/types"/>
+      </element>
+      <element xmi:idref="TS_FORM" xmi:type="uml:Interface" name="FormAnalyseResult" scope="public">
+        <model package="PKG_TS_TYPES" tpos="4"/>
+        <properties stereotype="interface" gentype="TypeScript" genfile="src/types/FormAnalyseResult.ts"/>
+        <code gentype="TypeScript"/>
+        <extendedProperties package_name="src/types"/>
+      </element>
+      <element xmi:idref="SCR_LOGIN" xmi:type="uml:Class" name="LoginScreen" scope="public">
+        <model package="PKG_TS_SCREENS" tpos="0"/>
+        <properties stereotype="screen" gentype="TypeScript" genfile="src/screens/LoginScreen.tsx"/>
+        <code gentype="TypeScript"/>
+        <extendedProperties package_name="src/screens"/>
+      </element>
+      <element xmi:idref="SCR_COACH" xmi:type="uml:Class" name="AtlasCoachScreen" scope="public">
+        <model package="PKG_TS_SCREENS" tpos="1"/>
+        <properties stereotype="screen" gentype="TypeScript" genfile="src/screens/AtlasCoachScreen.tsx"/>
+        <code gentype="TypeScript"/>
+        <extendedProperties package_name="src/screens"/>
+      </element>
+      <element xmi:idref="SCR_DB" xmi:type="uml:Class" name="UebungsDatenbankScreen" scope="public">
+        <model package="PKG_TS_SCREENS" tpos="2"/>
+        <properties stereotype="screen" gentype="TypeScript" genfile="src/screens/UebungsDatenbankScreen.tsx"/>
+        <code gentype="TypeScript"/>
+        <extendedProperties package_name="src/screens"/>
+      </element>
+      <element xmi:idref="SCR_WISSEN" xmi:type="uml:Class" name="WissensArchivScreen" scope="public">
+        <model package="PKG_TS_SCREENS" tpos="3"/>
+        <properties stereotype="screen" gentype="TypeScript" genfile="src/screens/WissensArchivScreen.tsx"/>
+        <code gentype="TypeScript"/>
+        <extendedProperties package_name="src/screens"/>
+      </element>
+      <element xmi:idref="SCR_LOG" xmi:type="uml:Class" name="TrainingsLogbuchScreen" scope="public">
+        <model package="PKG_TS_SCREENS" tpos="4"/>
+        <properties stereotype="screen" gentype="TypeScript" genfile="src/screens/TrainingsLogbuchScreen.tsx"/>
+        <code gentype="TypeScript"/>
+        <extendedProperties package_name="src/screens"/>
+      </element>
+      <element xmi:idref="SCR_FORM" xmi:type="uml:Class" name="FormCheckScreen" scope="public">
+        <model package="PKG_TS_SCREENS" tpos="5"/>
+        <properties stereotype="screen" gentype="TypeScript" genfile="src/screens/FormCheckScreen.tsx"/>
+        <code gentype="TypeScript"/>
+        <extendedProperties package_name="src/screens"/>
+      </element>
+    </elements>
+  </xmi:Extension>
+</xmi:XMI>

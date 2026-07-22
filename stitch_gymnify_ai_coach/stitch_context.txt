@@ -1,0 +1,32 @@
+# PROJECT BRIEFING: GYMNIFY PRO (92KG CALISTHENICS COACH)
+
+## CORE ATHLETE PROFILE
+- Name: Sascha Lagler
+- Weight: 92.0 kg (Baseline Optimization)
+- Height: 185.0 cm
+- Goal: Advanced Isometrics (Front Lever, Planche, Handstand)
+
+## SCIENTIFIC ENGINE LOGIC (Swift/TS)
+- Torque Calculation: τ = L * m * g * cos(θ) where L = lever length based on progression level (Tuck, Adv. Tuck, Straddle, Full).
+- SSC (Steady State Cycle): Requires 8-12 weeks of hold time stagnation for tendon adaptation before progression.
+- CNS Management: High/Low CNS model based on sleep (target >7h) and readiness score (1-10).
+- Psoas Overload: Detection based on hip flexor soreness and form breaks (hollow body loss).
+- 5-5-5 System: 3 gates of holds (High/Mid/Low) targetting 5s clean hold in each gate.
+
+## DATA MODELS (SwiftData/Types)
+- WorkoutLog: Tracks Date, Exercise, Sets (reps, weight, time, gate times, RPE, form quality).
+- ZNSLog: Tracks Sleep, Soreness, Stress, and calculates a 0-100% Readiness Score.
+- Exercise: Includes AI Vision features, video data, and instructions for form checkpoints.
+
+## VISION RAG AI (Atlas Coach)
+- Real-time video analysis for Posterior Pelvic Tilt (PPT) stability.
+- Form Checkpoints: Scapula retraction/protraction, hollow body alignment.
+- Assistant Persona: 'Atlas' / 'Loki' providing clinical training advice.
+
+## UI/UX REQUIREMENTS FOR STITCH
+1. GATE-CHECK SCREEN: Full-screen readiness check (ZNS) before starting.
+2. 5-5-5 TIMER: Specialized timer for cluster holds with visual 'Gate' indicators.
+3. SCIENTIFIC DASHBOARD: Displays Torque in Nm, Volume load, and SSC progress weeks.
+4. VISION FEEDBACK: Overlay interface for video analysis results.
+
+DESIGN STYLE: Futuristic, Dark-Mode (Black/Deep Blue/Neon Orange), Data-Heavy but clean.

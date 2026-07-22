@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="de"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#773200",
+                        "background": "#0f141b",
+                        "surface-container-high": "#252a32",
+                        "surface-container-low": "#171c23",
+                        "on-secondary-container": "#027100",
+                        "secondary-fixed": "#77ff61",
+                        "primary-fixed": "#ffdbca",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed": "#331100",
+                        "surface-variant": "#30353d",
+                        "secondary": "#edffe1",
+                        "on-surface-variant": "#e1c0b0",
+                        "secondary-container": "#28ff1d",
+                        "inverse-on-surface": "#2c3138",
+                        "tertiary-container": "#d98c00",
+                        "primary-fixed-dim": "#ffb68f",
+                        "on-tertiary-fixed": "#2a1700",
+                        "outline": "#a88b7c",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "surface-container-highest": "#30353d",
+                        "surface-bright": "#353941",
+                        "surface": "#0f141b",
+                        "tertiary-fixed": "#ffddb7",
+                        "on-background": "#dee2ed",
+                        "on-tertiary": "#462a00",
+                        "on-secondary": "#013a00",
+                        "inverse-primary": "#9d4400",
+                        "surface-container": "#1b2027",
+                        "on-tertiary-container": "#4b2e00",
+                        "on-secondary-fixed": "#002200",
+                        "on-primary-container": "#5a2400",
+                        "outline-variant": "#594236",
+                        "tertiary-fixed-dim": "#ffb95c",
+                        "surface-tint": "#ffb68f",
+                        "surface-container-lowest": "#090e15",
+                        "primary-container": "#ff7300",
+                        "primary": "#ffb68f",
+                        "inverse-surface": "#dee2ed",
+                        "secondary-fixed-dim": "#02e600",
+                        "on-secondary-fixed-variant": "#015300",
+                        "error-container": "#93000a",
+                        "tertiary": "#ffb95c",
+                        "surface-dim": "#0f141b",
+                        "on-primary": "#542100",
+                        "on-error": "#690005",
+                        "on-surface": "#dee2ed",
+                        "error": "#ffb4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0f141b; color: #dee2ed; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-panel { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(12px); }
+        .active-tab-glow { box-shadow: 0 0 20px rgba(255, 115, 0, 0.3); }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #0f141b; }
+        ::-webkit-scrollbar-thumb { background: #ff7300; border-radius: 10px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-[#0F141B] flex justify-between items-center w-full px-6 py-4 z-50 docked full-width top-0 bg-gradient-to-b from-white/5 to-transparent shadow-[0_10px_30px_-15px_rgba(0,0,0,0.5)]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-primary-container/30">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="Close-up of a high-performance athlete profile photo, intense focus, gritty gym background with moody orange and teal lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbQIofAhy1q_2sYD0V8BDyORxjbaScWGPrdGWr6sbdJyksSRt079opflGjN0OB-xvOqI4XEM8l9YM-jeuzq8Ms7E9SsragW41q7kARu6MJND7zzju3Yxc4sJN7TxKdPSczFzJXzIUelwUHVEWY2zBzZ4n-50xam4Jd1jJiAEuuuFtuWki2BtWh5oR-i37PqvE9mUCnsz4BVp8AXOVB4VJmvw3cVpX6ZWC18vultuQ6lfvvM0hCrL5TuhxQKvDKiTRxKizPVOu0RvM"/>
+</div>
+<div class="flex flex-col">
+<span class="font-['Plus_Jakarta_Sans'] uppercase tracking-[0.15em] text-[10px] font-bold text-[#FF7300]">Athlet 92kg</span>
+<h1 class="text-lg font-black tracking-tighter text-[#DEE2ED]">GYMNIFY PRO V2.4</h1>
+</div>
+</div>
+<button class="text-[#DEE2ED]/60 hover:text-[#FF7300] transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+</button>
+</header>
+<main class="px-6 pt-8 max-w-5xl mx-auto">
+<!-- Search & Global Metrics -->
+<section class="mb-10">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<p class="font-['Plus_Jakarta_Sans'] uppercase tracking-[0.2em] text-[11px] font-extrabold text-primary-container mb-2">Bibliothek / Calisthenics</p>
+<h2 class="text-4xl font-extrabold tracking-tighter text-on-surface">PROGRESSIONEN</h2>
+</div>
+<div class="relative group w-full md:w-80">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant/40">search</span>
+<input class="w-full bg-surface-container-highest border-none rounded-xl py-4 pl-12 pr-4 text-on-surface placeholder:text-on-surface-variant/30 focus:ring-1 focus:ring-primary-container transition-all" placeholder="Übung suchen..." type="text"/>
+</div>
+</div>
+<!-- Lab Stats Header -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+<div class="bg-surface-container-low p-4 rounded-xl border-l-2 border-primary-container">
+<p class="text-[9px] uppercase tracking-widest text-on-surface-variant/60 font-bold">Referenzgewicht</p>
+<p class="text-2xl font-black text-on-surface">92.0 <span class="text-xs font-normal opacity-40">kg</span></p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl">
+<p class="text-[9px] uppercase tracking-widest text-on-surface-variant/60 font-bold">Aktive SSC</p>
+<p class="text-2xl font-black text-on-surface">03 <span class="text-xs font-normal opacity-40">Zyklen</span></p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl">
+<p class="text-[9px] uppercase tracking-widest text-on-surface-variant/60 font-bold">Gesamt Torque</p>
+<p class="text-2xl font-black text-on-surface">1.2k <span class="text-xs font-normal opacity-40">Nm</span></p>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl">
+<p class="text-[9px] uppercase tracking-widest text-on-surface-variant/60 font-bold">System Status</p>
+<p class="text-2xl font-black text-secondary-fixed flex items-center gap-2">
+                        READY <span class="w-2 h-2 bg-secondary-fixed rounded-full animate-pulse"></span>
+</p>
+</div>
+</div>
+</section>
+<!-- Category Tabs -->
+<nav class="flex gap-2 mb-8 overflow-x-auto pb-2 scrollbar-hide">
+<button class="px-8 py-3 rounded-full bg-gradient-to-br from-[#FF7300] to-[#FF8C33] text-white font-extrabold text-xs tracking-widest active-tab-glow transition-all">
+                PLANCHE
+            </button>
+<button class="px-8 py-3 rounded-full bg-surface-container-high text-on-surface-variant/60 font-extrabold text-xs tracking-widest hover:text-on-surface transition-all">
+                FRONT LEVER
+            </button>
+<button class="px-8 py-3 rounded-full bg-surface-container-high text-on-surface-variant/60 font-extrabold text-xs tracking-widest hover:text-on-surface transition-all">
+                HANDSTAND
+            </button>
+</nav>
+<!-- Progression Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Card 1: Tuck -->
+<div class="group relative bg-surface-container-low rounded-lg overflow-hidden transition-all hover:translate-y-[-4px] hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-700" data-alt="Atmospheric studio shot of a calisthenics athlete performing a tucked planche on parallettes, dramatic side lighting, high contrast" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY6p0CrLgQ26LXPejQ1Imx-iUnULqniFHz-Qa16RxOPAXZy1FB5VSQ3GeWPp1SIabqiiM1vqg7f9cD-_VMKoGu4bf0dfJ7c5uKPYK9IDNMGVD1DQ--1KfX2xwxQ2_bAFH9qifqvnAoRmK-gESDVqkAHOmpwJt-RHpksbfvZqwl_z-KrRa8EZ2O15KzYZPjkqwrdNac8VlHQvXbIdrLskyYBO07aDLPk2rtHv_uTMxTtDO6rL4dzb1n48AVD84_QXFrz--4KocuAno"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+<div class="absolute top-4 left-4 bg-secondary-fixed/20 backdrop-blur-md px-3 py-1 rounded-full">
+<span class="text-[9px] font-black text-secondary-fixed tracking-widest uppercase">Freigeschaltet</span>
+</div>
+</div>
+<div class="p-6">
+<h3 class="text-xl font-black tracking-tight mb-4">TUCK PLANCHE</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<div>
+<p class="text-[9px] uppercase tracking-widest text-on-surface-variant/50 font-bold mb-1">Torque (Peak)</p>
+<p class="text-2xl font-black text-on-surface">412 <span class="text-sm font-normal text-on-surface-variant/40 italic">Nm</span></p>
+</div>
+<div class="text-right">
+<p class="text-[9px] uppercase tracking-widest text-on-surface-variant/50 font-bold mb-1">SSC Status</p>
+<p class="text-sm font-bold text-primary-container">Woche 12/12</p>
+</div>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full w-full"></div>
+</div>
+<button class="w-full py-3 bg-surface-container-highest rounded-lg text-[10px] font-black tracking-[0.2em] uppercase hover:bg-primary-container hover:text-on-primary-container transition-all">
+                            DATEN ANALYSIEREN
+                        </button>
+</div>
+</div>
+</div>
+<!-- Card 2: Adv. Tuck -->
+<div class="group relative bg-surface-container-low rounded-lg overflow-hidden transition-all hover:translate-y-[-4px] hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-700" data-alt="Athletic man performing advanced tuck planche, muscles strained, moody gym atmosphere with glowing amber light bars" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbQ8TiRn14HdW_R1POSm_glnS3oXDBSq6-WKKZ45HNuVJ72HT7jq-sFWa1YbqMHJaEt4RMfHN6-TJJV1e4hbI0Qn6ffE_zxd2-ub0xcQi0E7b0CvvlnJxR3AaK5yXGu1jwApk-nnsDWi9sYN5JdNkrP5gC8_uTNlHWtSsV2kdlKdgRzmLCB2GlImg_J5FKUarBh031vKW2Ft7q0UnwLAWYxi7CJoQLoBCdceeRjxo0Fv-MBoQ_OlWkoHGY_ZzVfE9wXPvrzaWKNBM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+<div class="absolute top-4 left-4 bg-secondary-fixed/20 backdrop-blur-md px-3 py-1 rounded-full">
+<span class="text-[9px] font-black text-secondary-fixed tracking-widest uppercase">Freigeschaltet</span>
+</div>
+</div>
+<div class="p-6">
+<h3 class="text-xl font-black tracking-tight mb-4">ADV. TUCK</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<div>
+<p class="text-[9px] uppercase tracking-widest text-on-surface-variant/50 font-bold mb-1">Torque (Peak)</p>
+<p class="text-2xl font-black text-on-surface">588 <span class="text-sm font-normal text-on-surface-variant/40 italic">Nm</span></p>
+</div>
+<div class="text-right">
+<p class="text-[9px] uppercase tracking-widest text-on-surface-variant/50 font-bold mb-1">SSC Status</p>
+<p class="text-sm font-bold text-primary-container">Woche 4/12</p>
+</div>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full w-1/3"></div>
+</div>
+<button class="w-full py-3 bg-primary-container rounded-lg text-[10px] font-black tracking-[0.2em] uppercase text-on-primary-container shadow-[0_0_15px_rgba(255,115,0,0.3)]">
+                            WORKOUT STARTEN
+                        </button>
+</div>
+</div>
+</div>
+<!-- Card 3: Straddle -->
+<div class="group relative bg-surface-container-low/40 rounded-lg overflow-hidden border border-white/5 opacity-80">
+<div class="h-48 relative overflow-hidden grayscale">
+<img class="w-full h-full object-cover opacity-40" data-alt="Full shot of athlete in straddle planche position, geometric shadows, technical blueprint style overlay" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz6S2DLMmuEFW9oDhZCbDbZAd50Ur0NJcutw0Tx_89Cdl2oCqcgjsofag3aRSbRXbGb6iNbvjxY2PbhT-QzXv-RebkIziQ8yOlYKqnc9iFI-IDsq9VLdM2ltSN8dx_BiMw-KS4WdmTeW19NX_wWCOVPI4DcI2ZGttTGstFRL0FF5LIpInG5zsmTIf10I7ys7xqrOvItIgdociea7ZqIF7nURSp-kMpbbhHcUZ6tCxhiu6HaZZcuiyJiWw-rsZIfpwiI6DdzKmgDwQ"/>
+<div class="absolute inset-0 bg-surface-container-low/80 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant/20">lock</span>
+</div>
+<div class="absolute top-4 left-4 bg-error-container/20 backdrop-blur-md px-3 py-1 rounded-full">
+<span class="text-[9px] font-black text-error tracking-widest uppercase">Gesperrt</span>
+</div>
+</div>
+<div class="p-6">
+<h3 class="text-xl font-black tracking-tight mb-4 text-on-surface-variant/50">STRADDLE</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<div>
+<p class="text-[9px] uppercase tracking-widest text-on-surface-variant/30 font-bold mb-1">Benötigt</p>
+<p class="text-2xl font-black text-on-surface-variant/30">780 <span class="text-sm font-normal italic">Nm</span></p>
+</div>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden opacity-30">
+<div class="bg-on-surface-variant/30 h-full w-0"></div>
+</div>
+<p class="text-[10px] text-center text-on-surface-variant/40 font-bold uppercase tracking-widest">SSC Adv. Tuck abschließen</p>
+</div>
+</div>
+</div>
+<!-- Card 4: Full -->
+<div class="group relative bg-surface-container-low/40 rounded-lg overflow-hidden border border-white/5 opacity-80">
+<div class="h-48 relative overflow-hidden grayscale">
+<img class="w-full h-full object-cover opacity-40" data-alt="Professional gymnast in full planche, perfect form, futuristic digital display elements in background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdx9isZq4bHOL0LrBNs4UM8u7a--eVeb7mgYZr2uS5YPuytKS6Q5I8sWf1M2OJ7F3DdBm827rZpJYG1VGvdZWgmhlwc1pecl7BZUsF8-TguhhYRnVQ0O5tFIRrcTCv0ZGxekAnyCBR9rujG74L1I5I32kj0cjwVG6WQjcXSCclCFkiD35YZ2YWefQVMHKbsB1po8noKsGowb-Ua8imq8vyYGR5UKA8i9185v8XJ1xf-WnaCGY89_4ciYjDotFd3G2OWofGAeoW4j0"/>
+<div class="absolute inset-0 bg-surface-container-low/80 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant/20">lock</span>
+</div>
+<div class="absolute top-4 left-4 bg-error-container/20 backdrop-blur-md px-3 py-1 rounded-full">
+<span class="text-[9px] font-black text-error tracking-widest uppercase">Gesperrt</span>
+</div>
+</div>
+<div class="p-6">
+<h3 class="text-xl font-black tracking-tight mb-4 text-on-surface-variant/50">FULL PLANCHE</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<div>
+<p class="text-[9px] uppercase tracking-widest text-on-surface-variant/30 font-bold mb-1">Benötigt</p>
+<p class="text-2xl font-black text-on-surface-variant/30">945 <span class="text-sm font-normal italic">Nm</span></p>
+</div>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden opacity-30">
+<div class="bg-on-surface-variant/30 h-full w-0"></div>
+</div>
+<p class="text-[10px] text-center text-on-surface-variant/40 font-bold uppercase tracking-widest">Mastery Level erforderlich</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Performance Insights (Bento Style) -->
+<section class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="md:col-span-2 glass-panel p-8 rounded-lg border border-white/5 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-container/10 blur-[100px] -mr-32 -mt-32"></div>
+<h4 class="text-[10px] font-black tracking-[0.3em] uppercase text-primary-container mb-6 italic">Kinetic Vector Analysis</h4>
+<div class="h-48 w-full flex items-end gap-3 px-4">
+<div class="flex-1 bg-surface-container-highest h-[40%] rounded-t-sm relative group">
+<div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[9px] font-bold text-on-surface-variant/40 opacity-0 group-hover:opacity-100">W1</div>
+</div>
+<div class="flex-1 bg-surface-container-highest h-[45%] rounded-t-sm"></div>
+<div class="flex-1 bg-surface-container-highest h-[55%] rounded-t-sm"></div>
+<div class="flex-1 bg-surface-container-highest h-[52%] rounded-t-sm"></div>
+<div class="flex-1 bg-surface-container-highest h-[65%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary-container/40 h-[75%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary-container h-[90%] rounded-t-sm relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-primary-container text-on-primary-container px-2 py-1 rounded text-[9px] font-black tracking-tighter">PEAK</div>
+</div>
+</div>
+<div class="mt-6 flex justify-between items-center">
+<p class="text-sm text-on-surface-variant/60 font-medium tracking-tight">SSC Adaptionsrate: <span class="text-secondary-fixed">+12.4%</span></p>
+<button class="text-xs font-bold text-primary-container flex items-center gap-2">FULL REPORT <span class="material-symbols-outlined text-sm">trending_up</span></button>
+</div>
+</div>
+<div class="bg-surface-container-low p-8 rounded-lg flex flex-col justify-between border border-white/5">
+<div>
+<h4 class="text-[10px] font-black tracking-[0.3em] uppercase text-on-surface-variant/40 mb-4">Baseline Offset</h4>
+<p class="text-5xl font-black text-on-surface tracking-tighter">92.0</p>
+<p class="text-[10px] font-bold text-on-surface-variant/30 uppercase tracking-widest mt-1">Calibration Mass (kg)</p>
+</div>
+<div class="mt-8 pt-8 border-t border-white/5">
+<div class="flex justify-between mb-2">
+<span class="text-[10px] font-bold text-on-surface-variant/60">FATIGUE LVL</span>
+<span class="text-[10px] font-black text-primary-container">LOW</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full">
+<div class="bg-primary-container w-[20%] h-full rounded-full"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-8 pb-6 pt-2 bg-[#0F141B]/80 backdrop-blur-xl rounded-t-[2rem] shadow-[0_-10px_40px_rgba(0,0,0,0.8)] border-t border-white/5">
+<div class="flex flex-col items-center justify-center text-[#DEE2ED]/40 p-3 hover:text-[#FF7300] transition-all active:translate-y-[-2px] duration-200">
+<span class="material-symbols-outlined text-2xl" data-icon="bolt">bolt</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-extrabold tracking-widest uppercase mt-1">TORQUE</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-gradient-to-br from-[#FF7300] to-[#FF8C33] text-white rounded-full p-3 shadow-[0_0_20px_rgba(255,115,0,0.4)] active:translate-y-[-2px] duration-200">
+<span class="material-symbols-outlined text-2xl" data-icon="psychology" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-extrabold tracking-widest uppercase mt-1">ATLAS</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#DEE2ED]/40 p-3 hover:text-[#FF7300] transition-all active:translate-y-[-2px] duration-200">
+<span class="material-symbols-outlined text-2xl" data-icon="visibility">visibility</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-extrabold tracking-widest uppercase mt-1">VISION</span>
+</div>
+</nav>
+</body></html>

@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<XMI xmi.version="2.1" xmlns:UML="http://schema.omg.org/spec/UML/2.1">
+  <XMI.header>
+    <XMI.documentation>
+      <XMI.owner>Atlas App Projekt</XMI.owner>
+      <XMI.exporter>Claude Code</XMI.exporter>
+    </XMI.documentation>
+  </XMI.header>
+  <XMI.content>
+    <UML:Model name="Atlas Klassendiagramm" xmi.id="CLASS_MODEL_001">
+      <UML:Namespace.ownedElement>
+
+        <!-- ===== KLASSE: User ===== -->
+        <UML:Class xmi.id="CL_USER" name="User" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute xmi.id="AT_U01" name="id" type="UUID" visibility="private"/>
+            <UML:Attribute xmi.id="AT_U02" name="email" type="String" visibility="private"/>
+            <UML:Attribute xmi.id="AT_U03" name="name" type="String" visibility="private"/>
+            <UML:Attribute xmi.id="AT_U04" name="rolle" type="Enum(Athlet,Trainer)" visibility="private"/>
+            <UML:Attribute xmi.id="AT_U05" name="profilbild_url" type="String" visibility="private"/>
+            <UML:Attribute xmi.id="AT_U06" name="created_at" type="DateTime" visibility="private"/>
+            <UML:Attribute xmi.id="AT_U07" name="trainings_streak" type="Integer" visibility="private"/>
+            <UML:Operation xmi.id="OP_U01" name="login()" visibility="public"/>
+            <UML:Operation xmi.id="OP_U02" name="getTrainingsHistory()" visibility="public"/>
+            <UML:Operation xmi.id="OP_U03" name="updateProfil()" visibility="public"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+
+        <!-- ===== KLASSE: TrainingsPlan ===== -->
+        <UML:Class xmi.id="CL_PLAN" name="TrainingsPlan" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute xmi.id="AT_P01" name="id" type="UUID" visibility="private"/>
+            <UML:Attribute xmi.id="AT_P02" name="name" type="String" visibility="private"/>
+            <UML:Attribute xmi.id="AT_P03" name="ziel" type="String" visibility="private"/>
+            <UML:Attribute xmi.id="AT_P04" name="dauer_wochen" type="Integer" visibility="private"/>
+            <UML:Attribute xmi.id="AT_P05" name="phase" type="Enum(Hypertrophie,Kraft,Skill,Deload)" visibility="private"/>
+            <UML:Attribute xmi.id="AT_P06" name="erstellt_von" type="UUID" visibility="private"/>
+            <UML:Attribute xmi.id="AT_P07" name="created_at" type="DateTime" visibility="private"/>
+            <UML:Attribute xmi.id="AT_P08" name="ist_aktiv" type="Boolean" visibility="private"/>
+            <UML:Operation xmi.id="OP_P01" name="getHeutigerTag()" visibility="public"/>
+            <UML:Operation xmi.id="OP_P02" name="exportAsPDF()" visibility="public"/>
+            <UML:Operation xmi.id="OP_P03" name="duplizieren()" visibility="public"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+
+        <!-- ===== KLASSE: TrainingsTag ===== -->
+        <UML:Class xmi.id="CL_TAG" name="TrainingsTag" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute xmi.id="AT_T01" name="id" type="UUID" visibility="private"/>
+            <UML:Attribute xmi.id="AT_T02" name="wochentag" type="Enum(Mo,Di,Mi,Do,Fr,Sa,So)" visibility="private"/>
+            <UML:Attribute xmi.id="AT_T03" name="fokus" type="String" visibility="private"/>
+            <UML:Attribute xmi.id="AT_T04" name="notizen" type="String" visibility="private"/>
+            <UML:Attribute xmi.id="AT_T05" name="reihenfolge" type="Integer" visibility="private"/>
+            <UML:Operation xmi.id="OP_T01" name="getUebungen()" visibility="public"/>
+            <UML:Operation xmi.id="OP_T02" name="addUebung(uebung_id, sets)" visibility="public"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+
+        <!-- ===== KLASSE: Uebung ===== -->
+        <UML:Class xmi.id="CL_UEB" name="Uebung" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute xmi.id="AT_UE01" name="id" type="UUID" visibility="private"/>
+            <UML:Attribute xmi.id="AT_UE02" name="name" type="String" visibility="private"/>
+            <UML:Attribute xmi.id="AT_UE03" name="kategorie" type="Enum(Push,Pull,Legs,Core,Skill)" visibility="private"/>
+            <UML:Attribute xmi.id="AT_UE04" name="primaere_muskelgruppen" type="String[]" visibility="private"/>
+            <UML:Attribute xmi.id="AT_UE05" name="sekundaere_muskelgruppen" type="String[]" visibility="private"/>
+            <UML:Attribute xmi.id="AT_UE06" name="schwierigkeit" type="Integer(1-10)" visibility="private"/>
+            <UML:Attribute xmi.id="AT_UE07" name="video_url" type="String" visibility="private"/>
+            <UML:Attribute xmi.id="AT_UE08" name="thumbnail_url" type="String" visibility="private"/>
+            <UML:Attribute xmi.id="AT_UE09" name="beschreibung" type="String" visibility="private"/>
+            <UML:Attribute xmi.id="AT_UE10" name="coaching_cues" type="String[]" visibility="private"/>
+            <UML:Attribute xmi.id="AT_UE11" name="equipment" type="String[]" visibility="private"/>
+            <UML:Attribute xmi.id="AT_UE12" name="ist_isometrisch" type="Boolean" visibility="private"/>
+            <UML:Attribute xmi.id="AT_UE13" name="progression_von" type="UUID" visibility="private"/>
+            <UML:Attribute xmi.id="AT_UE14" name="regression_von" type="UUID" visibility="private"/>
+            <UML:Operation xmi.id="OP_UE01" name="autoGenerateBeschreibung()" visibility="public"/>
+            <UML:Operation xmi.id="OP_UE02" name="extractThumbnail()" visibility="public"/>
+            <UML:Operation xmi.id="OP_UE03" name="getProgressionen()" visibility="public"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+
+        <!-- ===== KLASSE: SetVorlage ===== -->
+        <UML:Class xmi.id="CL_SETV" name="SetVorlage" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute xmi.id="AT_SV01" name="id" type="UUID" visibility="private"/>
+            <UML:Attribute xmi.id="AT_SV02" name="soll_reps" type="Integer" visibility="private"/>
+            <UML:Attribute xmi.id="AT_SV03" name="soll_haltezeit_sek" type="Integer" visibility="private"/>
+            <UML:Attribute xmi.id="AT_SV04" name="soll_rpe" type="Float" visibility="private"/>
+            <UML:Attribute xmi.id="AT_SV05" name="pause_sek" type="Integer" visibility="private"/>
+            <UML:Attribute xmi.id="AT_SV06" name="reihenfolge" type="Integer" visibility="private"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+
+        <!-- ===== KLASSE: TrainingsSession ===== -->
+        <UML:Class xmi.id="CL_SESS" name="TrainingsSession" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute xmi.id="AT_S01" name="id" type="UUID" visibility="private"/>
+            <UML:Attribute xmi.id="AT_S02" name="user_id" type="UUID" visibility="private"/>
+            <UML:Attribute xmi.id="AT_S03" name="plan_id" type="UUID" visibility="private"/>
+            <UML:Attribute xmi.id="AT_S04" name="datum" type="DateTime" visibility="private"/>
+            <UML:Attribute xmi.id="AT_S05" name="dauer_min" type="Float" visibility="private"/>
+            <UML:Attribute xmi.id="AT_S06" name="gesamtvolumen" type="Float" visibility="private"/>
+            <UML:Attribute xmi.id="AT_S07" name="durchschnitt_rpe" type="Float" visibility="private"/>
+            <UML:Attribute xmi.id="AT_S08" name="notizen" type="String" visibility="private"/>
+            <UML:Attribute xmi.id="AT_S09" name="stimmung" type="Enum(1-5)" visibility="private"/>
+            <UML:Operation xmi.id="OP_S01" name="berechneZusammenfassung()" visibility="public"/>
+            <UML:Operation xmi.id="OP_S02" name="vergleicheMitLetzter()" visibility="public"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+
+        <!-- ===== KLASSE: LogEintrag (ausgefuehrtes Set) ===== -->
+        <UML:Class xmi.id="CL_LOG" name="LogEintrag" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute xmi.id="AT_L01" name="id" type="UUID" visibility="private"/>
+            <UML:Attribute xmi.id="AT_L02" name="session_id" type="UUID" visibility="private"/>
+            <UML:Attribute xmi.id="AT_L03" name="uebung_id" type="UUID" visibility="private"/>
+            <UML:Attribute xmi.id="AT_L04" name="set_nummer" type="Integer" visibility="private"/>
+            <UML:Attribute xmi.id="AT_L05" name="ist_reps" type="Integer" visibility="private"/>
+            <UML:Attribute xmi.id="AT_L06" name="ist_haltezeit_sek" type="Integer" visibility="private"/>
+            <UML:Attribute xmi.id="AT_L07" name="ist_rpe" type="Float" visibility="private"/>
+            <UML:Attribute xmi.id="AT_L08" name="ist_gewicht_kg" type="Float" visibility="private"/>
+            <UML:Attribute xmi.id="AT_L09" name="notizen" type="String" visibility="private"/>
+            <UML:Attribute xmi.id="AT_L10" name="timestamp" type="DateTime" visibility="private"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+
+        <!-- ===== KLASSE: FormAnalyse ===== -->
+        <UML:Class xmi.id="CL_FORM" name="FormAnalyse" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute xmi.id="AT_F01" name="id" type="UUID" visibility="private"/>
+            <UML:Attribute xmi.id="AT_F02" name="user_id" type="UUID" visibility="private"/>
+            <UML:Attribute xmi.id="AT_F03" name="uebung_id" type="UUID" visibility="private"/>
+            <UML:Attribute xmi.id="AT_F04" name="video_url" type="String" visibility="private"/>
+            <UML:Attribute xmi.id="AT_F05" name="form_score" type="Float(0-100)" visibility="private"/>
+            <UML:Attribute xmi.id="AT_F06" name="symmetrie_score" type="Float(0-100)" visibility="private"/>
+            <UML:Attribute xmi.id="AT_F07" name="gelenkwinkel" type="JSON" visibility="private"/>
+            <UML:Attribute xmi.id="AT_F08" name="verbesserungen" type="String[]" visibility="private"/>
+            <UML:Attribute xmi.id="AT_F09" name="annotiertes_video_url" type="String" visibility="private"/>
+            <UML:Attribute xmi.id="AT_F10" name="created_at" type="DateTime" visibility="private"/>
+            <UML:Operation xmi.id="OP_F01" name="analyzePose()" visibility="public"/>
+            <UML:Operation xmi.id="OP_F02" name="berechneSymmetrie()" visibility="public"/>
+            <UML:Operation xmi.id="OP_F03" name="generiereOverlay()" visibility="public"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+
+        <!-- ===== KLASSE: WissensEintrag ===== -->
+        <UML:Class xmi.id="CL_WISSEN" name="WissensEintrag" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute xmi.id="AT_W01" name="id" type="UUID" visibility="private"/>
+            <UML:Attribute xmi.id="AT_W02" name="typ" type="Enum(Plan,Studie,Notiz,Referenz)" visibility="private"/>
+            <UML:Attribute xmi.id="AT_W03" name="titel" type="String" visibility="private"/>
+            <UML:Attribute xmi.id="AT_W04" name="inhalt" type="String" visibility="private"/>
+            <UML:Attribute xmi.id="AT_W05" name="tags" type="String[]" visibility="private"/>
+            <UML:Attribute xmi.id="AT_W06" name="quelle_url" type="String" visibility="private"/>
+            <UML:Attribute xmi.id="AT_W07" name="embedding" type="Vector(1536)" visibility="private"/>
+            <UML:Attribute xmi.id="AT_W08" name="created_at" type="DateTime" visibility="private"/>
+            <UML:Operation xmi.id="OP_W01" name="generateEmbedding()" visibility="public"/>
+            <UML:Operation xmi.id="OP_W02" name="semanticSearch(query)" visibility="public"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+
+        <!-- ===== KLASSE: AtlasKI ===== -->
+        <UML:Class xmi.id="CL_KI" name="AtlasKI" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute xmi.id="AT_K01" name="model" type="String" visibility="private"/>
+            <UML:Attribute xmi.id="AT_K02" name="system_prompt" type="String" visibility="private"/>
+            <UML:Attribute xmi.id="AT_K03" name="conversation_history" type="Message[]" visibility="private"/>
+            <UML:Attribute xmi.id="AT_K04" name="rag_context_window" type="Integer" visibility="private"/>
+            <UML:Operation xmi.id="OP_K01" name="chat(frage, user_context)" visibility="public"/>
+            <UML:Operation xmi.id="OP_K02" name="analyzeForm(video)" visibility="public"/>
+            <UML:Operation xmi.id="OP_K03" name="generatePlan(ziel, level)" visibility="public"/>
+            <UML:Operation xmi.id="OP_K04" name="empfehleProgression(logbuch)" visibility="public"/>
+            <UML:Operation xmi.id="OP_K05" name="loadRAGContext(query)" visibility="public"/>
+            <UML:Operation xmi.id="OP_K06" name="autoDescribeExercise(video_url)" visibility="public"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+
+        <!-- ===== ASSOZIATIONEN ===== -->
+        <UML:Association xmi.id="ASSOC_01" name="erstellt">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="CL_USER" multiplicity="1" navigable="false"/>
+            <UML:AssociationEnd type="CL_PLAN" multiplicity="0..*" navigable="true"/>
+          </UML:Association.connection>
+        </UML:Association>
+
+        <UML:Association xmi.id="ASSOC_02" name="enthaelt">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="CL_PLAN" multiplicity="1" navigable="false"/>
+            <UML:AssociationEnd type="CL_TAG" multiplicity="1..7" navigable="true"/>
+          </UML:Association.connection>
+        </UML:Association>
+
+        <UML:Association xmi.id="ASSOC_03" name="beinhaltet">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="CL_TAG" multiplicity="1" navigable="false"/>
+            <UML:AssociationEnd type="CL_UEB" multiplicity="1..*" navigable="true"/>
+          </UML:Association.connection>
+        </UML:Association>
+
+        <UML:Association xmi.id="ASSOC_04" name="hat_vorlage">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="CL_UEB" multiplicity="1" navigable="false"/>
+            <UML:AssociationEnd type="CL_SETV" multiplicity="1..*" navigable="true"/>
+          </UML:Association.connection>
+        </UML:Association>
+
+        <UML:Association xmi.id="ASSOC_05" name="absolviert">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="CL_USER" multiplicity="1" navigable="false"/>
+            <UML:AssociationEnd type="CL_SESS" multiplicity="0..*" navigable="true"/>
+          </UML:Association.connection>
+        </UML:Association>
+
+        <UML:Association xmi.id="ASSOC_06" name="protokolliert">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="CL_SESS" multiplicity="1" navigable="false"/>
+            <UML:AssociationEnd type="CL_LOG" multiplicity="1..*" navigable="true"/>
+          </UML:Association.connection>
+        </UML:Association>
+
+        <UML:Association xmi.id="ASSOC_07" name="referenziert">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="CL_LOG" multiplicity="0..*" navigable="false"/>
+            <UML:AssociationEnd type="CL_UEB" multiplicity="1" navigable="true"/>
+          </UML:Association.connection>
+        </UML:Association>
+
+        <UML:Association xmi.id="ASSOC_08" name="analysiert">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="CL_USER" multiplicity="1" navigable="false"/>
+            <UML:AssociationEnd type="CL_FORM" multiplicity="0..*" navigable="true"/>
+          </UML:Association.connection>
+        </UML:Association>
+
+        <UML:Association xmi.id="ASSOC_09" name="archiviert">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="CL_USER" multiplicity="1" navigable="false"/>
+            <UML:AssociationEnd type="CL_WISSEN" multiplicity="0..*" navigable="true"/>
+          </UML:Association.connection>
+        </UML:Association>
+
+        <UML:Association xmi.id="ASSOC_10" name="nutzt_kontext">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="CL_KI" multiplicity="1" navigable="false"/>
+            <UML:AssociationEnd type="CL_WISSEN" multiplicity="0..*" navigable="true"/>
+          </UML:Association.connection>
+        </UML:Association>
+
+        <UML:Association xmi.id="ASSOC_11" name="fuehrt_aus">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="CL_KI" multiplicity="1" navigable="false"/>
+            <UML:AssociationEnd type="CL_FORM" multiplicity="0..*" navigable="true"/>
+          </UML:Association.connection>
+        </UML:Association>
+
+        <!-- Selbstreferenz: Progression/Regression -->
+        <UML:Association xmi.id="ASSOC_12" name="progression_von">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="CL_UEB" multiplicity="0..1" navigable="false" name="einfacher"/>
+            <UML:AssociationEnd type="CL_UEB" multiplicity="0..*" navigable="true" name="schwerer"/>
+          </UML:Association.connection>
+        </UML:Association>
+
+      </UML:Namespace.ownedElement>
+    </UML:Model>
+  </XMI.content>
+</XMI>

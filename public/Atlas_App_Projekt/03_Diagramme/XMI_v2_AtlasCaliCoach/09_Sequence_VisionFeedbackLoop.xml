@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Claude Code" exporterVersion="1.0" comment="Sequence: End-to-End Vision-AI Feedback Loop mit Adaptive Plan Update"/>
+  <uml:Model xmi:type="uml:Model" name="Sequence_VisionLoop" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_SEQVI" name="Sequence Vision Feedback Loop">
+
+      <packagedElement xmi:type="uml:Actor" xmi:id="T_ATH" name="Athlet_Type"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T_VIN" name="VisionInterface_Type"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T_API" name="api_v1_vision_Type"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T_VAI" name="VisionAI_Type"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T_KB" name="ATLASKnowledgeBase_Type"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T_AC" name="AtlasAICoach_Type"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T_AD" name="AdaptiveRecommendations_Type"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T_SM" name="SessionManager_Type"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T_HUB" name="MainHub_Type"/>
+
+      <packagedElement xmi:type="uml:Interaction" xmi:id="INT_VL" name="VisionAI Feedback Loop Sequenz">
+
+        <lifeline xmi:type="uml:Lifeline" xmi:id="LF_ATH" name="Athlet" represents="T_ATH"/>
+        <lifeline xmi:type="uml:Lifeline" xmi:id="LF_VIN" name="VisionInterface" represents="T_VIN"/>
+        <lifeline xmi:type="uml:Lifeline" xmi:id="LF_API" name="VisionAPI" represents="T_API"/>
+        <lifeline xmi:type="uml:Lifeline" xmi:id="LF_VAI" name="VisionAI" represents="T_VAI"/>
+        <lifeline xmi:type="uml:Lifeline" xmi:id="LF_KB" name="KnowledgeBase" represents="T_KB"/>
+        <lifeline xmi:type="uml:Lifeline" xmi:id="LF_AC" name="AtlasAICoach" represents="T_AC"/>
+        <lifeline xmi:type="uml:Lifeline" xmi:id="LF_AD" name="AdaptiveRec" represents="T_AD"/>
+        <lifeline xmi:type="uml:Lifeline" xmi:id="LF_SM" name="SessionManager" represents="T_SM"/>
+        <lifeline xmi:type="uml:Lifeline" xmi:id="LF_HUB" name="MainHub" represents="T_HUB"/>
+
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="V_O01S" covered="LF_ATH" message="V_M01"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="V_O01R" covered="LF_VIN" message="V_M01"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="V_O02S" covered="LF_VIN" message="V_M02"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="V_O02R" covered="LF_API" message="V_M02"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="V_O03S" covered="LF_API" message="V_M03"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="V_O03R" covered="LF_VAI" message="V_M03"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="V_O04S" covered="LF_VAI" message="V_M04"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="V_O04R" covered="LF_API" message="V_M04"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="V_O05S" covered="LF_API" message="V_M05"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="V_O05R" covered="LF_AC" message="V_M05"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="V_O06S" covered="LF_AC" message="V_M06"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="V_O06R" covered="LF_KB" message="V_M06"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="V_O07S" covered="LF_KB" message="V_M07"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="V_O07R" covered="LF_AC" message="V_M07"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="V_O08S" covered="LF_AC" message="V_M08"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="V_O08R" covered="LF_API" message="V_M08"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="V_O09S" covered="LF_API" message="V_M09"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="V_O09R" covered="LF_AD" message="V_M09"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="V_O10S" covered="LF_AD" message="V_M10"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="V_O10R" covered="LF_SM" message="V_M10"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="V_O11S" covered="LF_AD" message="V_M11"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="V_O11R" covered="LF_HUB" message="V_M11"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="V_O12S" covered="LF_HUB" message="V_M12"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="V_O12R" covered="LF_ATH" message="V_M12"/>
+
+        <message xmi:type="uml:Message" xmi:id="V_M01" name="1_lade_Video_hoch_und_waehle_Uebung" sendEvent="V_O01S" receiveEvent="V_O01R" messageSort="synchCall"/>
+        <message xmi:type="uml:Message" xmi:id="V_M02" name="2_POST_api_v1_vision_multipart" sendEvent="V_O02S" receiveEvent="V_O02R" messageSort="asynchCall"/>
+        <message xmi:type="uml:Message" xmi:id="V_M03" name="3_extract_pose_keypoints_33" sendEvent="V_O03S" receiveEvent="V_O03R" messageSort="synchCall"/>
+        <message xmi:type="uml:Message" xmi:id="V_M04" name="4_return_keypoints_winkel_symmetrie" sendEvent="V_O04S" receiveEvent="V_O04R" messageSort="reply"/>
+        <message xmi:type="uml:Message" xmi:id="V_M05" name="5_analyze_form_with_weak_link" sendEvent="V_O05S" receiveEvent="V_O05R" messageSort="synchCall"/>
+        <message xmi:type="uml:Message" xmi:id="V_M06" name="6_get_form_triggers_und_studien" sendEvent="V_O06S" receiveEvent="V_O06R" messageSort="synchCall"/>
+        <message xmi:type="uml:Message" xmi:id="V_M07" name="7_return_relevante_Snippets" sendEvent="V_O07S" receiveEvent="V_O07R" messageSort="reply"/>
+        <message xmi:type="uml:Message" xmi:id="V_M08" name="8_return_coaching_feedback_und_verbesserungen" sendEvent="V_O08S" receiveEvent="V_O08R" messageSort="reply"/>
+        <message xmi:type="uml:Message" xmi:id="V_M09" name="9_trigger_adaptive_plan_update" sendEvent="V_O09S" receiveEvent="V_O09R" messageSort="synchCall"/>
+        <message xmi:type="uml:Message" xmi:id="V_M10" name="10_update_naechste_Session_Volumen" sendEvent="V_O10S" receiveEvent="V_O10R" messageSort="synchCall"/>
+        <message xmi:type="uml:Message" xmi:id="V_M11" name="11_push_update_an_TabCoach_und_TabLogbook" sendEvent="V_O11S" receiveEvent="V_O11R" messageSort="synchCall"/>
+        <message xmi:type="uml:Message" xmi:id="V_M12" name="12_zeige_Feedback_und_neuen_Plan" sendEvent="V_O12S" receiveEvent="V_O12R" messageSort="synchCall"/>
+
+      </packagedElement>
+
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <diagrams>
+      <diagram xmi:id="DGM_SEQVL" diagramType="Sequence">
+        <model package="PKG_SEQVI" owner="INT_VL"/>
+        <properties name="Vision Feedback Loop Sequence" type="Sequence"/>
+      </diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>

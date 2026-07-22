@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Claude Code" exporterVersion="1.0" comment="SessionManager State Machine inkl. Kill-Switch-Path"/>
+  <uml:Model xmi:type="uml:Model" name="SessionState" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_STATE" name="Session State Machine">
+
+      <packagedElement xmi:type="uml:StateMachine" xmi:id="SM_SESS" name="SessionLifecycle">
+        <region xmi:type="uml:Region" xmi:id="REG_S" name="Main">
+
+          <subvertex xmi:type="uml:Pseudostate" xmi:id="S_INIT" name="Initial" kind="initial"/>
+
+          <subvertex xmi:type="uml:State" xmi:id="S_IDLE" name="Idle">
+            <entry xmi:type="uml:OpaqueBehavior" xmi:id="S_IDLE_ent" name="Lade_heutigen_Plan"/>
+          </subvertex>
+          <subvertex xmi:type="uml:State" xmi:id="S_WARMUP" name="Warmup">
+            <entry xmi:type="uml:OpaqueBehavior" xmi:id="S_WARMUP_ent" name="Zeige_Warmup_Sequenz"/>
+          </subvertex>
+          <subvertex xmi:type="uml:State" xmi:id="S_EX_ACT" name="ExerciseActive">
+            <entry xmi:type="uml:OpaqueBehavior" xmi:id="S_EX_ent" name="Zeige_Uebung_Video_und_SetCounter"/>
+          </subvertex>
+          <subvertex xmi:type="uml:State" xmi:id="S_SET" name="SetInProgress">
+            <entry xmi:type="uml:OpaqueBehavior" xmi:id="S_SET_ent" name="Starte_TUT_Tracker"/>
+          </subvertex>
+          <subvertex xmi:type="uml:State" xmi:id="S_LOG" name="LoggingSet">
+            <entry xmi:type="uml:OpaqueBehavior" xmi:id="S_LOG_ent" name="Zeige_Reps_RPE_Pain_Inputs"/>
+          </subvertex>
+          <subvertex xmi:type="uml:State" xmi:id="S_REST" name="RestPeriod">
+            <entry xmi:type="uml:OpaqueBehavior" xmi:id="S_REST_ent" name="Pause_Timer_aus_SSC"/>
+          </subvertex>
+          <subvertex xmi:type="uml:State" xmi:id="S_VISION" name="VisionCheckOptional">
+            <entry xmi:type="uml:OpaqueBehavior" xmi:id="S_VIS_ent" name="Video_Upload_optional"/>
+          </subvertex>
+          <subvertex xmi:type="uml:State" xmi:id="S_ZNS_ALERT" name="ZNSKillSwitchActive">
+            <entry xmi:type="uml:OpaqueBehavior" xmi:id="S_ZNS_ent" name="STOP_Modal_blockiert_weitere_Sets"/>
+          </subvertex>
+          <subvertex xmi:type="uml:State" xmi:id="S_SUMMARY" name="SessionSummary">
+            <entry xmi:type="uml:OpaqueBehavior" xmi:id="S_SUM_ent" name="Aggregiere_Volumen_RPE_und_KI_Feedback"/>
+          </subvertex>
+          <subvertex xmi:type="uml:FinalState" xmi:id="S_DONE" name="Done"/>
+
+          <transition xmi:type="uml:Transition" xmi:id="T_01" source="S_INIT" target="S_IDLE"/>
+          <transition xmi:type="uml:Transition" xmi:id="T_02" source="S_IDLE" target="S_WARMUP" name="start_workout"/>
+          <transition xmi:type="uml:Transition" xmi:id="T_03" source="S_WARMUP" target="S_EX_ACT" name="warmup_complete"/>
+          <transition xmi:type="uml:Transition" xmi:id="T_04" source="S_EX_ACT" target="S_SET" name="begin_set"/>
+          <transition xmi:type="uml:Transition" xmi:id="T_05" source="S_SET" target="S_LOG" name="set_finished"/>
+          <transition xmi:type="uml:Transition" xmi:id="T_06" source="S_LOG" target="S_REST" name="set_saved"/>
+          <transition xmi:type="uml:Transition" xmi:id="T_07" source="S_REST" target="S_SET" name="rest_done_more_sets"/>
+          <transition xmi:type="uml:Transition" xmi:id="T_08" source="S_REST" target="S_EX_ACT" name="last_set_more_exercises"/>
+          <transition xmi:type="uml:Transition" xmi:id="T_09" source="S_REST" target="S_VISION" name="optional_form_check"/>
+          <transition xmi:type="uml:Transition" xmi:id="T_10" source="S_VISION" target="S_REST" name="check_complete"/>
+          <transition xmi:type="uml:Transition" xmi:id="T_11" source="S_REST" target="S_SUMMARY" name="last_set_last_exercise"/>
+          <transition xmi:type="uml:Transition" xmi:id="T_12" source="S_SET" target="S_ZNS_ALERT" name="zns_kill_switch_fires"/>
+          <transition xmi:type="uml:Transition" xmi:id="T_13" source="S_LOG" target="S_ZNS_ALERT" name="zns_kill_switch_fires"/>
+          <transition xmi:type="uml:Transition" xmi:id="T_14" source="S_REST" target="S_ZNS_ALERT" name="zns_kill_switch_fires"/>
+          <transition xmi:type="uml:Transition" xmi:id="T_15" source="S_ZNS_ALERT" target="S_SUMMARY" name="acknowledge_stop"/>
+          <transition xmi:type="uml:Transition" xmi:id="T_16" source="S_SUMMARY" target="S_DONE" name="confirmed"/>
+          <transition xmi:type="uml:Transition" xmi:id="T_17" source="S_EX_ACT" target="S_SUMMARY" name="user_abort"/>
+
+        </region>
+      </packagedElement>
+
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <diagrams>
+      <diagram xmi:id="DGM_STATE_S" diagramType="State">
+        <model package="PKG_STATE" owner="SM_SESS"/>
+        <properties name="Session Lifecycle State Machine" type="State"/>
+      </diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>

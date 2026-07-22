@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Claude Code" exporterVersion="1.0" comment="BPMN Phase 1: Data Ingestion und Knowledge Bootstrap"/>
+  <uml:Model xmi:type="uml:Model" name="BPMN_Phase1" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_BPMN1" name="BPMN Phase 1 Data Ingestion">
+
+      <packagedElement xmi:type="uml:Activity" xmi:id="ACT_BPMN1" name="Knowledge Bootstrap Workflow">
+
+        <group xmi:type="uml:ActivityPartition" xmi:id="L_ADMIN" name="Admin"/>
+        <group xmi:type="uml:ActivityPartition" xmi:id="L_INGEST" name="IngestionPipeline"/>
+        <group xmi:type="uml:ActivityPartition" xmi:id="L_AI" name="AI Processing"/>
+        <group xmi:type="uml:ActivityPartition" xmi:id="L_DATA" name="Data Layer"/>
+
+        <node xmi:type="uml:InitialNode" xmi:id="P1_START" name="Trigger Bootstrap"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P1_A01" name="scan_20_externe_Ordner" inPartition="L_INGEST"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P1_A02" name="extract_PDFs_und_Markdowns" inPartition="L_INGEST"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P1_A03" name="archiviere_Rohdaten" inPartition="L_INGEST"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P1_A04" name="parse_und_normalisiere_Text" inPartition="L_INGEST"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P1_A05" name="chunke_in_Knowledge_Snippets" inPartition="L_INGEST"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P1_A06" name="generiere_Embeddings_1536d" inPartition="L_AI"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P1_A07" name="klassifiziere_Tags_via_Claude" inPartition="L_AI"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P1_A08" name="extrahiere_Biomechanik_Tags" inPartition="L_AI"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P1_A09" name="baue_Dezisionsbaum_pro_Uebung" inPartition="L_AI"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P1_A10" name="INSERT_in_ATLAS_KNOWLEDGE_BASE" inPartition="L_DATA"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P1_A11" name="INSERT_in_ExerciseDB" inPartition="L_DATA"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P1_A12" name="erstelle_pgvector_HNSW_Index" inPartition="L_DATA"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P1_A13" name="validate_Knowledge_Graph_Konsistenz" inPartition="L_AI"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P1_A14" name="Bootstrap_Report_an_Admin" inPartition="L_ADMIN"/>
+        <node xmi:type="uml:ActivityFinalNode" xmi:id="P1_END" name="Ende"/>
+
+        <edge xmi:type="uml:ControlFlow" xmi:id="P1_E00" source="P1_START" target="P1_A01"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P1_E01" source="P1_A01" target="P1_A02"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P1_E02" source="P1_A02" target="P1_A03"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P1_E03" source="P1_A03" target="P1_A04"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P1_E04" source="P1_A04" target="P1_A05"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P1_E05" source="P1_A05" target="P1_A06"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P1_E06" source="P1_A06" target="P1_A07"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P1_E07" source="P1_A07" target="P1_A08"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P1_E08" source="P1_A08" target="P1_A09"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P1_E09" source="P1_A09" target="P1_A10"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P1_E10" source="P1_A10" target="P1_A11"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P1_E11" source="P1_A11" target="P1_A12"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P1_E12" source="P1_A12" target="P1_A13"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P1_E13" source="P1_A13" target="P1_A14"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P1_E14" source="P1_A14" target="P1_END"/>
+
+      </packagedElement>
+
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <diagrams>
+      <diagram xmi:id="DGM_BPMN1" diagramType="Activity">
+        <model package="PKG_BPMN1" owner="ACT_BPMN1"/>
+        <properties name="BPMN Phase 1 Data Ingestion" type="Activity"/>
+      </diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>

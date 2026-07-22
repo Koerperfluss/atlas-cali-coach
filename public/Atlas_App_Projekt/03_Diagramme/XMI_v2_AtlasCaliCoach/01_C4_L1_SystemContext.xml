@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Claude Code" exporterVersion="1.0" comment="ATLAS Cali Coach V2 - C4 Level 1: System Context"/>
+  <uml:Model xmi:type="uml:Model" name="C4_L1_SystemContext" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_C4L1" name="C4 L1 System Context">
+
+      <!-- Users / Personas -->
+      <packagedElement xmi:type="uml:Actor" xmi:id="P_ATHLET" name="Athlet (Calisthenics-User)"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="P_TRAINER" name="Trainer (Coach)"/>
+      <packagedElement xmi:type="uml:Actor" xmi:id="P_ADMIN" name="Admin (Knowledge-Maintainer)"/>
+
+      <!-- Atlas Cali Coach System (the SUT) -->
+      <packagedElement xmi:type="uml:Component" xmi:id="SUT_ATLAS" name="ATLAS Cali Coach V2 (PWA)"/>
+
+      <!-- External Systems -->
+      <packagedElement xmi:type="uml:Component" xmi:id="EXT_CLAUDE" name="Anthropic Claude API"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="EXT_OPENAI" name="OpenAI Embeddings API"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="EXT_STUDIES" name="20 externe Ordner mit Studien_PDFs"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="EXT_YOUTUBE" name="YouTube_Instagram (oEmbed)"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="EXT_PUSH" name="FCM_APNS Push Notifications"/>
+
+      <!-- User-System Interactions -->
+      <packagedElement xmi:type="uml:Dependency" xmi:id="D_01" client="P_ATHLET" supplier="SUT_ATLAS" name="trainiert mit (Reps_RPE_Pain_Video)"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="D_02" client="P_TRAINER" supplier="SUT_ATLAS" name="ueberwacht Plaene"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="D_03" client="P_ADMIN" supplier="SUT_ATLAS" name="pflegt Knowledge Base"/>
+
+      <!-- System-External Interactions -->
+      <packagedElement xmi:type="uml:Dependency" xmi:id="D_10" client="SUT_ATLAS" supplier="EXT_CLAUDE" name="HTTPS Coaching_Chat_Vision_Feedback"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="D_11" client="SUT_ATLAS" supplier="EXT_OPENAI" name="HTTPS RAG Embeddings"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="D_12" client="EXT_STUDIES" supplier="SUT_ATLAS" name="Phase1 Knowledge Ingestion"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="D_13" client="SUT_ATLAS" supplier="EXT_YOUTUBE" name="oEmbed Thumbnails_Metadata"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="D_14" client="SUT_ATLAS" supplier="EXT_PUSH" name="Streak Reminder Adaptive Alerts"/>
+
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <diagrams>
+      <diagram xmi:id="DGM_C4L1" diagramType="Component">
+        <model package="PKG_C4L1" owner="PKG_C4L1"/>
+        <properties name="C4 L1 System Context" type="Component"/>
+      </diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>

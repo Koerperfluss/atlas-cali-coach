@@ -1,0 +1,26 @@
+ID,UseCase,Tab,Akteur,Prio,Notizen
+UC_C01,Onboarding durchfuehren,Coach,Athlet,Must,Erfasst Ziel/Level/Equipment/Verletzungen
+UC_C02,Individualisierten Plan generieren,Coach,Trainer+AtlasAICoach,Must,12-Set Dual-Skill-Protokoll
+UC_C03,Coaching-Frage stellen,Coach,Athlet,Must,Mit RAG-Sources-Box
+UC_C04,Adaptive Empfehlung erhalten,Coach,AtlasAICoach,Must,Basierend auf Form + ZNS
+UC_C05,WeakLink-Analyse einsehen,Coach,VisionAI,Should,Kinetische Kette
+UC_C06,ZNS-Recovery-Status anzeigen,Coach,ZNSManager,Should,72h-Fenster
+UC_L01,Workout starten,Logbook,Athlet,Must,Aus Plan oder Standalone
+UC_L02,Set loggen mit Pain-Slider,Logbook,Athlet,Must,Reps + RPE + Pain 0-10
+UC_L03,Pause-Timer nutzen,Logbook,Athlet,Must,Aus SSC-Recommendation
+UC_L04,SessionSummary einsehen,Logbook,Athlet,Must,Volumen + RPE + Dauer
+UC_L05,Kill-Switch akzeptieren,Logbook,ZNSManager,Must,Stop-Modal blockiert weitere Sets
+UC_D01,Uebungen browsen mit Biomech-Tags,Database,Athlet,Must,Filter Push/Pull/Legs/Core/Skill
+UC_D02,Medien hochladen (Video/Bild),Database,Athlet,Must,YouTube/Instagram/Direkt
+UC_D03,Auto-Beschreibung generieren,Database,AtlasAICoach,Must,Via Claude Haiku
+UC_D04,Progression/Regression verknuepfen,Database,Athlet,Should,Selbstreferenz Chain
+UC_D05,Uebung in Plan einfuegen,Database,Athlet,Must,Drag-Drop
+UC_O01,Performance-Telemetry einsehen,Overview,Athlet,Must,Dashboard-Cards
+UC_O02,Volumen-Verlauf analysieren,Overview,Athlet,Should,Chart letzte 4 Wochen
+UC_O03,Readiness-Tile checken,Overview,Athlet,Should,Aus ZNS-Score
+UC_O04,ZNS-Kurven betrachten,Overview,Athlet,Should,72h-Recovery-Curve
+UC_O05,SSC-Efficiency analysieren,Overview,Athlet,Should,TUT-vs-Target
+UC_V01,Video aufzeichnen oder hochladen,Vision,Athlet,Must,Vor/waehrend/nach Training
+UC_V02,Pose-Estimation anstossen,Vision,VisionAI,Must,MediaPipe 33 Landmarks
+UC_V03,Annotiertes Video einsehen,Vision,Athlet,Should,Mit Skelett-Overlay
+UC_V04,Adaptive Plan-Update aus Form,Vision,AdaptiveRec,Must,Trigger naechste Session-Anpassung

@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Claude Code" exporterVersion="1.0" comment="ATLAS Hub-and-Spoke Flowchart (Mermaid -> UML Activity)"/>
+  <uml:Model xmi:type="uml:Model" name="HubSpoke_Flow" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_HS" name="Hub und Spoke Flowchart">
+
+      <packagedElement xmi:type="uml:Activity" xmi:id="ACT_HS" name="ATLAS Hub-Spoke Runtime Flow">
+
+        <node xmi:type="uml:InitialNode" xmi:id="HS_START" name="App_Start_PWA_Boot"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_SHELL" name="ModularShell_init"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_HUB" name="MainHub_render"/>
+
+        <!-- 4 Tabs -->
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_T1" name="Tab_Coach"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_T2" name="Tab_Logbook"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_T3" name="Tab_Database"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_T4" name="Tab_Overview"/>
+
+        <!-- Zentrale Runtime -->
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_SM" name="SessionManager_Runtime"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_ZNS" name="ZNSManager"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_SSC" name="SSCEngine"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_LCTX" name="LogbookContext"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_PROF" name="ProfileManager"/>
+
+        <!-- Coach-Detail -->
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_AC" name="AtlasAICoach"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_KB" name="KnowledgeBase_ExerciseLogic"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_CHAT_API" name="api_v1_chat"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_REC" name="AdaptiveRecommendations"/>
+
+        <!-- Logbook-Detail -->
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_GRID" name="LogbookGrid"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_INPUT" name="ExerciseInput"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_TIMER" name="Timer"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_SUM" name="SessionSummary"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_SET_EVENT" name="SetComplete_Pain_Quality_Load_Reps"/>
+
+        <!-- DB-Detail -->
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_DBV" name="ExerciseDB_View"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_BIO" name="Biomech_Tags"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_MEDIA" name="Media_ExerciseDetails"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_EX_API" name="api_v1_exercise"/>
+
+        <!-- Overview-Detail -->
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_DASH" name="PerformanceDashboard"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_W" name="ZNS_Curves"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_X" name="SSC_Efficiency"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_Y" name="Readiness_Tiles"/>
+
+        <!-- Vision-Detail -->
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_VI" name="VisionInterface"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_VID_IN" name="Video_Camera_Input"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_ANG" name="Joint_Angle_Form_Analyse"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_FB" name="Vision_Feedback"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_KILL" name="Kill_Switch"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="HS_SES_API" name="api_v1_session"/>
+
+        <!-- Edges (Hauptpfade) -->
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_01" source="HS_START" target="HS_SHELL"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_02" source="HS_SHELL" target="HS_HUB"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_03" source="HS_HUB" target="HS_T1"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_04" source="HS_HUB" target="HS_T2"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_05" source="HS_HUB" target="HS_T3"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_06" source="HS_HUB" target="HS_T4"/>
+
+        <!-- Zentrale Runtime (Hub-Sat) -->
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_10" source="HS_HUB" target="HS_SM"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_11" source="HS_SM" target="HS_ZNS"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_12" source="HS_SM" target="HS_SSC"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_13" source="HS_SM" target="HS_LCTX"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_14" source="HS_SM" target="HS_PROF"/>
+
+        <!-- Coach -->
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_20" source="HS_T1" target="HS_AC"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_21" source="HS_AC" target="HS_ZNS"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_22" source="HS_AC" target="HS_SSC"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_23" source="HS_AC" target="HS_KB"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_24" source="HS_AC" target="HS_CHAT_API"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_25" source="HS_AC" target="HS_REC"/>
+
+        <!-- Logbook -->
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_30" source="HS_T2" target="HS_GRID"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_31" source="HS_T2" target="HS_INPUT"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_32" source="HS_T2" target="HS_TIMER"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_33" source="HS_T2" target="HS_SUM"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_34" source="HS_GRID" target="HS_LCTX"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_35" source="HS_INPUT" target="HS_LCTX"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_36" source="HS_TIMER" target="HS_LCTX"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_37" source="HS_SUM" target="HS_SM"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_38" source="HS_LCTX" target="HS_SM"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_39" source="HS_INPUT" target="HS_SET_EVENT"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_40" source="HS_SET_EVENT" target="HS_SM"/>
+
+        <!-- DB -->
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_50" source="HS_T3" target="HS_DBV"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_51" source="HS_DBV" target="HS_BIO"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_52" source="HS_DBV" target="HS_MEDIA"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_53" source="HS_DBV" target="HS_EX_API"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_54" source="HS_EX_API" target="HS_SM"/>
+
+        <!-- Overview -->
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_60" source="HS_T4" target="HS_DASH"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_61" source="HS_DASH" target="HS_ZNS"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_62" source="HS_DASH" target="HS_SSC"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_63" source="HS_DASH" target="HS_SM"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_64" source="HS_DASH" target="HS_W"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_65" source="HS_DASH" target="HS_X"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_66" source="HS_DASH" target="HS_Y"/>
+
+        <!-- Vision -->
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_70" source="HS_HUB" target="HS_VI"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_71" source="HS_VI" target="HS_VID_IN"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_72" source="HS_VID_IN" target="HS_ANG"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_73" source="HS_ANG" target="HS_FB"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_74" source="HS_FB" target="HS_SM"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_75" source="HS_ANG" target="HS_KILL"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_76" source="HS_KILL" target="HS_SM"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_77" source="HS_KILL" target="HS_GRID"/>
+
+        <!-- APIs + Ergebnisfluss -->
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_80" source="HS_CHAT_API" target="HS_AC"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_81" source="HS_SES_API" target="HS_SM"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_82" source="HS_ZNS" target="HS_REC"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_83" source="HS_SSC" target="HS_REC"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_84" source="HS_SM" target="HS_DASH"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="HSE_85" source="HS_SM" target="HS_SUM"/>
+
+      </packagedElement>
+
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <diagrams>
+      <diagram xmi:id="DGM_HS" diagramType="Activity">
+        <model package="PKG_HS" owner="ACT_HS"/>
+        <properties name="ATLAS Hub-Spoke Flowchart" type="Activity"/>
+      </diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>

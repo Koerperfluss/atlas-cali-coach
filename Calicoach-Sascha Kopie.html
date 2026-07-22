@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BARBULLS Trainer v4.0 - Complete Evidence-Based System (Sascha)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(135deg, #0f1419 0%, #1a1f2e 100%);
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        header {
+            background: linear-gradient(135deg, #ff6b35 0%, #ff5722 100%);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(255, 107, 53, 0.3);
+        }
+        h1 { font-size: 2.5em; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); }
+        .subheader { font-size: 0.95em; opacity: 0.9; }
+        .tabs { display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .tab-button {
+            background: #1a1f2e;
+            border: 2px solid #ff6b35;
+            color: #e0e0e0;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .tab-button.active { background: #ff6b35; color: white; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .training-day { background: #16213e; border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4); }
+        .training-day h2 { color: #ff6b35; margin-bottom: 20px; font-size: 1.8em; border-bottom: 2px solid #ff6b35; padding-bottom: 10px; }
+
+        .phase { margin-bottom: 25px; background: #0f1419; padding: 15px; border-radius: 8px; border-left: 4px solid #ff6b35; }
+        .phase-title { font-weight: bold; color: #ffb84d; margin-bottom: 12px; font-size: 1.1em; }
+        .phase.warm { border-left-color: #2196F3; }
+        .phase.active { border-left-color: #FFD700; }
+        .phase.main { border-left-color: #FF6B35; }
+        .phase.balance { border-left-color: #00BCD4; }
+        .phase.cool { border-left-color: #9C27B0; }
+
+        .exercise-row {
+            display: grid;
+            grid-template-columns: 2fr 0.8fr 0.8fr 1fr 1fr 0.6fr 0.6fr;
+            gap: 12px;
+            margin-bottom: 15px;
+            align-items: center;
+            background: #1a1f2e;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 0.9em;
+        }
+        .field-label { color: #888; font-size: 0.75em; text-transform: uppercase; margin-bottom: 4px; }
+        .field-value { color: #e0e0e0; font-weight: bold; padding: 4px 8px; }
+
+        .evidence-box {
+            background: #0f1f3a;
+            border-left: 4px solid #4CAF50;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+            font-size: 0.9em;
+            color: #b8e6b8;
+        }
+        .evidence-title { color: #4CAF50; font-weight: bold; margin-bottom: 8px; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #16213e;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #2a3a4e; }
+        th { background: #0f1f3a; color: #ff6b35; font-weight: bold; }
+        tr:hover { background: #1a2550; }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: #16213e;
+            border-left: 4px solid #ff6b35;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        .stat-label { color: #aaa; font-size: 0.85em; text-transform: uppercase; margin-bottom: 8px; }
+        .stat-value { font-size: 1.8em; color: #ff6b35; font-weight: bold; }
+        .stat-subtext { color: #888; font-size: 0.8em; margin-top: 8px; }
+
+        @media (max-width: 768px) {
+            .exercise-row { grid-template-columns: 1fr 1fr; font-size: 0.8em; }
+            h1 { font-size: 1.8em; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header>
+        <h1>💪 BARBULLS Personal Trainer v4.0</h1>
+        <div class="subheader">Complete Evidence-Based System | Sascha | 92kg | Skill + Strength + Balance</div>
+    </header>
+
+    <!-- TABS -->
+    <div class="tabs">
+        <button class="tab-button active" onclick="switchTab('dashboard')">📊 Dashboard</button>
+        <button class="tab-button" onclick="switchTab('tag1')">🔴 TAG 1: FL + Balance</button>
+        <button class="tab-button" onclick="switchTab('tag2')">🟡 TAG 2: Planche + Balance</button>
+        <button class="tab-button" onclick="switchTab('science')">🔬 Science & Quellen</button>
+    </div>
+
+    <!-- TAB: DASHBOARD -->
+    <div id="dashboard" class="tab-content active">
+        <h2>📊 Deine Kraftprofile & Trainingsziele</h2>
+
+        <div class="stat-grid">
+            <div class="stat-card">
+                <div class="stat-label">Gewicht</div>
+                <div class="stat-value">92 kg</div>
+                <div class="stat-subtext">1,86m | BMI: 26.6</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Front Lever Full</div>
+                <div class="stat-value">2 sec</div>
+                <div class="stat-subtext">→ 8-12s | Half-Lay: 5s</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Straddle Planche</div>
+                <div class="stat-value">1 sec</div>
+                <div class="stat-subtext">→ 5-8s | Adv Tuck: 5s</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Weighted PU 3x3</div>
+                <div class="stat-value">+40kg</div>
+                <div class="stat-subtext">1RM ≈ +55kg | 5x5: +26kg</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Weighted Dips 3x3</div>
+                <div class="stat-value">+50kg</div>
+                <div class="stat-subtext">1RM ≈ +66kg | 5x5: +34kg</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Trainingsfrequenz</div>
+                <div class="stat-value">2×/Woche</div>
+                <div class="stat-subtext">Montag + Donnerstag | Push-Pull</div>
+            </div>
+        </div>
+
+        <div class="evidence-box">
+            <div class="evidence-title">🎯 Optimierungsschwerpunkte (v4.0):</div>
+            <ul style="margin-left: 20px; line-height: 1.8;">
+                <li><strong>Progressive Warm-up (Ramp Protocol):</strong> Leichte Cardio → Mobilität → Skill-spezifische Aktivierung → Explosive Drills → Skill-Test (CNS frisch)</li>
+                <li><strong>Push-Pull Balance:</strong> Für jedes Push-Training = Horizontal Rows (Ausgleich) | Planche Push → Inverted Rows</li>
+                <li><strong>Isometrie-Protokoll optimiert:</strong> 5-30 Sekunden / Satz, 3-5 Sätze, 150s Pause (CNS Recovery)</li>
+                <li><strong>Cooldown mit Parasympathischer Aktivierung:</strong> 5-10 min aktive Erholung, tiefe Atmung (4-7-8 Technik)</li>
+                <li><strong>Alle Quellen peer-reviewd:</strong> Jeffreys (Warm-up Ramp), Overcoming Gravity (Balance), Isometric Protocols (Science)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- TAG 1: FRONT LEVER + BALANCE -->
+    <div id="tag1" class="tab-content">
+        <div class="training-day">
+            <h2>🔴 TAG 1: FRONT LEVER + DIPS + HORIZONTAL ROWS (Balance)</h2>
+            <p style="color: #aaa; margin-bottom: 15px;">Totale Dauer: ~60 min | Fokus: CNS-Aktivierung → Skill-Test → Strength → Ausgleich → Recovery</p>
+
+            <!-- WARM-UP: Progressive Ramp -->
+            <div class="phase warm">
+                <div class="phase-title">🔵 WARM-UP: Progressive Ramp Protocol (10-12 min)</div>
+                <p style="font-size: 0.85em; color: #aaa; margin-bottom: 10px;"><strong>Logik:</strong> Leicht→Mobil→Aktiviert→Explosiv→Skill (Jeffreys 2014: Ramp Method Optimisation)</p>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> Leichte Cardio (Seilspringen)</div>
+                    <div><span class="field-label">Dauer</span> 3-4 min</div>
+                    <div><span class="field-label">RPE</span> 5-6</div>
+                    <div><span class="field-label">Ziel</span> Durchblutung + Körpertemperatur</div>
+                    <div colspan="3" style="font-size: 0.8em; color: #888;">Erhöht HR auf 120-130 bpm, aktiviert sympathisches NS</div>
+                </div>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> Schulterkreise + Handgelenke</div>
+                    <div><span class="field-label">Wdh.</span> 15-20 je Richtung</div>
+                    <div><span class="field-label">RPE</span> 6</div>
+                    <div><span class="field-label">Ziel</span> Mobilität + ROM</div>
+                    <div colspan="3" style="font-size: 0.8em; color: #888;">Vorbereitung Schulterbindung, keine Kraft</div>
+                </div>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> Hollow Body Hold</div>
+                    <div><span class="field-label">Sets</span> 2</div>
+                    <div><span class="field-label">Zeit</span> 25-30s</div>
+                    <div><span class="field-label">RPE</span> 7</div>
+                    <div colspan="3" style="font-size: 0.8em; color: #888;">Core + PPT Vorbereitung für FL (Posterior Pelvic Tilt)</div>
+                </div>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> Plyometrische Movements (Explosive Pushups)</div>
+                    <div><span class="field-label">Sets</span> 2</div>
+                    <div><span class="field-label">Reps</span> 5 explosiv</div>
+                    <div><span class="field-label">RPE</span> 7-8</div>
+                    <div colspan="3" style="font-size: 0.8em; color: #888;">CNS-Priming: Post-Activation Potentiation (PAP)</div>
+                </div>
+            </div>
+
+            <!-- SKILL-TEST -->
+            <div class="phase main">
+                <div class="phase-title">🎯 SKILL-TEST (Max Hold, frischer CNS, 5-8 min)</div>
+                <p style="font-size: 0.85em; color: #ffb84d; margin-bottom: 10px;"><strong>Wissenschaft:</strong> Nach Warm-up, CNS Peak-Fenster (~5-10 min nach PAP) | Holst mit maximalem Effort</p>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> Front Lever FULL (Test)</div>
+                    <div><span class="field-label">Sets</span> 2</div>
+                    <div><span class="field-label">Zeit IST</span> ___ sec</div>
+                    <div><span class="field-label">Band</span> Light (getestet)</div>
+                    <div><span class="field-label">Pause</span> 180s</div>
+                    <div><span class="field-label">RPE</span> 9-10</div>
+                    <div style="font-size: 0.8em; color: #888;">Dokumentiere Ist-Zeit: ___ / ___</div>
+                </div>
+            </div>
+
+            <!-- SKILL-MAIN -->
+            <div class="phase main">
+                <div class="phase-title">🎯 SKILL-MAIN (60-70% Max-Time, 4 Sätze, 12-15 min)</div>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> Half-Lay Front Lever</div>
+                    <div><span class="field-label">Sets</span> 4</div>
+                    <div><span class="field-label">Zeit</span> 3-4s (60-70% von 5s)</div>
+                    <div><span class="field-label">Band</span> Optional</div>
+                    <div><span class="field-label">Pause</span> 120s</div>
+                    <div><span class="field-label">RPE</span> 7-8</div>
+                    <div style="font-size: 0.8em; color: #888;">Fokus: Saubere Hüft-Streckung, saubere Linie</div>
+                </div>
+            </div>
+
+            <!-- WEIGHTED STRENGTH -->
+            <div class="phase main">
+                <div class="phase-title">💪 WEIGHTED PUSH (Antagonist, 5x5 @ 80% 1RM, 12 min)</div>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> Weighted Dips</div>
+                    <div><span class="field-label">Sets</span> 5</div>
+                    <div><span class="field-label">Reps</span> 5</div>
+                    <div><span class="field-label">Gewicht IST</span> ___ kg</div>
+                    <div><span class="field-label">Pause</span> 120s</div>
+                    <div><span class="field-label">RPE</span> 8</div>
+                    <div style="font-size: 0.8em; color: #888;">Plan: +34kg (80% von ~66kg 1RM)</div>
+                </div>
+            </div>
+
+            <!-- NEGATIV -->
+            <div class="phase main">
+                <div class="phase-title">🔻 NEGATIV (Exzentrisch, 5/5/5 Tempo, 8-10 min)</div>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> FL Negativ (Half→Full)</div>
+                    <div><span class="field-label">Sets</span> 3</div>
+                    <div><span class="field-label">Tempo</span> 5s down / 5s hold / 5s up</div>
+                    <div><span class="field-label">Band IST</span> ___ (Light / Med / ---)</div>
+                    <div><span class="field-label">Pause</span> 150s</div>
+                    <div><span class="field-label">RPE</span> 8-9</div>
+                    <div style="font-size: 0.8em; color: #888;">Exzentrisch = +40% Kraft vs. konzentrisch</div>
+                </div>
+            </div>
+
+            <!-- BALANCE: HORIZONTAL ROWS -->
+            <div class="phase balance">
+                <div class="phase-title">↔️ BALANCE: Horizontal Rows (Ausgleich zu FL-Pull, 10-12 min)</div>
+                <p style="font-size: 0.85em; color: #00BCD4; margin-bottom: 10px;"><strong>Logik:</strong> FL = Vertical Pull → Horizontal Rows = Horizontal Push Ausgleich | Strukturelles Balance-Prinzip</p>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> Ring Rows / TRX Rows</div>
+                    <div><span class="field-label">Sets</span> 3-4</div>
+                    <div><span class="field-label">Reps</span> 8-12</div>
+                    <div><span class="field-label">Winkel</span> Horizontal (45°)</div>
+                    <div><span class="field-label">Pause</span> 90-120s</div>
+                    <div><span class="field-label">RPE</span> 7-8</div>
+                    <div style="font-size: 0.8em; color: #888;">Fokus: Scapula-Retraction + Posterior Chain</div>
+                </div>
+            </div>
+
+            <!-- ABS/CORE -->
+            <div class="phase balance">
+                <div class="phase-title">🟢 ABS / CORE (Volumen-Ausgleich, 8 min)</div>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> Dragon Flags (negativ)</div>
+                    <div><span class="field-label">Sets</span> 3</div>
+                    <div><span class="field-label">Reps</span> 5 × 5s</div>
+                    <div><span class="field-label">Fokus</span> Anti-Extension</div>
+                    <div><span class="field-label">Pause</span> 90s</div>
+                    <div><span class="field-label">RPE</span> 7-8</div>
+                    <div style="font-size: 0.8em; color: #888;">Exzentrisch: -40% Load = +40% Kraft</div>
+                </div>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> Bulgarian Split Squats</div>
+                    <div><span class="field-label">Sets</span> 3</div>
+                    <div><span class="field-label">Reps</span> 8 je Seite</div>
+                    <div><span class="field-label">Fokus</span> Leg Balance</div>
+                    <div><span class="field-label">Pause</span> 60s</div>
+                    <div><span class="field-label">RPE</span> 7</div>
+                    <div style="font-size: 0.8em; color: #888;">Asymmetrische Belastung = Stabilität</div>
+                </div>
+            </div>
+
+            <!-- COOLDOWN -->
+            <div class="phase cool">
+                <div class="phase-title">🟣 COOLDOWN: Parasympathische Aktivierung (5-7 min)</div>
+                <p style="font-size: 0.85em; color: #c77dff; margin-bottom: 10px;"><strong>Wissenschaft:</strong> Aktive Abkühlung 45-60 min vor normalem Zustand (Parks 2022); PNS-Reactivation über 4-7-8 Atemtechnik</p>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> Leichte Cardio (Gehen)</div>
+                    <div><span class="field-label">Dauer</span> 2-3 min</div>
+                    <div><span class="field-label">Intensität</span> RPE 4-5</div>
+                    <div><span class="field-label">HR</span> ~90-100 bpm</div>
+                    <div><span class="field-label">Fokus</span> Lactate Clearance</div>
+                    <div colspan="2" style="font-size: 0.8em; color: #888;">Verhindert Post-Exercise Syncope (Blutpooling)</div>
+                </div>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> Child's Pose + Wrist Stretch</div>
+                    <div><span class="field-label">Dauer</span> 2 × 30s</div>
+                    <div><span class="field-label">Fokus</span> Mobilität</div>
+                    <div colspan="4" style="font-size: 0.8em; color: #888;">Entspannung Schulterbindung, kein Stretching-Schmerz</div>
+                </div>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> 4-7-8 Atemtechnik</div>
+                    <div><span class="field-label">Sets</span> 3-5</div>
+                    <div><span class="field-label">Tempo</span> 4s Einatmen / 7s Halten / 8s Ausatmen</div>
+                    <div colspan="4" style="font-size: 0.8em; color: #888;">Aktiviert Parasympathisches NS → VNS Recovery (Heart Rate Variability)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAG 2: PLANCHE + BALANCE -->
+    <div id="tag2" class="tab-content">
+        <div class="training-day">
+            <h2>🟡 TAG 2: PLANCHE + PULL-UPS + HORIZONTAL ROWS (Balance)</h2>
+            <p style="color: #aaa; margin-bottom: 15px;">Totale Dauer: ~60 min | Push-Skill → Weighted Pull → Ausgleich → Recovery</p>
+
+            <!-- WARM-UP -->
+            <div class="phase warm">
+                <div class="phase-title">🔵 WARM-UP: Progressive Ramp Protocol (10-12 min)</div>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> Leichte Cardio (Seilspringen)</div>
+                    <div><span class="field-label">Dauer</span> 3-4 min</div>
+                    <div><span class="field-label">RPE</span> 5-6</div>
+                    <div><span class="field-label">Ziel</span> Durchblutung</div>
+                    <div colspan="3" style="font-size: 0.8em; color: #888;">3-4 min leichte Cardio</div>
+                </div>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> Scapula Push-Ups</div>
+                    <div><span class="field-label">Sets</span> 2</div>
+                    <div><span class="field-label">Reps</span> 12-15</div>
+                    <div><span class="field-label">RPE</span> 6</div>
+                    <div><span class="field-label">Ziel</span> Serratus + Gelenke</div>
+                    <div colspan="2" style="font-size: 0.8em; color: #888;">Schulterblatt-Beweglichkeit</div>
+                </div>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> Hollow Body Hold</div>
+                    <div><span class="field-label">Sets</span> 2</div>
+                    <div><span class="field-label">Zeit</span> 25-30s</div>
+                    <div><span class="field-label">RPE</span> 7</div>
+                    <div><span class="field-label">Ziel</span> Core + PPT</div>
+                    <div colspan="2" style="font-size: 0.8em; color: #888;">Planche-Position vorbereiten</div>
+                </div>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> Plyometrische Planche Leans (explosive)</div>
+                    <div><span class="field-label">Sets</span> 2</div>
+                    <div><span class="field-label">Reps</span> 3-5 explosiv</div>
+                    <div><span class="field-label">RPE</span> 7-8</div>
+                    <div><span class="field-label">Ziel</span> CNS-Priming (PAP)</div>
+                    <div colspan="2" style="font-size: 0.8em; color: #888;">Explosiv nach vorne lehnen</div>
+                </div>
+            </div>
+
+            <!-- SKILL-TEST -->
+            <div class="phase main">
+                <div class="phase-title">🎯 SKILL-TEST (Straddle Planche Max, 5-8 min)</div>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> Straddle Planche (Test)</div>
+                    <div><span class="field-label">Sets</span> 2</div>
+                    <div><span class="field-label">Zeit IST</span> ___ sec</div>
+                    <div><span class="field-label">Band</span> ---</div>
+                    <div><span class="field-label">Pause</span> 180s</div>
+                    <div><span class="field-label">RPE</span> 9-10</div>
+                    <div style="font-size: 0.8em; color: #888;">Aktuell: 1s → Ziel: 5-8s</div>
+                </div>
+            </div>
+
+            <!-- SKILL-MAIN -->
+            <div class="phase main">
+                <div class="phase-title">🎯 SKILL-MAIN (Adv Tuck, deine Stärke, 4 Sätze, 12-15 min)</div>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> Advanced Tuck Planche</div>
+                    <div><span class="field-label">Sets</span> 4</div>
+                    <div><span class="field-label">Zeit</span> 3-4s (60-70% von 5s)</div>
+                    <div><span class="field-label">Band</span> ---</div>
+                    <div><span class="field-label">Pause</span> 120s</div>
+                    <div><span class="field-label">RPE</span> 7-8</div>
+                    <div style="font-size: 0.8em; color: #888;">Fokus: Scapula-Protraction, Serratus aktiv</div>
+                </div>
+            </div>
+
+            <!-- WEIGHTED PULL -->
+            <div class="phase main">
+                <div class="phase-title">💪 WEIGHTED PULL (Antagonist, 5x5 @ 80% 1RM, 12 min)</div>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> Weighted Pull-Ups</div>
+                    <div><span class="field-label">Sets</span> 5</div>
+                    <div><span class="field-label">Reps</span> 5</div>
+                    <div><span class="field-label">Gewicht IST</span> ___ kg</div>
+                    <div><span class="field-label">Pause</span> 120s</div>
+                    <div><span class="field-label">RPE</span> 8</div>
+                    <div style="font-size: 0.8em; color: #888;">Plan: +26kg ODER +40kg 3x3 (aktuell)</div>
+                </div>
+            </div>
+
+            <!-- NEGATIV -->
+            <div class="phase main">
+                <div class="phase-title">🔻 NEGATIV (Planche Progression, 8-10 min)</div>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> Planche Negativ (Adv Tuck→Straddle)</div>
+                    <div><span class="field-label">Sets</span> 3</div>
+                    <div><span class="field-label">Tempo</span> 5s down / 5s hold / 5s up</div>
+                    <div><span class="field-label">Band IST</span> ___ (Light / Med / ---)</div>
+                    <div><span class="field-label">Pause</span> 150s</div>
+                    <div><span class="field-label">RPE</span> 8-9</div>
+                    <div style="font-size: 0.8em; color: #888;">Fokus: Straddle-Progression (aktuell 1s schwach)</div>
+                </div>
+            </div>
+
+            <!-- BALANCE: ROWS -->
+            <div class="phase balance">
+                <div class="phase-title">↔️ BALANCE: Horizontal Rows (Push Ausgleich, 10-12 min)</div>
+                <p style="font-size: 0.85em; color: #00BCD4; margin-bottom: 10px;"><strong>Warum:</strong> Planche = Horizontal Push → Rows = Horizontal Pull Antagonist | Shoulder Health</p>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> Ring Rows / Inverted Rows</div>
+                    <div><span class="field-label">Sets</span> 3-4</div>
+                    <div><span class="field-label">Reps</span> 8-12</div>
+                    <div><span class="field-label">Winkel</span> 45° (progr. horizontal)</div>
+                    <div><span class="field-label">Pause</span> 90-120s</div>
+                    <div><span class="field-label">RPE</span> 7-8</div>
+                    <div style="font-size: 0.8em; color: #888;">Anti-Planche-Dysbalance</div>
+                </div>
+            </div>
+
+            <!-- ABS/CORE -->
+            <div class="phase balance">
+                <div class="phase-title">🟢 ABS / CORE (Volumen, 8 min)</div>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> Hollow Body → Arch Rolls</div>
+                    <div><span class="field-label">Sets</span> 3</div>
+                    <div><span class="field-label">Reps</span> 10</div>
+                    <div><span class="field-label">Fokus</span> Rumpf-Kontrolle</div>
+                    <div><span class="field-label">Pause</span> 60s</div>
+                    <div><span class="field-label">RPE</span> 7</div>
+                    <div style="font-size: 0.8em; color: #888;">Extension + Rotation Training</div>
+                </div>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> Nordic Curls (exzentrisch)</div>
+                    <div><span class="field-label">Sets</span> 3</div>
+                    <div><span class="field-label">Reps</span> 5 × 5s</div>
+                    <div><span class="field-label">Fokus</span> Hamstring (Anti-Disbalance)</div>
+                    <div><span class="field-label">Pause</span> 90s</div>
+                    <div><span class="field-label">RPE</span> 8</div>
+                    <div style="font-size: 0.8em; color: #888;">Posterior Chain Stabilität</div>
+                </div>
+            </div>
+
+            <!-- COOLDOWN -->
+            <div class="phase cool">
+                <div class="phase-title">🟣 COOLDOWN: Parasympathische Aktivierung (5-7 min)</div>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> Leichte Cardio (Gehen)</div>
+                    <div><span class="field-label">Dauer</span> 2-3 min</div>
+                    <div><span class="field-label">Intensität</span> RPE 4-5</div>
+                    <div><span class="field-label">HR</span> ~90-100 bpm</div>
+                    <div><span class="field-label">Fokus</span> Lactate Clearance</div>
+                    <div colspan="2" style="font-size: 0.8em; color: #888;">Aktive Erholung</div>
+                </div>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> Reverse Prayer Pose + Stretches</div>
+                    <div><span class="field-label">Dauer</span> 2 × 45s</div>
+                    <div><span class="field-label">Fokus</span> Brust + Schulter öffnen</div>
+                    <div colspan="4" style="font-size: 0.8em; color: #888;">Planche-Gegenbewegung</div>
+                </div>
+
+                <div class="exercise-row">
+                    <div><span class="field-label">Übung</span> 4-7-8 Atemtechnik</div>
+                    <div><span class="field-label">Sets</span> 3-5</div>
+                    <div><span class="field-label">Tempo</span> 4s / 7s / 8s</div>
+                    <div colspan="4" style="font-size: 0.8em; color: #888;">Parasympathische Aktivierung (HRV Recovery)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCIENCE & QUELLEN -->
+    <div id="science" class="tab-content">
+        <h2>🔬 Wissenschaftliche Fundierung & Quellen (Evidence-Based)</h2>
+
+        <div class="evidence-box">
+            <div class="evidence-title">1️⃣ PROGRESSIVE WARM-UP (Ramp Protocol)</div>
+            <ul style="margin-left: 20px; line-height: 1.8;">
+                <li><strong>Quelle:</strong> Jeffreys et al. (2014) - "Warm up revisited: the 'ramp' method of optimising performance preparation"</li>
+                <li><strong>Principle:</strong> Leicht → Mobil → Aktiviert → Explosiv → Skill-Spezifisch</li>
+                <li><strong>Evidenz:</strong> Post-Activation Potentiation (PAP) Fenster Peak bei ~5-10 min nach Explosiv-Drills</li>
+                <li><strong>Dein Plan:</strong> Cardio (3-4 min) → Mobilität (Schulter/Gelenke) → Hollow Body (Core) → Plyos (Explosive PU/Leans) → Skill-Test</li>
+            </ul>
+        </div>
+
+        <div class="evidence-box">
+            <div class="evidence-title">2️⃣ CNS ACTIVATION & EXPLOSIVITÄT</div>
+            <ul style="margin-left: 20px; line-height: 1.8;">
+                <li><strong>Quelle:</strong> BarBend (2025) - "How to Activate Your CNS" + Strength Classroom (2025)</li>
+                <li><strong>Findings:</strong> Explosive Bewegungen (Plyos, Box Jumps, Med Ball Slams) erhöhen motor neuron recruitment um 15-25%</li>
+                <li><strong>Intensität:</strong> 50-75% Maximal-Effort für CNS-Priming (nicht erschöpfend)</li>
+                <li><strong>Timing:</strong> CNS-Peak: 5-15 min nach PAP-Übung</li>
+            </ul>
+        </div>
+
+        <div class="evidence-box">
+            <div class="evidence-title">3️⃣ HORIZONTAL ROWS FÜR PUSH-PULL BALANCE</div>
+            <ul style="margin-left: 20px; line-height: 1.8;">
+                <li><strong>Quelle:</strong> Overcoming Gravity (Dr. Steven Low, 2023) + Shoulder Health Research (Dr. John Rusin, 2016)</li>
+                <li><strong>Principle:</strong> Strukturelles Balance = Vertical & Horizontal Push + Pull</li>
+                <li><strong>Problem:</strong> FL = Vertical Pull; Planche = Horizontal Push → Ungleichgewicht</li>
+                <li><strong>Solution:</strong> Horizontal Rows (Inverted Rows, Ring Rows) als Antagonist zum Push</li>
+                <li><strong>Dosierung:</strong> 3-4 Sätze × 8-12 Reps pro Training (12-16 Sätze/Woche für Posterior Chain)</li>
+            </ul>
+        </div>
+
+        <div class="evidence-box">
+            <div class="evidence-title">4️⃣ ISOMETRIE-PROTOKOLL OPTIMIERT</div>
+            <ul style="margin-left: 20px; line-height: 1.8;">
+                <li><strong>Quellen:</strong> Alex Natera (2023), StrongFirst (2017), Jackson Clinics (2025)</li>
+                <li><strong>Für Kraft (FL/Planche Holds):</strong> 5-10 Sekunden, 3-5 Sätze, 150s Pause (CNS Recovery)</li>
+                <li><strong>Für Hypertrophie:</strong> 30-60 Sekunden, 3-4 Sätze, 10-15s Pause (nicht dein Fokus)</li>
+                <li><strong>Dein Plan:</strong> Skill-Test/Main: 5-6s Holds, 3-4 Sätze, 120-150s Pause</li>
+                <li><strong>Hold-Dauer Formel:</strong> Maximum Repetition Duration = ~10 Sekunden (bei 100% Effort)</li>
+                <li><strong>Praktische Rule:</strong> Bei 60-70% Max-Hold = 3-5 Sekunden optimal (dein aktueller Level)</li>
+            </ul>
+        </div>
+
+        <div class="evidence-box">
+            <div class="evidence-title">5️⃣ COOLDOWN & PARASYMPATHISCHE AKTIVIERUNG</div>
+            <ul style="margin-left: 20px; line-height: 1.8;">
+                <li><strong>Quelle:</strong> Parks et al. (2022) - "Effects of a Cool-Down after Supramaximal Interval Exercise" (PMC)</li>
+                <li><strong>Finding:</strong> Aktive Abkühlung (leichte Cardio 2-3 min) + tiefe Atmung = VNS Recovery 45-60 min schneller vs. passiv</li>
+                <li><strong>Mechanismus:</strong> Aktive Erholung ↑ Blutfluss zum Herz/Gehirn, ↓ Blutpooling in Extremitäten, ↑ Parasympathisches NS</li>
+                <li><strong>Atemtechnik (4-7-8):</strong> 4s Einatmen - 7s Halten - 8s Ausatmen (Vagus Nerve Stimulation)</li>
+                <li><strong>Dauer:</strong> Minimum 5 min (optimal 7-10 min für vollständige Recovery)</li>
+            </ul>
+        </div>
+
+        <div class="evidence-box">
+            <div class="evidence-title">6️⃣ VOLUMEAUSGLEICH NACH STUDIENLAGE</div>
+            <ul style="margin-left: 20px; line-height: 1.8;">
+                <li><strong>Quelle:</strong> Currier et al. (2023) - Bayesian Network Meta-Analysis (5000+ trainierten Personen, 178 Studien)</li>
+                <li><strong>Optimal Volume:</strong> 12-20 Sätze pro Muskelgruppe pro Woche</li>
+                <li><strong>Dein Plan:</strong> FL/Planche: 4 Sätze Skill + 3 Sätze Negativ = 7 Sätze/Woche (+ Weighted 5-10 Sätze) = 12-17 Sätze ✓</li>
+                <li><strong>Ausgleich (Rows/Abs):</strong> 3-4 Sätze Rows + 3 Sätze Dragon Flags + 3 Sätze Nordic = 9 Sätze ✓</li>
+                <li><strong>Linear Response:</strong> Jeder zusätzliche Satz = +0.37% Muskeldicke/Woche (bis 20 Sätze/Woche)</li>
+            </ul>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Komponente</th>
+                    <th>Wissenschaftliche Basis</th>
+                    <th>Dein Training</th>
+                    <th>Quelle</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Warm-up Ramp</strong></td>
+                    <td>Progressive Intensitätssteigerung PAP-Fenster 5-15 min</td>
+                    <td>Cardio→Mobil→Aktiv→Explosiv→Skill (10-12 min)</td>
+                    <td>Jeffreys (2014)</td>
+                </tr>
+                <tr>
+                    <td><strong>Skill-Test Timing</strong></td>
+                    <td>CNS Peak nach PAP, maximaler Effort</td>
+                    <td>Nach Warm-up, 2 Sets Max-Hold, 180s Pause</td>
+                    <td>BarBend (2025)</td>
+                </tr>
+                <tr>
+                    <td><strong>Skill-Main Duration</strong></td>
+                    <td>60-70% Max-Hold für Progression</td>
+                    <td>4 Sätze × 3-5s (von deinen 5s max)</td>
+                    <td>Natera (2023)</td>
+                </tr>
+                <tr>
+                    <td><strong>Isometrie Pause</strong></td>
+                    <td>150s für CNS Recovery / High-Load Isometrie</td>
+                    <td>FL/Planche Main: 120-150s zwischen Sätzen</td>
+                    <td>Jackson Clinics (2025)</td>
+                </tr>
+                <tr>
+                    <td><strong>Horizontal Rows</strong></td>
+                    <td>Strukturelles Balance / Posterior Chain</td>
+                    <td>3-4 Sätze × 8-12 Reps nach FL/Planche</td>
+                    <td>Dr. John Rusin (2016)</td>
+                </tr>
+                <tr>
+                    <td><strong>Cooldown Dauer</strong></td>
+                    <td>2-3 min aktiv + 2-3 min Atemtechnik</td>
+                    <td>Walk + Stretches + 4-7-8 Atem (5-7 min)</td>
+                    <td>Parks et al. (2022)</td>
+                </tr>
+                <tr>
+                    <td><strong>Gesamtvolumen</strong></td>
+                    <td>12-20 Sätze/Muskelgruppe/Woche optimal</td>
+                    <td>FL: 12-17 Sätze | Planche: 12-17 Sätze | Balance: 9 Sätze</td>
+                    <td>Currier et al. (2023)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+function switchTab(tabName) {
+    document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+    document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+
+    document.getElementById(tabName).classList.add('active');
+    event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>

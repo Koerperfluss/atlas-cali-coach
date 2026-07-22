@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Claude Code" exporterVersion="1.0" comment="ATLAS Cali Coach V2 - Domain Class Model"/>
+  <uml:Model xmi:type="uml:Model" name="ATLAS_Domain_Classes" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_DOM" name="ATLAS Domain Modell">
+
+      <!-- Core Runtime Engines -->
+      <packagedElement xmi:type="uml:Class" xmi:id="CL_SESSION" name="SessionManager">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="SM_a1" name="current_session_id"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="SM_a2" name="current_plan_id"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="SM_a3" name="active_set_index"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="SM_a4" name="logbook_context"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="SM_op1" name="start_session"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="SM_op2" name="log_set"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="SM_op3" name="advance_to_next_set"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="SM_op4" name="end_session"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="SM_op5" name="handle_kill_switch"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="CL_ZNS" name="ZNSManager">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="ZNS_a1" name="window_hours"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="ZNS_a2" name="fatigue_threshold"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="ZNS_a3" name="recovery_score"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="ZNS_op1" name="compute_fatigue"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="ZNS_op2" name="evaluate_kill_switch"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="ZNS_op3" name="update_recovery_score"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="CL_SSC" name="SSCEngine">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="SSC_a1" name="prilepin_table"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="SSC_a2" name="tut_targets"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="SSC_op1" name="compute_tut_per_set"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="SSC_op2" name="compute_prilepin_optimal"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="SSC_op3" name="recommend_pause_duration"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="CL_VISION" name="VisionInterface">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="VI_a1" name="active_recording_id"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="VI_a2" name="pose_keypoints"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="VI_op1" name="capture_video"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="VI_op2" name="upload_to_storage"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="VI_op3" name="trigger_analysis"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="CL_AICOACH" name="AtlasAICoach">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AC_a1" name="model"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AC_a2" name="system_prompt"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AC_a3" name="conversation_history"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="AC_op1" name="chat"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="AC_op2" name="generate_plan"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="AC_op3" name="analyze_form_feedback"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="AC_op4" name="recommend_adaptation"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="AC_op5" name="weak_link_analysis"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="CL_PROFILE" name="ProfileManager">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="PM_a1" name="user_id"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="PM_a2" name="ziel"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="PM_a3" name="level"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="PM_a4" name="frequency"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="PM_a5" name="equipment"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="PM_a6" name="injuries"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="PM_op1" name="onboard"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="PM_op2" name="update_metrics"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="CL_LOGCTX" name="LogbookContext">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="LC_a1" name="session_id"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="LC_a2" name="entries"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="LC_op1" name="add_entry"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="LC_op2" name="get_pain_history"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="CL_EXDB" name="ExerciseDB">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="ED_a1" name="exercises"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="ED_a2" name="biomech_tags"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="ED_op1" name="find_by_tag"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="ED_op2" name="get_progressions"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="CL_KB" name="ATLASKnowledgeBase">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="KB_a1" name="snippets"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="KB_a2" name="embeddings"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="KB_op1" name="semantic_search"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="KB_op2" name="ingest_pdf"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="KB_op3" name="get_form_triggers"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Class" xmi:id="CL_KILL" name="KillSwitch">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="KS_a1" name="active"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="KS_a2" name="triggered_at"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="KS_a3" name="reason"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="KS_op1" name="trigger"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="KS_op2" name="emit_stop_alert"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="KS_op3" name="reset"/>
+      </packagedElement>
+
+      <!-- Assoziationen -->
+      <packagedElement xmi:type="uml:Association" xmi:id="DA_01" name="orchestriert" memberEnd="DA_01_e1 DA_01_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="DA_01_e1" type="CL_SESSION" association="DA_01"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="DA_01_e2" type="CL_ZNS" association="DA_01"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="DA_02" name="orchestriert" memberEnd="DA_02_e1 DA_02_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="DA_02_e1" type="CL_SESSION" association="DA_02"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="DA_02_e2" type="CL_SSC" association="DA_02"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="DA_03" name="nutzt" memberEnd="DA_03_e1 DA_03_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="DA_03_e1" type="CL_SESSION" association="DA_03"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="DA_03_e2" type="CL_LOGCTX" association="DA_03"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="DA_04" name="triggert" memberEnd="DA_04_e1 DA_04_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="DA_04_e1" type="CL_ZNS" association="DA_04"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="DA_04_e2" type="CL_KILL" association="DA_04"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="DA_05" name="nutzt_RAG" memberEnd="DA_05_e1 DA_05_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="DA_05_e1" type="CL_AICOACH" association="DA_05"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="DA_05_e2" type="CL_KB" association="DA_05"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="DA_06" name="analysiert" memberEnd="DA_06_e1 DA_06_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="DA_06_e1" type="CL_AICOACH" association="DA_06"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="DA_06_e2" type="CL_VISION" association="DA_06"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="DA_07" name="laedt_Profil" memberEnd="DA_07_e1 DA_07_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="DA_07_e1" type="CL_AICOACH" association="DA_07"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="DA_07_e2" type="CL_PROFILE" association="DA_07"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="DA_08" name="referenziert" memberEnd="DA_08_e1 DA_08_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="DA_08_e1" type="CL_AICOACH" association="DA_08"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="DA_08_e2" type="CL_EXDB" association="DA_08"/>
+      </packagedElement>
+
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <diagrams>
+      <diagram xmi:id="DGM_DOM" diagramType="Logical">
+        <model package="PKG_DOM" owner="PKG_DOM"/>
+        <properties name="ATLAS Domain Classes" type="Logical"/>
+      </diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Claude Code" exporterVersion="1.0" comment="App Cold-Boot Sequence: Vom Icon-Tap bis Dashboard"/>
+  <uml:Model xmi:type="uml:Model" name="Atlas_AppStart_Model" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_BOOT" name="App Cold Boot Sequenz">
+
+      <packagedElement xmi:type="uml:Actor" xmi:id="T_USER" name="Athlet"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T_EXPO" name="ExpoApp"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T_SECURE" name="SecureStore"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T_AUTH" name="AuthAPI"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T_STORE" name="ZustandStore"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T_API" name="AtlasAPI"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T_NAV" name="NavigationRouter"/>
+
+      <packagedElement xmi:type="uml:Interaction" xmi:id="INT_BOOT" name="App Boot Sequenz">
+
+        <lifeline xmi:type="uml:Lifeline" xmi:id="LF_USER" name="Athlet" represents="T_USER"/>
+        <lifeline xmi:type="uml:Lifeline" xmi:id="LF_EXPO" name="ExpoApp" represents="T_EXPO"/>
+        <lifeline xmi:type="uml:Lifeline" xmi:id="LF_SECURE" name="SecureStore" represents="T_SECURE"/>
+        <lifeline xmi:type="uml:Lifeline" xmi:id="LF_AUTH" name="AuthAPI" represents="T_AUTH"/>
+        <lifeline xmi:type="uml:Lifeline" xmi:id="LF_STORE" name="ZustandStore" represents="T_STORE"/>
+        <lifeline xmi:type="uml:Lifeline" xmi:id="LF_API" name="AtlasAPI" represents="T_API"/>
+        <lifeline xmi:type="uml:Lifeline" xmi:id="LF_NAV" name="NavigationRouter" represents="T_NAV"/>
+
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="O_01_S" covered="LF_USER" message="MSG_01"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="O_01_R" covered="LF_EXPO" message="MSG_01"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="O_02_S" covered="LF_EXPO" message="MSG_02"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="O_02_R" covered="LF_SECURE" message="MSG_02"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="O_03_S" covered="LF_SECURE" message="MSG_03"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="O_03_R" covered="LF_EXPO" message="MSG_03"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="O_04_S" covered="LF_EXPO" message="MSG_04"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="O_04_R" covered="LF_AUTH" message="MSG_04"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="O_05_S" covered="LF_AUTH" message="MSG_05"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="O_05_R" covered="LF_EXPO" message="MSG_05"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="O_06_S" covered="LF_EXPO" message="MSG_06"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="O_06_R" covered="LF_STORE" message="MSG_06"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="O_07_S" covered="LF_EXPO" message="MSG_07"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="O_07_R" covered="LF_NAV" message="MSG_07"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="O_08_S" covered="LF_NAV" message="MSG_08"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="O_08_R" covered="LF_API" message="MSG_08"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="O_09_S" covered="LF_API" message="MSG_09"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="O_09_R" covered="LF_NAV" message="MSG_09"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="O_10_S" covered="LF_NAV" message="MSG_10"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="O_10_R" covered="LF_USER" message="MSG_10"/>
+
+        <message xmi:type="uml:Message" xmi:id="MSG_01" name="1_appIconTap" sendEvent="O_01_S" receiveEvent="O_01_R" messageSort="synchCall"/>
+        <message xmi:type="uml:Message" xmi:id="MSG_02" name="2_getItem_refresh_token" sendEvent="O_02_S" receiveEvent="O_02_R" messageSort="synchCall"/>
+        <message xmi:type="uml:Message" xmi:id="MSG_03" name="3_return_token_oder_null" sendEvent="O_03_S" receiveEvent="O_03_R" messageSort="reply"/>
+        <message xmi:type="uml:Message" xmi:id="MSG_04" name="4_POST_auth_refresh" sendEvent="O_04_S" receiveEvent="O_04_R" messageSort="synchCall"/>
+        <message xmi:type="uml:Message" xmi:id="MSG_05" name="5_return_access_token_15min_TTL" sendEvent="O_05_S" receiveEvent="O_05_R" messageSort="reply"/>
+        <message xmi:type="uml:Message" xmi:id="MSG_06" name="6_setUser_setToken" sendEvent="O_06_S" receiveEvent="O_06_R" messageSort="synchCall"/>
+        <message xmi:type="uml:Message" xmi:id="MSG_07" name="7_navigateToDashboard" sendEvent="O_07_S" receiveEvent="O_07_R" messageSort="synchCall"/>
+        <message xmi:type="uml:Message" xmi:id="MSG_08" name="8_parallel_fetch_plan_sessions_me" sendEvent="O_08_S" receiveEvent="O_08_R" messageSort="asynchCall"/>
+        <message xmi:type="uml:Message" xmi:id="MSG_09" name="9_return_dashboard_payload" sendEvent="O_09_S" receiveEvent="O_09_R" messageSort="reply"/>
+        <message xmi:type="uml:Message" xmi:id="MSG_10" name="10_rendere_Dashboard_UI" sendEvent="O_10_S" receiveEvent="O_10_R" messageSort="synchCall"/>
+
+      </packagedElement>
+
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <diagrams>
+      <diagram xmi:id="DGM_BOOT" diagramType="Sequence">
+        <model package="PKG_BOOT" owner="INT_BOOT"/>
+        <properties name="Atlas App Cold Boot" type="Sequence"/>
+      </diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>

@@ -1,0 +1,208 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>C4_L2_Container</title>
+<link href="css/ea.css" rel="stylesheet" type="text/css" />
+<script>
+const guid_look = new Map([['2E1F43F5-5CC7-4910-A349-11363A9D16B0', 'EA1.html'],
+['5552A62D-E458-42AC-A0A9-4F1AC345B7F3', 'EA2.html'],
+['5552A62D-E458-42AC-A0A9-4F1AC345B7F3', 'EA1/EA3.html'],
+['E8BF7E83-58AD-4F20-BDEA-C159640E0E74', 'EA1/EA4.html'],
+['EE95E913-8D30-4D37-8073-E0305915ED6E', 'EA1/EA5.html'],
+['F9412272-0CAB-4DE0-A18D-4BDFE58CA9E3', 'EA1/EA6.html'],
+['D995B8DA-406C-4A4A-9FAE-512A21387AC7', 'EA1/EA7.html'],
+['68839CCA-B16E-4DE0-9DF2-7DF996920936', 'EA1/EA8.html'],
+['E8BF7E83-58AD-4F20-BDEA-C159640E0E74', 'EA1/EA1/EA9.html'],
+['E7FFBA26-D4F4-4776-B3C6-ED239AFAE450', 'EA1/EA1/EA10.html'],
+['D62D8DB4-6153-4B5B-856D-74E65C7F381E', 'EA1/EA1/EA11.html'],
+['1E47DEA1-DA04-4A8C-AE5C-467A1E405E93', 'EA1/EA1/EA12.html'],
+['832A8820-03CB-45B3-B6DE-B857CDBF38FC', 'EA1/EA1/EA13.html'],
+['EE95E913-8D30-4D37-8073-E0305915ED6E', 'EA1/EA2/EA14.html'],
+['CACF04C4-C8AA-4679-BC21-A2AB1BF03B8C', 'EA1/EA2/EA15.html'],
+['1CE09D0F-6B7B-4A55-83B2-50EC8C7624D4', 'EA1/EA2/EA16.html'],
+['629338E8-36A6-466F-A4D4-C7710C1EE279', 'EA1/EA2/EA17.html'],
+['59D2AED0-467F-45CF-9210-7EC3DCCCE847', 'EA1/EA2/EA18.html'],
+['ED291EDE-8996-4500-8417-AE7B21DD139B', 'EA1/EA2/EA19.html'],
+['F9412272-0CAB-4DE0-A18D-4BDFE58CA9E3', 'EA1/EA3/EA20.html'],
+['D0D70BDC-4FF8-48FF-A547-B907FD186E29', 'EA1/EA3/EA21.html'],
+['A2785678-DB77-4DBA-80D3-C6732C412138', 'EA1/EA3/EA22.html'],
+['E8184767-63EC-4910-B59A-46A74AFB5478', 'EA1/EA3/EA23.html'],
+['C48EB5B3-528F-45D9-A83B-C43B3952E961', 'EA1/EA3/EA24.html'],
+['62F07B96-2AD6-43EE-8DF6-1C0FC7F521A2', 'EA1/EA3/EA25.html'],
+['1EC40A27-E478-4957-9FF8-DD43E90A3767', 'EA1/EA3/EA26.html'],
+['837C5EF6-6715-4E06-B9EF-BF0515A13E10', 'EA1/EA3/EA27.html'],
+['D995B8DA-406C-4A4A-9FAE-512A21387AC7', 'EA1/EA4/EA28.html'],
+['367F177A-BFAC-4F84-8993-2711FA90C256', 'EA1/EA4/EA29.html'],
+['460B6374-8A09-4367-AFCE-12E01618AC88', 'EA1/EA4/EA30.html'],
+['0881F280-3E4F-4C8B-9A17-C46BD5538235', 'EA1/EA4/EA31.html'],
+['7401733B-14FF-4D60-B1C4-6DB2AD214AD1', 'EA1/EA4/EA32.html'],
+['183E28FA-0F49-43F0-979F-25548E80B9D5', 'EA1/EA4/EA33.html'],
+['DEB34B93-4608-4D40-95CF-42880B68447E', 'EA1/EA4/EA34.html'],
+['68839CCA-B16E-4DE0-9DF2-7DF996920936', 'EA1/EA5/EA35.html'],
+['D51EF4A1-66B1-4E76-AD02-5867BAB52886', 'EA1/EA5/EA36.html'],
+['2FE630F9-A6B5-4C74-A43D-382B2B8E84E3', 'EA1/EA5/EA37.html'],
+['823DD951-A725-4379-9E76-3AD6075C5794', 'EA1/EA5/EA38.html'],
+['FF29C2DE-0365-42E9-B68F-B8369EEEE22B', 'EA1/EA5/EA39.html'],
+['CBEDFDCF-D9FB-4DDC-AE9A-CD43904C1999', 'EA1/EA5/EA40.html'],
+['A609E8D2-F344-49FA-ACB0-72873D59E1D2', 'EA1/EA5/EA41.html'],
+['13FBFF81-3781-423B-86EF-2B96964965B7', 'EA1/EA5/EA42.html'],
+]);
+
+		function switchProjectProperties()
+		{
+			if (document.getElementById("proj00").style.display == "none")
+			{
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			}
+			else
+			{
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+		}
+
+		function switchAdvancedProperties()
+		{
+
+			if (document.getElementById("adv00").style.display == "none")
+			{
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			}
+			else
+			{
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+
+		function getAnchor() {
+			var currentUrl = document.URL,
+			urlParts   = currentUrl.split('#');
+			return (urlParts.length > 1) ? urlParts[1] : null;
+		}
+
+		function initPage()
+		{
+			const queryString = window.location.search;
+			const urlParams = new URLSearchParams(queryString);
+			const guidlink = urlParams.get('guid');
+
+			if (guidlink != null)
+			{
+				var link = guidlink.toUpperCase();
+				var page = guid_look.get(link);
+
+				if (page != null)
+				{
+					var pageredir = page;
+					const anchor = getAnchor();
+					if (anchor != null)
+						pageredir += "#" + anchor;
+					window.location.replace("EARoot/" + pageredir);
+					return;
+				}
+			}
+
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++)
+			{
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+			if (document.getElementById('TableGroup') != null)
+			{
+				toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+			}
+
+		}
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+			
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+				
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> C4_L2_Container </h1>
+			<img class="header_image" src="images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p></p>
+		</div>
+		
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="images/4.png" alt="Package"/> <a href="./EARoot/EA1/EA3.html">C4 L2 Container</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell">
+						<div class="welcome_message">
+						<h2>Welcome to your model</h2>
+						<p>To get started navigate through the model via the index on the left</p> 
+						</div>
+						
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		
+
+</div>
+</body>
+</html>

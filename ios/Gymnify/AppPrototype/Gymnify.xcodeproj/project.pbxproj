@@ -1,0 +1,353 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		21E733894444C91DA40330BF /* PeriodizationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9493465FDD4E21D0BDC6C68F /* PeriodizationManager.swift */; };
+		243A52C5A0A8383D82DBFF0A /* SharedComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96CA700A125BCA14EE7B58DD /* SharedComponents.swift */; };
+		2950CF8DCEE6028F771E4849 /* AtlasCoachManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4286A7280062C972881DC129 /* AtlasCoachManager.swift */; };
+		3E314B2AEFD80CC06DF87E04 /* VisionRAGService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64C2DA145607213D981B6878 /* VisionRAGService.swift */; };
+		5CD9FC2B566C8A502A363962 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A14829C722A5F7AB6AFC8FF /* Components.swift */; };
+		5D6CC6F3D77DB32BBCD83626 /* GateTimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53C750CEE40B006131EE3B91 /* GateTimerView.swift */; };
+		5FB63D7C92F1BA99521DACA8 /* DailyStatusService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 602F8E5D84E91B262CBBAE0C /* DailyStatusService.swift */; };
+		723DAB4D554393E23542C607 /* ScientificEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EE34BEB1399FDBC66A587F7 /* ScientificEngine.swift */; };
+		A2D7179B625D2CB4E937C263 /* GymnifyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE3A42AF2FDE31ADA7435D00 /* GymnifyApp.swift */; };
+		A76EF81A659746EDA4A70CC1 /* VisionAnalysisDashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1E1A3DBF208D514F879B300 /* VisionAnalysisDashboard.swift */; };
+		AA6747BE4B1CE84F6479A7A6 /* PsoasCheckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F7B469E4A664C74E18F6C93 /* PsoasCheckView.swift */; };
+		B8C306FE714F12B69D6FCD56 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A63C84B207B8E1EC6C87F20D /* DashboardView.swift */; };
+		BE2EA300B0006E95224F44B5 /* WorkoutTrackerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F200194CBAF57D708F7F70B8 /* WorkoutTrackerView.swift */; };
+		BE7E7144907E497B6A198C1D /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CFA560925DBA1ECB434BCC6 /* Models.swift */; };
+		F7FAA6829595134490A06C80 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB6F0A446D64E52AF29A42DD /* ContentView.swift */; };
+		FD192EBBD0E1E6ADB7FAF326 /* ExerciseLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FF67B5E7753818C2AA5D937 /* ExerciseLibraryView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		1EE34BEB1399FDBC66A587F7 /* ScientificEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScientificEngine.swift; sourceTree = "<group>"; };
+		1FF67B5E7753818C2AA5D937 /* ExerciseLibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseLibraryView.swift; sourceTree = "<group>"; };
+		2F7B469E4A664C74E18F6C93 /* PsoasCheckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PsoasCheckView.swift; sourceTree = "<group>"; };
+		33E7AF481866F946D0B86651 /* Gymnify.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Gymnify.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4286A7280062C972881DC129 /* AtlasCoachManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AtlasCoachManager.swift; sourceTree = "<group>"; };
+		53C750CEE40B006131EE3B91 /* GateTimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GateTimerView.swift; sourceTree = "<group>"; };
+		602F8E5D84E91B262CBBAE0C /* DailyStatusService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyStatusService.swift; sourceTree = "<group>"; };
+		64C2DA145607213D981B6878 /* VisionRAGService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionRAGService.swift; sourceTree = "<group>"; };
+		8A14829C722A5F7AB6AFC8FF /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		8CFA560925DBA1ECB434BCC6 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		9493465FDD4E21D0BDC6C68F /* PeriodizationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeriodizationManager.swift; sourceTree = "<group>"; };
+		96CA700A125BCA14EE7B58DD /* SharedComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedComponents.swift; sourceTree = "<group>"; };
+		A1E1A3DBF208D514F879B300 /* VisionAnalysisDashboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionAnalysisDashboard.swift; sourceTree = "<group>"; };
+		A63C84B207B8E1EC6C87F20D /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		AB6F0A446D64E52AF29A42DD /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		BE3A42AF2FDE31ADA7435D00 /* GymnifyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GymnifyApp.swift; sourceTree = "<group>"; };
+		F200194CBAF57D708F7F70B8 /* WorkoutTrackerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutTrackerView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		03A1A4586E9C43333D11176A = {
+			isa = PBXGroup;
+			children = (
+				AB6F0A446D64E52AF29A42DD /* ContentView.swift */,
+				1FF67B5E7753818C2AA5D937 /* ExerciseLibraryView.swift */,
+				BE3A42AF2FDE31ADA7435D00 /* GymnifyApp.swift */,
+				8CFA560925DBA1ECB434BCC6 /* Models.swift */,
+				F200194CBAF57D708F7F70B8 /* WorkoutTrackerView.swift */,
+				B41AA7EDEBCB9560B8550016 /* Services */,
+				620DA607B24011EE804CB669 /* Views */,
+				5AAA94474EFB2FB7117D9B6F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5AAA94474EFB2FB7117D9B6F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				33E7AF481866F946D0B86651 /* Gymnify.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		620DA607B24011EE804CB669 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				8A14829C722A5F7AB6AFC8FF /* Components.swift */,
+				A63C84B207B8E1EC6C87F20D /* DashboardView.swift */,
+				53C750CEE40B006131EE3B91 /* GateTimerView.swift */,
+				2F7B469E4A664C74E18F6C93 /* PsoasCheckView.swift */,
+				96CA700A125BCA14EE7B58DD /* SharedComponents.swift */,
+				A1E1A3DBF208D514F879B300 /* VisionAnalysisDashboard.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		B41AA7EDEBCB9560B8550016 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				4286A7280062C972881DC129 /* AtlasCoachManager.swift */,
+				602F8E5D84E91B262CBBAE0C /* DailyStatusService.swift */,
+				9493465FDD4E21D0BDC6C68F /* PeriodizationManager.swift */,
+				1EE34BEB1399FDBC66A587F7 /* ScientificEngine.swift */,
+				64C2DA145607213D981B6878 /* VisionRAGService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		BF9B0F4A54E1708E2D282F3C /* Gymnify */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C18155AC1738ABDA16DEF20A /* Build configuration list for PBXNativeTarget "Gymnify" */;
+			buildPhases = (
+				52BA9C5D1DFA0BD6C18599F0 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Gymnify;
+			packageProductDependencies = (
+			);
+			productName = Gymnify;
+			productReference = 33E7AF481866F946D0B86651 /* Gymnify.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B2ADB8E1AFE70F2B59FA3E12 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					BF9B0F4A54E1708E2D282F3C = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = B5DA43879F0D698C0D4B76C3 /* Build configuration list for PBXProject "Gymnify" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 03A1A4586E9C43333D11176A;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5AAA94474EFB2FB7117D9B6F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BF9B0F4A54E1708E2D282F3C /* Gymnify */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		52BA9C5D1DFA0BD6C18599F0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2950CF8DCEE6028F771E4849 /* AtlasCoachManager.swift in Sources */,
+				5CD9FC2B566C8A502A363962 /* Components.swift in Sources */,
+				F7FAA6829595134490A06C80 /* ContentView.swift in Sources */,
+				5FB63D7C92F1BA99521DACA8 /* DailyStatusService.swift in Sources */,
+				B8C306FE714F12B69D6FCD56 /* DashboardView.swift in Sources */,
+				FD192EBBD0E1E6ADB7FAF326 /* ExerciseLibraryView.swift in Sources */,
+				5D6CC6F3D77DB32BBCD83626 /* GateTimerView.swift in Sources */,
+				A2D7179B625D2CB4E937C263 /* GymnifyApp.swift in Sources */,
+				BE7E7144907E497B6A198C1D /* Models.swift in Sources */,
+				21E733894444C91DA40330BF /* PeriodizationManager.swift in Sources */,
+				AA6747BE4B1CE84F6479A7A6 /* PsoasCheckView.swift in Sources */,
+				723DAB4D554393E23542C607 /* ScientificEngine.swift in Sources */,
+				243A52C5A0A8383D82DBFF0A /* SharedComponents.swift in Sources */,
+				A76EF81A659746EDA4A70CC1 /* VisionAnalysisDashboard.swift in Sources */,
+				3E314B2AEFD80CC06DF87E04 /* VisionRAGService.swift in Sources */,
+				BE2EA300B0006E95224F44B5 /* WorkoutTrackerView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		051C3751BD3EA7236FC3FE53 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		3FE82A4C4F1219404DD39A1A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.saschalagler.Gymnify;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A0CF35D864EC970E3785A426 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.saschalagler.Gymnify;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		FA31BBACA1718B565ED7889C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B5DA43879F0D698C0D4B76C3 /* Build configuration list for PBXProject "Gymnify" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FA31BBACA1718B565ED7889C /* Debug */,
+				051C3751BD3EA7236FC3FE53 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C18155AC1738ABDA16DEF20A /* Build configuration list for PBXNativeTarget "Gymnify" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A0CF35D864EC970E3785A426 /* Debug */,
+				3FE82A4C4F1219404DD39A1A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B2ADB8E1AFE70F2B59FA3E12 /* Project object */;
+}

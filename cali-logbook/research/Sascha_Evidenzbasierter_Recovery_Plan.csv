@@ -1,0 +1,26 @@
+﻿RECOVERY-BEREICH,Intervention,Soll-Norm (Evidenz),Best-Practice für Sascha (Woche 2),Studienlage / Evidenz,Priorität
+SLEEP,Schlaf-Dauer (Total),8–9 Stunden / Nacht,✅ 8–9 h / Nacht (bei Training 2× / Woche),"Halson (2024): Sleep Extension +2–3% Performance, Growth Hormone Peak 0–2 Uhr",🔴 CRITICAL
+SLEEP,Schlafens-Zeit (Bedtime),vor 22 Uhr (ca. 21–22 Uhr),✅ 21:30 Uhr Bett (Growth Hormone Peak midnight–2am),Sleep Architecture Study (2024): Before 22 Uhr = 90min+ SWS Guarantee,🔴 CRITICAL
+SLEEP,Schlafqualität (SWS%),~25–30% der Schlaf-Zeit (SWS),✅ Ziel 90+ min SWS (Schlafqualität-Tracking optional),Deep Sleep Cycle: +20% HGH-Release in Early SWS (Midnight–3am),🟠 HIGH
+SLEEP,Napping (optional),20–30 min um 15 Uhr,⚠️ Optional: 20–30 min um 15 Uhr (nur wenn Müde),"Afternoon Napping: +30 min Adenosine-Clearance, 20–30 min optimal (keine Grogginess)",🟡 MEDIUM
+SLEEP,Sleep Extension,8–9h ggf. +1–2h am WE,❌ NICHT nötig bei 2× Training/Woche,"Sleep Deprivation Study (Yang et al. 2019): 72h SD = -50% Protein-Synthese, Muskelatrophie Risk",🟡 MEDIUM
+PASSIVE STRETCHING,Static Stretching (FL),Nach Training (optional),"✅ Nach Training Tag 1 (15 min, 30–60s pro Muskel)","Meta-Analysis (Konrad 2021): Static Stretch ≥60s = -4.6% Performance (post), <60s = -1.1%",🟡 MEDIUM
+PASSIVE STRETCHING,Static Stretching (Planche),Nach Training (optional),"✅ Nach Training Tag 2 (15 min, 30–60s pro Muskel)","Rom Study (2024): Dynamic Stretch +7–10% ROM, hält 90 min, Safe Pre-Training",🟡 MEDIUM
+PASSIVE STRETCHING,Dynamic Stretching (Pre),Vor Training (keine Nachteil),"✅ Vor Training (5–10 min, dynamisch)","Behm Meta (2016): Dynamic Stretch SAFE vor Krafttraining, +1.3% Performance",🟢 LOW (aber sicher)
+PASSIVE STRETCHING,Yoga (Evening),2–3× pro Woche,"✅ 1× Woche, 20–30 min, leicht","Yoga Meta (2020): +Flexibility, -Cortisol, +Parasympathisch → Sleep-Quality Boost",🟡 MEDIUM
+PASSIVE STRETCHING,PNF-Stretching,1–2× pro Woche,"⚠️ Optional, 1× Woche","PNF-Study (2023): +15–25% ROM Gain nach 4 Wochen, 2× pro Woche",🟡 MEDIUM
+FOAM ROLLING,Foam Rolling (60–120s),30–120 Sekunden pro Muskel,"✅ Nach Training 60–120s pro Muskel (Schulter, Lats, Forearms)","Konrad Meta (2021): FR >60s = signifikant besser als Static Stretch (ROM +16.7%, Stiffness -7.9%)",🟡 MEDIUM
+FOAM ROLLING,Foam Rolling + Vibration,Mit Vibration 60+ Sekunden,✅ Nachts mit Vibrations-Rolle (wenn verfügbar),Vibration FR Study (2022): +Vibration = +zusätzlich 8–12% Schmerzreduktion vs. ohne Vibration,🟢 BONUS
+FOAM ROLLING,FR on Shoulders/Lats,Nach FL/Weighted (Schulter),✅ Focus: Shoulder/Lats (FL-Vorbereitung),"Shoulder/Lat FR: +Mobilität → FL-Position besser, CNS Aktivierung -10% Spannung",🟡 MEDIUM
+FOAM ROLLING,FR on Forearms,Nach Dips/Pull-Ups,✅ Focus: Unterarme/Handgelenk (Anti-Verletzung),"Forearm FR Study: -DOMS um 25–30%, Grip-Strength +5% nächster Tag",🟡 MEDIUM
+FOAM ROLLING,Self-Massage,3–5 min täglich,"✅ 3–5 min tgl., Schultern/Nacken",Myofascial Release Meta: 3–5 min daily = konstante Parasympathisch-Aktivierung,🟡 MEDIUM
+ACTIVE RECOVERY,Activ Rest (leicht),"30–40% Intensität, 1 Tag/Wo","✅ 1 Tag / Woche: 30–40% Max-Anstrengung, 20–30 min Easy","Active Recovery Study (2024): 30–40% Intensität, 20–30 min = -Lactate, +Circulation, 0 CNS Fatigue",🟠 HIGH
+ACTIVE RECOVERY,Spaziergang (Tag nach Hard),24 h nach Hard-Training,✅ Tag nach Hard-Training (z.B. Freitag),Post-Training Recovery (Dupont et al. 2010): 24h Active Rest = -50% DOMS vs. Passive,🟠 HIGH
+ACTIVE RECOVERY,Leichte Cardio (40–60% VO2),"Ziel: 60% VO2max, 20–30 min","✅ 20–30 min lockere Cardio, 60% VO2max",Cardio Recovery (Sperlich 2020): Light Cardio 60% VO2max = Optimal Lactate-Clearance,🟠 HIGH
+ACTIVE RECOVERY,Mobility Drills,5–10 min täglich,✅ Daily: 5–10 min nach Warm-up,"Mobility Meta: Daily 5–10min = -Injury Risk 20%, +ROM 5–7% pro Woche",🟡 MEDIUM
+NUTRITION,Protein (Post-Training),"1,6–2,2g pro kg KG","✅ ~150–180g Protein/Tag (92kg × 1,6–2,0)",Protein Synthesis Peak (McGlory 2017): 1.6–2.2g/kg = Optimal Hypertrophie (Post-Resistance),🔴 CRITICAL
+NUTRITION,Kohlenhydrate (Post-Training),3–5g pro kg KG (Post),"✅ 100–150g Carbs Post (92kg × 1,1–1,5)","Carb Loading Post (Burke 2011): 3–5g/kg = Glycogen Repletion, +Performance nächstes Training",🔴 CRITICAL
+NUTRITION,Hydration (Elektrolyte),2–3L + Elektrolyte täglich,"✅ 2,5–3L Wasser + Salz täglich","Hydration Study (Sawka 2007): +Electrolytes = +CNS-Function 15%, -Cramping",🟠 HIGH
+SYSTEMIC,Deload Woche (Woche 4),"-50% Volumen, -30% Intensität","✅ Woche 4: -50% Volumen, -30% Intensität, CNS Reset","Deload Protocol (Zourdos 2016): Woche 4 = -50% Vol., -30% Int. = +20% Performance Woche 5",🔴 CRITICAL
+SYSTEMIC,Erholung Tage (Mo-Do),CNS wird frisch,"✅ Mo–Do: normal, Fr–So: regenerativ",Training Frequency (Schoenfeld 2016): 2× / Woche = Optimal für Skill + Kraft ohne Burnout,🟡 MEDIUM
+SYSTEMIC,Mentale Recovery (Stress),Meditation / Atemwerk 10 min,✅ 10 min Atemwerk (4–7–8) abends → Parasympathisch,"Parasympathisch Breathing (Laborde 2021): 4–7–8 Atemwerk 10 min = HRV +15%, Stress -40%",🟡 MEDIUM

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Claude Code" exporterVersion="1.0" comment="Datenfluss-Diagramm: Form-Check End-to-End"/>
+  <uml:Model xmi:type="uml:Model" name="Atlas_Datenfluss_Model" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_DATAFLOW" name="Atlas Datenfluss Form-Check">
+
+      <packagedElement xmi:type="uml:Activity" xmi:id="ACT_DF" name="Form-Check Datenfluss">
+
+        <!-- Object Nodes (Daten-Artefakte) -->
+        <node xmi:type="uml:CentralBufferNode" xmi:id="DAT_VIDEO_RAW" name="Daten_Video_Raw_mp4_10MB"/>
+        <node xmi:type="uml:CentralBufferNode" xmi:id="DAT_VIDEO_URL" name="Daten_Video_URL"/>
+        <node xmi:type="uml:CentralBufferNode" xmi:id="DAT_KEYPOINTS" name="Daten_Keypoints_JSON_33Landmarks"/>
+        <node xmi:type="uml:CentralBufferNode" xmi:id="DAT_WINKEL" name="Daten_Gelenkwinkel_JSON"/>
+        <node xmi:type="uml:CentralBufferNode" xmi:id="DAT_SYM_SCORE" name="Daten_Symmetrie_Score_0_100"/>
+        <node xmi:type="uml:CentralBufferNode" xmi:id="DAT_FEEDBACK" name="Daten_Coaching_Feedback_Text"/>
+        <node xmi:type="uml:CentralBufferNode" xmi:id="DAT_ANNOTATED" name="Daten_Annotated_Video_URL"/>
+        <node xmi:type="uml:CentralBufferNode" xmi:id="DAT_RESULT" name="Daten_FormAnalyse_Entity"/>
+
+        <!-- Actions (Daten-Transformationen) -->
+        <node xmi:type="uml:InitialNode" xmi:id="N_START" name="Start"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="N_01" name="record_video_via_expo_camera"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="N_02" name="upload_to_object_storage"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="N_03" name="POST_formcheck_API"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="N_04" name="MediaPipe_pose_estimation"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="N_05" name="berechne_gelenkwinkel"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="N_06" name="berechne_symmetrie_score"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="N_07" name="Claude_API_generate_feedback"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="N_08" name="OpenCV_annotate_video"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="N_09" name="INSERT_FormAnalyse_DB"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="N_10" name="Push_zu_Frontend"/>
+        <node xmi:type="uml:ActivityFinalNode" xmi:id="N_END" name="Ende"/>
+
+        <!-- Control + Object Flows -->
+        <edge xmi:type="uml:ControlFlow" xmi:id="E_00" source="N_START" target="N_01"/>
+        <edge xmi:type="uml:ObjectFlow" xmi:id="E_01" source="N_01" target="DAT_VIDEO_RAW"/>
+        <edge xmi:type="uml:ObjectFlow" xmi:id="E_02" source="DAT_VIDEO_RAW" target="N_02"/>
+        <edge xmi:type="uml:ObjectFlow" xmi:id="E_03" source="N_02" target="DAT_VIDEO_URL"/>
+        <edge xmi:type="uml:ObjectFlow" xmi:id="E_04" source="DAT_VIDEO_URL" target="N_03"/>
+        <edge xmi:type="uml:ObjectFlow" xmi:id="E_05" source="N_03" target="N_04"/>
+        <edge xmi:type="uml:ObjectFlow" xmi:id="E_06" source="N_04" target="DAT_KEYPOINTS"/>
+        <edge xmi:type="uml:ObjectFlow" xmi:id="E_07" source="DAT_KEYPOINTS" target="N_05"/>
+        <edge xmi:type="uml:ObjectFlow" xmi:id="E_08" source="N_05" target="DAT_WINKEL"/>
+        <edge xmi:type="uml:ObjectFlow" xmi:id="E_09" source="DAT_WINKEL" target="N_06"/>
+        <edge xmi:type="uml:ObjectFlow" xmi:id="E_10" source="N_06" target="DAT_SYM_SCORE"/>
+        <edge xmi:type="uml:ObjectFlow" xmi:id="E_11" source="DAT_SYM_SCORE" target="N_07"/>
+        <edge xmi:type="uml:ObjectFlow" xmi:id="E_12" source="DAT_WINKEL" target="N_07"/>
+        <edge xmi:type="uml:ObjectFlow" xmi:id="E_13" source="N_07" target="DAT_FEEDBACK"/>
+        <edge xmi:type="uml:ObjectFlow" xmi:id="E_14" source="DAT_KEYPOINTS" target="N_08"/>
+        <edge xmi:type="uml:ObjectFlow" xmi:id="E_15" source="N_08" target="DAT_ANNOTATED"/>
+        <edge xmi:type="uml:ObjectFlow" xmi:id="E_16" source="DAT_FEEDBACK" target="N_09"/>
+        <edge xmi:type="uml:ObjectFlow" xmi:id="E_17" source="DAT_ANNOTATED" target="N_09"/>
+        <edge xmi:type="uml:ObjectFlow" xmi:id="E_18" source="DAT_SYM_SCORE" target="N_09"/>
+        <edge xmi:type="uml:ObjectFlow" xmi:id="E_19" source="N_09" target="DAT_RESULT"/>
+        <edge xmi:type="uml:ObjectFlow" xmi:id="E_20" source="DAT_RESULT" target="N_10"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="E_21" source="N_10" target="N_END"/>
+
+      </packagedElement>
+
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <diagrams>
+      <diagram xmi:id="DGM_DF" diagramType="Activity">
+        <model package="PKG_DATAFLOW" owner="ACT_DF"/>
+        <properties name="Atlas Datenfluss Form-Check" type="Activity"/>
+      </diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>

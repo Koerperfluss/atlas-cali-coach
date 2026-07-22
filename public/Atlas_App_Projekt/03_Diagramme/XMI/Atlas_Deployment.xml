@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Claude Code" exporterVersion="1.0" comment="Atlas Cloud Deployment Topology"/>
+  <uml:Model xmi:type="uml:Model" name="Atlas_Deployment_Model" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_DEPLOY" name="Atlas Deployment">
+
+      <!-- Nodes (Cloud-Hosts) -->
+      <packagedElement xmi:type="uml:Node" xmi:id="N_MOBILE_IOS" name="iPhone (iOS 16+)"/>
+      <packagedElement xmi:type="uml:Node" xmi:id="N_MOBILE_ANDROID" name="Android Phone (12+)"/>
+      <packagedElement xmi:type="uml:Node" xmi:id="N_CLOUDRUN_API" name="Cloud Run (FastAPI)"/>
+      <packagedElement xmi:type="uml:Node" xmi:id="N_CLOUDRUN_VISION" name="Cloud Run (Vision-AI)"/>
+      <packagedElement xmi:type="uml:Node" xmi:id="N_SUPABASE" name="Supabase Managed (eu-central)"/>
+      <packagedElement xmi:type="uml:Node" xmi:id="N_UPSTASH" name="Upstash Redis (Serverless)"/>
+      <packagedElement xmi:type="uml:Node" xmi:id="N_S3" name="Supabase Storage (S3-API)"/>
+      <packagedElement xmi:type="uml:Node" xmi:id="N_CDN" name="Cloudflare CDN (Assets, Thumbnails)"/>
+      <packagedElement xmi:type="uml:Node" xmi:id="N_ANTHROPIC" name="Anthropic API (Claude)"/>
+      <packagedElement xmi:type="uml:Node" xmi:id="N_OPENAI" name="OpenAI API (Embeddings)"/>
+
+      <!-- Artifacts (Deployed-Software) -->
+      <packagedElement xmi:type="uml:Artifact" xmi:id="A_APP_IOS" name="Atlas.ipa (TestFlight)"/>
+      <packagedElement xmi:type="uml:Artifact" xmi:id="A_APP_ANDROID" name="Atlas.apk (Play Internal)"/>
+      <packagedElement xmi:type="uml:Artifact" xmi:id="A_API_DOCKER" name="atlas-api:latest (Docker Image)"/>
+      <packagedElement xmi:type="uml:Artifact" xmi:id="A_VISION_DOCKER" name="atlas-vision:latest (Docker Image, MediaPipe)"/>
+      <packagedElement xmi:type="uml:Artifact" xmi:id="A_PG_DB" name="atlas_db (PostgreSQL 15 + pgvector)"/>
+      <packagedElement xmi:type="uml:Artifact" xmi:id="A_BUCKET_VIDEO" name="atlas-videos (S3 Bucket)"/>
+      <packagedElement xmi:type="uml:Artifact" xmi:id="A_BUCKET_THUMB" name="atlas-thumbnails (S3 Bucket)"/>
+
+      <!-- Deployments (Artifact-to-Node) -->
+      <packagedElement xmi:type="uml:Deployment" xmi:id="D_01" name="Deploy_App_iOS" client="A_APP_IOS" supplier="N_MOBILE_IOS"/>
+      <packagedElement xmi:type="uml:Deployment" xmi:id="D_02" name="Deploy_App_Android" client="A_APP_ANDROID" supplier="N_MOBILE_ANDROID"/>
+      <packagedElement xmi:type="uml:Deployment" xmi:id="D_03" name="Deploy_API" client="A_API_DOCKER" supplier="N_CLOUDRUN_API"/>
+      <packagedElement xmi:type="uml:Deployment" xmi:id="D_04" name="Deploy_Vision" client="A_VISION_DOCKER" supplier="N_CLOUDRUN_VISION"/>
+      <packagedElement xmi:type="uml:Deployment" xmi:id="D_05" name="Deploy_DB" client="A_PG_DB" supplier="N_SUPABASE"/>
+      <packagedElement xmi:type="uml:Deployment" xmi:id="D_06" name="Deploy_VideoBucket" client="A_BUCKET_VIDEO" supplier="N_S3"/>
+      <packagedElement xmi:type="uml:Deployment" xmi:id="D_07" name="Deploy_ThumbBucket" client="A_BUCKET_THUMB" supplier="N_S3"/>
+
+      <!-- Communication Paths -->
+      <packagedElement xmi:type="uml:Association" xmi:id="C_01" memberEnd="C_01_e1 C_01_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="C_01_e1" type="N_MOBILE_IOS" association="C_01"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="C_01_e2" type="N_CLOUDRUN_API" association="C_01"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="C_02" memberEnd="C_02_e1 C_02_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="C_02_e1" type="N_CLOUDRUN_API" association="C_02"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="C_02_e2" type="N_SUPABASE" association="C_02"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="C_03" memberEnd="C_03_e1 C_03_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="C_03_e1" type="N_CLOUDRUN_API" association="C_03"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="C_03_e2" type="N_CLOUDRUN_VISION" association="C_03"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="C_04" memberEnd="C_04_e1 C_04_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="C_04_e1" type="N_CLOUDRUN_API" association="C_04"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="C_04_e2" type="N_ANTHROPIC" association="C_04"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="C_05" memberEnd="C_05_e1 C_05_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="C_05_e1" type="N_CLOUDRUN_API" association="C_05"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="C_05_e2" type="N_UPSTASH" association="C_05"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="C_06" memberEnd="C_06_e1 C_06_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="C_06_e1" type="N_CLOUDRUN_API" association="C_06"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="C_06_e2" type="N_S3" association="C_06"/>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Association" xmi:id="C_07" memberEnd="C_07_e1 C_07_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="C_07_e1" type="N_MOBILE_IOS" association="C_07"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="C_07_e2" type="N_CDN" association="C_07"/>
+      </packagedElement>
+
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <diagrams>
+      <diagram xmi:id="DGM_DEPLOY" diagramType="Deployment">
+        <model package="PKG_DEPLOY" owner="PKG_DEPLOY"/>
+        <properties name="Atlas Cloud Deployment" type="Deployment"/>
+      </diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>

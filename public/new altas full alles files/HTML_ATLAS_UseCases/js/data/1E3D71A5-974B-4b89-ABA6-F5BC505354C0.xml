@@ -1,0 +1,5 @@
+tocTab[tocTab.length] = new Array("0.1.2:1", "", "Auto-Beschreibung generieren", "EARoot/EA1/EA2/EA22.html", "7.png", "E147", "0", "", "UseCase0","{D82E0B25-C49A-43ba-B7B2-B427802E86EE}");
+tocTab[tocTab.length] = new Array("0.1.2:2", "", "Medien hochladen (Video/Bild)", "EARoot/EA1/EA2/EA23.html", "7.png", "E146", "0", "", "UseCase0","{DD100D6B-3740-4f9a-B818-15759D101600}");
+tocTab[tocTab.length] = new Array("0.1.2:3", "", "Progression/Regression verknuepfen", "EARoot/EA1/EA2/EA24.html", "7.png", "E148", "0", "", "UseCase0","{5ABC4460-A1C3-4eb8-81C9-B8D64EEE6DB7}");
+tocTab[tocTab.length] = new Array("0.1.2:4", "", "Uebung in Plan einfuegen", "EARoot/EA1/EA2/EA25.html", "7.png", "E149", "0", "", "UseCase0","{CE7EE523-4DEA-4a86-A2AF-CE4426478591}");
+tocTab[tocTab.length] = new Array("0.1.2:5", "", "Uebungen browsen mit Biomech-Tags", "EARoot/EA1/EA2/EA26.html", "7.png", "E145", "0", "", "UseCase0","{6D446BE0-D583-460a-8F36-AD2E0F1248BB}");

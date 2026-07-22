@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Claude Code" exporterVersion="1.0" comment="C4 Level 3 - Tab Coach Component Drill-Down"/>
+  <uml:Model xmi:type="uml:Model" name="C4_L3_TabCoach" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_T1_DETAIL" name="Tab Coach Component Drill-Down">
+
+      <packagedElement xmi:type="uml:Component" xmi:id="T1_ChatUI" name="ChatUI_Bubble_Stack"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T1_VoiceIn" name="VoiceInputButton_Web_Speech_API"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T1_PlanCard" name="PlanRecommendationCard"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T1_SourcesBox" name="RAG_SourcesBox"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T1_ZnsTile" name="ZNS_Readiness_StatusTile"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T1_AdaptBanner" name="AdaptiveRecommendationBanner"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T1_ChatStore" name="ChatStore_Zustand"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T1_StreamingHook" name="useStreamingResponse_Hook"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T1_ChatAPI" name="ChatAPI_Client"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T1_VisionTrigger" name="VisionCheck_Quick_Trigger"/>
+
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T1_D01" client="T1_ChatUI" supplier="T1_ChatStore"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T1_D02" client="T1_ChatStore" supplier="T1_ChatAPI"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T1_D03" client="T1_ChatAPI" supplier="T1_StreamingHook"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T1_D04" client="T1_VoiceIn" supplier="T1_ChatStore"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T1_D05" client="T1_ChatUI" supplier="T1_SourcesBox"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T1_D06" client="T1_PlanCard" supplier="T1_ChatStore"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T1_D07" client="T1_ZnsTile" supplier="T1_ChatAPI"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T1_D08" client="T1_AdaptBanner" supplier="T1_ChatAPI"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T1_D09" client="T1_VisionTrigger" supplier="T1_ChatStore"/>
+
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <diagrams>
+      <diagram xmi:id="DGM_T1" diagramType="Component"><model package="PKG_T1_DETAIL" owner="PKG_T1_DETAIL"/><properties name="C4 L3 Tab Coach Components" type="Component"/></diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>

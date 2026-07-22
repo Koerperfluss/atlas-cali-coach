@@ -1,0 +1,94 @@
+{
+    "exercises": [
+        {
+            "id": "fl_adv_tuck",
+            "name": "Advanced Tuck Front Lever",
+            "type": "ISOMETRIC",
+            "default_sets": 5,
+            "default_reps_or_hold": "12s",
+            "zns_impact_multiplier": 2.2,
+            "markers": {
+                "muscleGroup": "Back/Core",
+                "primaryMarkers": ["Scapula Depression", "Retraction", "PPT"],
+                "jointAngles": { "shoulder": 0, "hip": 90 }
+            },
+            "science": {
+                "ssc_target_volume": "60s",
+                "optimal_intensity": "60-70%",
+                "cue": "Depress scapula, engage Serratus for stability."
+            }
+        },
+        {
+            "id": "pl_tuck",
+            "name": "Tuck Planche",
+            "type": "ISOMETRIC",
+            "default_sets": 6,
+            "default_reps_or_hold": "10s",
+            "zns_impact_multiplier": 2.5,
+            "markers": {
+                "muscleGroup": "Shoulders/Chest",
+                "primaryMarkers": ["Protraction", "Depression", "Straight Arm Lock"],
+                "jointAngles": { "shoulder": 45, "elbow": 180 }
+            },
+            "science": {
+                "ssc_target_volume": "60s",
+                "optimal_intensity": "60-70%",
+                "cue": "Push the floor away, maintain maximal protraction."
+            }
+        },
+        {
+            "id": "pullup_weighted",
+            "name": "Weighted Pullup",
+            "type": "STRENGTH",
+            "default_sets": 4,
+            "default_reps_or_hold": "5",
+            "zns_impact_multiplier": 1.8,
+            "markers": {
+                "muscleGroup": "Back/Arms",
+                "primaryMarkers": ["Full ROM", "Dead Hang Start", "Chin over bar"],
+                "jointAngles": { "elbow": 0 }
+            },
+            "science": {
+                "push_pull_ratio": "1:1",
+                "optimal_intensity": "80-85%",
+                "cue": "Initiate with scapula pull, then drive elbows down."
+            }
+        },
+        {
+            "id": "dip_weighted",
+            "name": "Weighted Dip",
+            "type": "STRENGTH",
+            "default_sets": 4,
+            "default_reps_or_hold": "6",
+            "zns_impact_multiplier": 1.7,
+            "markers": {
+                "muscleGroup": "Chest/Triceps/Shoulders",
+                "primaryMarkers": ["Depth below 90°", "Vertical Forearm", "Scapula Depression"],
+                "jointAngles": { "elbow": 90 }
+            },
+            "science": {
+                "push_pull_ratio": "1:1",
+                "optimal_intensity": "75-80%",
+                "cue": "Maintain lean forward for chest recruitment."
+            }
+        },
+        {
+            "id": "hspu_wall",
+            "name": "Wall Handstand Pushup",
+            "type": "STRENGTH",
+            "default_sets": 4,
+            "default_reps_or_hold": "5",
+            "zns_impact_multiplier": 2.3,
+            "markers": {
+                "muscleGroup": "Shoulders/Triceps",
+                "primaryMarkers": ["Tripod Head Position", "Full Lockout", "Glute Engagement"],
+                "jointAngles": { "shoulder": 180 }
+            },
+            "science": {
+                "ssc_target_volume": "N/A",
+                "optimal_intensity": "85%",
+                "cue": "Drive up through the palms, finish with shoulders to ears."
+            }
+        }
+    ]
+}

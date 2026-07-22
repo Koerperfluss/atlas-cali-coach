@@ -1,0 +1,220 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Training Execution Loop</title>
+<link href="../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Training Execution Loop </h1>
+			<!-- <img class="header_image" src="../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../EA1.html">BPMN_Phase3</a> / <a href="EA5.html">BPMN Phase 3 Training Execution</a> / <a href="EA6.html">Training Execution Loop</a> / <a href="EA3.html">Training Execution Loop</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../images/181.png" alt="Diagram"/> <a href="EA3.html">Training Execution Loop</a></li>
+<li><img src="../../images/116.png" alt="ActivityPartition"/> <a href="EA7.html">Athlet</a></li>
+<li><img src="../../images/104.png" alt="Action"/> <a href="EA8.html">berechne_neural_Fatigue_72h_Window</a></li>
+<li><img src="../../images/104.png" alt="Action"/> <a href="EA9.html">berechne_TUT_und_Prilepin</a></li>
+<li><img src="../../images/104.png" alt="Action"/> <a href="EA10.html">Eingabe_Reps_Load_RPE_Pain_Slider</a></li>
+<li><img src="../../images/104.png" alt="Action"/> <a href="EA11.html">emit_SetCompleteEvent</a></li>
+<li><img src="../../images/104.png" alt="Action"/> <a href="EA12.html">KILL_SWITCH_Stop_Alert</a></li>
+<li><img src="../../images/104.png" alt="Action"/> <a href="EA13.html">Lade_heutigen_Plan_aus_ProfileManager</a></li>
+<li><img src="../../images/116.png" alt="ActivityPartition"/> <a href="EA14.html">LogbookGrid UI</a></li>
+<li><img src="../../images/104.png" alt="Action"/> <a href="EA15.html">logge_Set_im_LogbookContext</a></li>
+<li><img src="../../images/104.png" alt="Action"/> <a href="EA16.html">naechste_Uebung_laden</a></li>
+<li><img src="../../images/116.png" alt="ActivityPartition"/> <a href="EA17.html">SessionManager</a></li>
+<li><img src="../../images/104.png" alt="Action"/> <a href="EA18.html">SessionSummary_berechnen</a></li>
+<li><img src="../../images/104.png" alt="Action"/> <a href="EA19.html">Set_ausfuehren</a></li>
+<li><img src="../../images/116.png" alt="ActivityPartition"/> <a href="EA20.html">SSCEngine</a></li>
+<li><img src="../../images/104.png" alt="Action"/> <a href="EA21.html">starte_Pause_Timer_aus_SSC_Empfehlung</a></li>
+<li><img src="../../images/104.png" alt="Action"/> <a href="EA22.html">syncronisiere_Set_State</a></li>
+<li><img src="../../images/104.png" alt="Action"/> <a href="EA23.html">Update_72h_ZNS_Recovery_Score</a></li>
+<li><img src="../../images/104.png" alt="Action"/> <a href="EA24.html">Volumen_Dauer_RPE_aggregieren</a></li>
+<li><img src="../../images/56.png" alt="Decision"/> <a href="EA25.html">weitere_Sets_in_Uebung</a></li>
+<li><img src="../../images/56.png" alt="Decision"/> <a href="EA26.html">weitere_Uebungen_im_Plan</a></li>
+<li><img src="../../images/69.png" alt="StateNode"/> <a href="EA27.html">Workout Ende</a></li>
+<li><img src="../../images/68.png" alt="StateNode"/> <a href="EA28.html">Workout Start</a></li>
+<li><img src="../../images/104.png" alt="Action"/> <a href="EA29.html">Zeige_erste_Uebung</a></li>
+<li><img src="../../images/104.png" alt="Action"/> <a href="EA30.html">zeige_STOP_Modal_im_UI</a></li>
+<li><img src="../../images/104.png" alt="Action"/> <a href="EA31.html">zeige_Summary_an_User</a></li>
+<li><img src="../../images/56.png" alt="Decision"/> <a href="EA32.html">ZNS_Ueberlastung_p_gt_threshold</a></li>
+<li><img src="../../images/116.png" alt="ActivityPartition"/> <a href="EA33.html">ZNSManager</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	<div class="diagram_image"> 
+<img src="EA4.png" usemap="#EA4" width="2331" height="1693" border="0" />
+
+<MAP NAME="EA4">
+<area shape="rect" coords="1682,119,1727,164" href="EA27.html" target="_self">
+<area shape="rect" coords="1473,119,1652,179" href="EA31.html" target="_self">
+<area shape="rect" coords="1208,119,1443,179" href="EA23.html" target="_self">
+<area shape="rect" coords="2084,29,2316,89" href="EA24.html" target="_self">
+<area shape="rect" coords="1868,29,2064,89" href="EA18.html" target="_self">
+<area shape="rect" coords="1668,29,1838,89" href="EA16.html" target="_self">
+<area shape="rect" coords="1593,29,1638,89" href="EA26.html" target="_self">
+<area shape="rect" coords="1518,29,1563,89" href="EA25.html" target="_self">
+<area shape="rect" coords="1208,29,1488,89" href="EA21.html" target="_self">
+<area shape="rect" coords="771,1619,978,1679" href="EA15.html" target="_self">
+<area shape="rect" coords="558,1619,741,1679" href="EA30.html" target="_self">
+<area shape="rect" coords="356,1619,528,1679" href="EA12.html" target="_self">
+<area shape="rect" coords="281,1619,326,1679" href="EA32.html" target="_self">
+<area shape="rect" coords="15,1619,279,1679" href="EA8.html" target="_self">
+<area shape="rect" coords="834,1529,1026,1589" href="EA9.html" target="_self">
+<area shape="rect" coords="638,1529,804,1589" href="EA22.html" target="_self">
+<area shape="rect" coords="443,1529,608,1589" href="EA11.html" target="_self">
+<area shape="rect" coords="165,1529,413,1589" href="EA10.html" target="_self">
+<area shape="rect" coords="15,1529,135,1589" href="EA19.html" target="_self">
+<area shape="rect" coords="993,1229,1140,1289" href="EA29.html" target="_self">
+<area shape="rect" coords="690,1229,963,1289" href="EA13.html" target="_self">
+<area shape="rect" coords="615,1229,660,1274" href="EA28.html" target="_self">
+<area shape="rect" coords="15,1229,585,1499" href="EA7.html" target="_self">
+<area shape="rect" coords="15,929,585,1199" href="EA14.html" target="_self">
+<area shape="rect" coords="15,629,585,899" href="EA17.html" target="_self">
+<area shape="rect" coords="15,329,585,599" href="EA33.html" target="_self">
+<area shape="rect" coords="15,29,585,299" href="EA20.html" target="_self">
+</MAP>
+ </div>
+	<div class="ObjectTitle">Training Execution Loop : Activity diagram</div>
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">13.05.2026 19:05:40</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">13.05.2026 19:05:40</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><button onclick="switchProjectProperties()"><img src="../../images/plus03.gif" align="absmiddle" id="proj" /></button>Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">lechn</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><button onclick="switchAdvancedProperties()"><img src="../../images/plus03.gif" align="absmiddle" id="adv" /></button>Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{DD541D5D-EF66-42b0-A78B-93ADA4FDB17E}</td>
+		</tr>
+	</table>
+	
+</div>
+
+ </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

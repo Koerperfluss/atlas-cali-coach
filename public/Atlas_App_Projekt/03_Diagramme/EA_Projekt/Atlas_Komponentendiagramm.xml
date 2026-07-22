@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<XMI xmi.version="2.1" xmlns:UML="http://schema.omg.org/spec/UML/2.1">
+  <XMI.header>
+    <XMI.documentation>
+      <XMI.owner>Atlas App Projekt</XMI.owner>
+      <XMI.exporter>Claude Code</XMI.exporter>
+    </XMI.documentation>
+  </XMI.header>
+  <XMI.content>
+    <UML:Model name="Atlas Komponentendiagramm" xmi.id="COMP_MODEL_001">
+      <UML:Namespace.ownedElement>
+
+        <!-- ===== FRONTEND LAYER ===== -->
+        <UML:Package xmi.id="PKG_FE" name="Frontend (React Native / Flutter)">
+          <UML:Namespace.ownedElement>
+            <UML:Component xmi.id="COMP_NAV" name="TabNavigator (3 Tabs)"/>
+            <UML:Component xmi.id="COMP_TAB1" name="AtlasCoachScreen"/>
+            <UML:Component xmi.id="COMP_TAB2" name="UebungsDatenbankScreen"/>
+            <UML:Component xmi.id="COMP_TAB3" name="WissensArchivScreen"/>
+            <UML:Component xmi.id="COMP_LOG" name="TrainingsLogbuch"/>
+            <UML:Component xmi.id="COMP_CHAT" name="ChatInterface"/>
+            <UML:Component xmi.id="COMP_VIDEO" name="VideoCapture + Player"/>
+            <UML:Component xmi.id="COMP_PLAN" name="PlanBuilder (Drag and Drop)"/>
+            <UML:Component xmi.id="COMP_DASH" name="Dashboard + Charts"/>
+          </UML:Namespace.ownedElement>
+        </UML:Package>
+
+        <!-- ===== API LAYER ===== -->
+        <UML:Package xmi.id="PKG_API" name="Backend API (FastAPI / Node.js)">
+          <UML:Namespace.ownedElement>
+            <UML:Component xmi.id="COMP_AUTH" name="Auth Service (Supabase Auth)"/>
+            <UML:Component xmi.id="COMP_PLAN_API" name="Plan API (CRUD Trainingsplaene)"/>
+            <UML:Component xmi.id="COMP_LOG_API" name="Logbuch API (Sessions + Sets)"/>
+            <UML:Component xmi.id="COMP_UEB_API" name="Uebungs API (CRUD + Medien)"/>
+            <UML:Component xmi.id="COMP_WISSEN_API" name="Wissens API (Archiv + Search)"/>
+            <UML:Component xmi.id="COMP_FORM_API" name="FormAnalyse API (Video Upload + Result)"/>
+          </UML:Namespace.ownedElement>
+        </UML:Package>
+
+        <!-- ===== KI LAYER ===== -->
+        <UML:Package xmi.id="PKG_KI" name="KI Services">
+          <UML:Namespace.ownedElement>
+            <UML:Component xmi.id="COMP_CLAUDE" name="Claude API (Coaching Chat + RAG)"/>
+            <UML:Component xmi.id="COMP_VISION" name="Vision AI (Pose Estimation / MediaPipe)"/>
+            <UML:Component xmi.id="COMP_EMBED" name="Embedding Service (Wissens-Vektoren)"/>
+            <UML:Component xmi.id="COMP_THUMB" name="Thumbnail Extractor (yt-dlp / oEmbed)"/>
+            <UML:Component xmi.id="COMP_AUTODESC" name="Auto-Beschreibung Generator"/>
+          </UML:Namespace.ownedElement>
+        </UML:Package>
+
+        <!-- ===== DATA LAYER ===== -->
+        <UML:Package xmi.id="PKG_DATA" name="Datenschicht">
+          <UML:Namespace.ownedElement>
+            <UML:Component xmi.id="COMP_PG" name="PostgreSQL (Supabase) - Hauptdatenbank"/>
+            <UML:Component xmi.id="COMP_PGVEC" name="pgvector Extension (Semantic Search)"/>
+            <UML:Component xmi.id="COMP_STORAGE" name="Object Storage (Videos, Thumbnails)"/>
+            <UML:Component xmi.id="COMP_CACHE" name="Redis Cache (Session, KI-Context)"/>
+          </UML:Namespace.ownedElement>
+        </UML:Package>
+
+        <!-- ===== EXTERNE SERVICES ===== -->
+        <UML:Package xmi.id="PKG_EXT" name="Externe Services">
+          <UML:Namespace.ownedElement>
+            <UML:Component xmi.id="COMP_YT" name="YouTube oEmbed API"/>
+            <UML:Component xmi.id="COMP_IG" name="Instagram oEmbed API"/>
+            <UML:Component xmi.id="COMP_PUSH" name="Push Notifications (FCM/APNS)"/>
+          </UML:Namespace.ownedElement>
+        </UML:Package>
+
+      </UML:Namespace.ownedElement>
+    </UML:Model>
+  </XMI.content>
+</XMI>

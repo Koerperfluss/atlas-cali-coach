@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Claude Code" exporterVersion="1.0"/>
+  <uml:Model xmi:type="uml:Model" name="Atlas_Sequenz_Model" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_SEQ" name="Atlas Sequenz Form-Check">
+
+      <!-- Typen fuer Lifelines -->
+      <packagedElement xmi:type="uml:Actor" xmi:id="T_USER" name="Athlet_Type"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T_APP" name="AtlasApp_Type"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T_API" name="FormAnalyseAPI_Type"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T_VISION" name="VisionAI_Type"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T_CLAUDE" name="ClaudeAPI_Type"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T_DB" name="PostgreSQL_Type"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T_STORAGE" name="ObjectStorage_Type"/>
+
+      <!-- Interaktion -->
+      <packagedElement xmi:type="uml:Interaction" xmi:id="INT_FORM" name="VideoFormCheckSequenz">
+
+        <!-- Lifelines -->
+        <lifeline xmi:type="uml:Lifeline" xmi:id="LF_USER" name="Athlet" represents="T_USER"/>
+        <lifeline xmi:type="uml:Lifeline" xmi:id="LF_APP" name="AtlasApp" represents="T_APP"/>
+        <lifeline xmi:type="uml:Lifeline" xmi:id="LF_API" name="FormAnalyseAPI" represents="T_API"/>
+        <lifeline xmi:type="uml:Lifeline" xmi:id="LF_VISION" name="VisionAI" represents="T_VISION"/>
+        <lifeline xmi:type="uml:Lifeline" xmi:id="LF_CLAUDE" name="ClaudeAPI" represents="T_CLAUDE"/>
+        <lifeline xmi:type="uml:Lifeline" xmi:id="LF_DB" name="PostgreSQL" represents="T_DB"/>
+        <lifeline xmi:type="uml:Lifeline" xmi:id="LF_STORAGE" name="ObjectStorage" represents="T_STORAGE"/>
+
+        <!-- Message Occurrence Specifications -->
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_01_S" covered="LF_USER" message="MSG_01"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_01_R" covered="LF_APP" message="MSG_01"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_02_S" covered="LF_USER" message="MSG_02"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_02_R" covered="LF_APP" message="MSG_02"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_03_S" covered="LF_APP" message="MSG_03"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_03_R" covered="LF_STORAGE" message="MSG_03"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_04_S" covered="LF_STORAGE" message="MSG_04"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_04_R" covered="LF_APP" message="MSG_04"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_05_S" covered="LF_APP" message="MSG_05"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_05_R" covered="LF_API" message="MSG_05"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_06_S" covered="LF_API" message="MSG_06"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_06_R" covered="LF_VISION" message="MSG_06"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_07_S" covered="LF_VISION" message="MSG_07"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_07_R" covered="LF_API" message="MSG_07"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_08_S" covered="LF_API" message="MSG_08"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_08_R" covered="LF_API" message="MSG_08"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_09_S" covered="LF_API" message="MSG_09"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_09_R" covered="LF_API" message="MSG_09"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_10_S" covered="LF_API" message="MSG_10"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_10_R" covered="LF_CLAUDE" message="MSG_10"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_11_S" covered="LF_CLAUDE" message="MSG_11"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_11_R" covered="LF_API" message="MSG_11"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_12_S" covered="LF_API" message="MSG_12"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_12_R" covered="LF_VISION" message="MSG_12"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_13_S" covered="LF_VISION" message="MSG_13"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_13_R" covered="LF_API" message="MSG_13"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_14_S" covered="LF_API" message="MSG_14"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_14_R" covered="LF_STORAGE" message="MSG_14"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_15_S" covered="LF_API" message="MSG_15"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_15_R" covered="LF_DB" message="MSG_15"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_16_S" covered="LF_API" message="MSG_16"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_16_R" covered="LF_APP" message="MSG_16"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_17_S" covered="LF_APP" message="MSG_17"/>
+        <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="OCC_17_R" covered="LF_USER" message="MSG_17"/>
+
+        <!-- Messages -->
+        <message xmi:type="uml:Message" xmi:id="MSG_01" name="1_videoAufnehmen" sendEvent="OCC_01_S" receiveEvent="OCC_01_R" messageSort="synchCall"/>
+        <message xmi:type="uml:Message" xmi:id="MSG_02" name="2_uebungAuswaehlen" sendEvent="OCC_02_S" receiveEvent="OCC_02_R" messageSort="synchCall"/>
+        <message xmi:type="uml:Message" xmi:id="MSG_03" name="3_uploadVideo" sendEvent="OCC_03_S" receiveEvent="OCC_03_R" messageSort="synchCall"/>
+        <message xmi:type="uml:Message" xmi:id="MSG_04" name="4_return_video_url" sendEvent="OCC_04_S" receiveEvent="OCC_04_R" messageSort="reply"/>
+        <message xmi:type="uml:Message" xmi:id="MSG_05" name="5_analyzeForm" sendEvent="OCC_05_S" receiveEvent="OCC_05_R" messageSort="synchCall"/>
+        <message xmi:type="uml:Message" xmi:id="MSG_06" name="6_extractPoseKeypoints" sendEvent="OCC_06_S" receiveEvent="OCC_06_R" messageSort="synchCall"/>
+        <message xmi:type="uml:Message" xmi:id="MSG_07" name="7_return_keypoints" sendEvent="OCC_07_S" receiveEvent="OCC_07_R" messageSort="reply"/>
+        <message xmi:type="uml:Message" xmi:id="MSG_08" name="8_berechneGelenkwinkel_self" sendEvent="OCC_08_S" receiveEvent="OCC_08_R" messageSort="synchCall"/>
+        <message xmi:type="uml:Message" xmi:id="MSG_09" name="9_berechneSymmetrie_self" sendEvent="OCC_09_S" receiveEvent="OCC_09_R" messageSort="synchCall"/>
+        <message xmi:type="uml:Message" xmi:id="MSG_10" name="10_generateFeedback" sendEvent="OCC_10_S" receiveEvent="OCC_10_R" messageSort="synchCall"/>
+        <message xmi:type="uml:Message" xmi:id="MSG_11" name="11_return_coaching_feedback" sendEvent="OCC_11_S" receiveEvent="OCC_11_R" messageSort="reply"/>
+        <message xmi:type="uml:Message" xmi:id="MSG_12" name="12_generiereOverlay" sendEvent="OCC_12_S" receiveEvent="OCC_12_R" messageSort="synchCall"/>
+        <message xmi:type="uml:Message" xmi:id="MSG_13" name="13_return_annotated_url" sendEvent="OCC_13_S" receiveEvent="OCC_13_R" messageSort="reply"/>
+        <message xmi:type="uml:Message" xmi:id="MSG_14" name="14_uploadAnnotatedVideo" sendEvent="OCC_14_S" receiveEvent="OCC_14_R" messageSort="synchCall"/>
+        <message xmi:type="uml:Message" xmi:id="MSG_15" name="15_saveFormAnalyse" sendEvent="OCC_15_S" receiveEvent="OCC_15_R" messageSort="synchCall"/>
+        <message xmi:type="uml:Message" xmi:id="MSG_16" name="16_return_FormAnalyse" sendEvent="OCC_16_S" receiveEvent="OCC_16_R" messageSort="reply"/>
+        <message xmi:type="uml:Message" xmi:id="MSG_17" name="17_zeigeErgebnis" sendEvent="OCC_17_S" receiveEvent="OCC_17_R" messageSort="synchCall"/>
+
+      </packagedElement>
+
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <diagrams>
+      <diagram xmi:id="DGM_SEQ" diagramType="Sequence">
+        <model package="PKG_SEQ" owner="INT_FORM"/>
+        <properties name="Atlas Sequenzdiagramm FormCheck" type="Sequence"/>
+      </diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>

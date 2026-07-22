@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #FF7300;
+  --color-primary-dark: #cc5c00;
+  --color-secondary: #00FF00;
+  --color-background: #050505;
+  --color-surface: #0A0A0A;
+  --color-surface-elevated: #141414;
+  --color-accent: #3B82F6;
+  --color-success: #22C55E;
+  --color-info: #3B82F6;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+}
+
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur: blur(24px);
+  
+  --atlas-primary: #FF7300;
+  --atlas-accent: #3B82F6;
+  --atlas-bg: #050505;
+  --atlas-surface: #111111;
+}
+
+body {
+  @apply bg-background text-neutral-200 font-sans antialiased selection:bg-primary/30 selection:text-white;
+}
+
+@layer components {
+  .glass-card {
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    @apply rounded-3xl p-6 shadow-2xl;
+  }
+
+  .premium-btn {
+    position: relative;
+    overflow: hidden;
+    padding: 0.75rem 1.5rem;
+    border-radius: 1rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 11px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .premium-btn:active {
+    transform: scale(0.95);
+  }
+
+  .premium-btn-primary {
+    position: relative;
+    overflow: hidden;
+    padding: 0.75rem 1.5rem;
+    border-radius: 1rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 11px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    color: black;
+    @apply shadow-xl;
+    background-color: var(--color-primary);
+    box-shadow: 0 0 20px rgba(255,115,0,0.3);
+  }
+  
+  .premium-btn-primary:hover {
+    @apply bg-orange-400;
+    box-shadow: 0 0 30px rgba(255,115,0,0.5);
+  }
+  
+  .premium-btn-primary:active {
+    transform: scale(0.95);
+  }
+
+  .premium-input {
+    @apply bg-white/5 border border-white/10 rounded-2xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-primary/50 focus:ring-4 focus:ring-primary/10 transition-all placeholder:text-neutral-700;
+  }
+}
+
+/* Animations */
+.tab-content { 
+  animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1); 
+}
+
+@keyframes slideUpFade { 
+  from { opacity: 0; transform: translateY(12px) scale(0.98); } 
+  to { opacity: 1; transform: translateY(0) scale(1); } 
+}
+
+/* Scrollbar Customization */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; }
+@supports (scrollbar-width: none) {
+  .no-scrollbar { scrollbar-width: none; }
+}
+
+/* Custom Progress Bars */
+.atlas-progress-fill, .atlas-xp-fill {
+  width: var(--progress-width, 0%);
+}
+
+/* Custom Atlas Enhancements */
+.atlas-gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-orange-400;
+}
+
+.atlas-check-success { 
+  @apply bg-success/10 border-success/30 text-success; 
+}
+
+.atlas-check-default { 
+  @apply bg-white/5 border-white/5 text-neutral-500; 
+}
+
+.atlas-dot-success { 
+  @apply bg-success border-success shadow-[0_0_10px_rgba(34,197,94,0.4)]; 
+}
+
+.atlas-dot-default { 
+  @apply bg-transparent border-neutral-800; 
+}

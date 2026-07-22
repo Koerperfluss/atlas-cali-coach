@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="de"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#773200",
+                    "background": "#0f141b",
+                    "surface-container-high": "#252a32",
+                    "surface-container-low": "#171c23",
+                    "on-secondary-container": "#027100",
+                    "secondary-fixed": "#77ff61",
+                    "primary-fixed": "#ffdbca",
+                    "on-error-container": "#ffdad6",
+                    "on-primary-fixed": "#331100",
+                    "surface-variant": "#30353d",
+                    "secondary": "#edffe1",
+                    "on-surface-variant": "#e1c0b0",
+                    "secondary-container": "#28ff1d",
+                    "inverse-on-surface": "#2c3138",
+                    "tertiary-container": "#d98c00",
+                    "primary-fixed-dim": "#ffb68f",
+                    "on-tertiary-fixed": "#2a1700",
+                    "outline": "#a88b7c",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "surface-container-highest": "#30353d",
+                    "surface-bright": "#353941",
+                    "surface": "#0f141b",
+                    "tertiary-fixed": "#ffddb7",
+                    "on-background": "#dee2ed",
+                    "on-tertiary": "#462a00",
+                    "on-secondary": "#013a00",
+                    "inverse-primary": "#9d4400",
+                    "surface-container": "#1b2027",
+                    "on-tertiary-container": "#4b2e00",
+                    "on-secondary-fixed": "#002200",
+                    "on-primary-container": "#5a2400",
+                    "outline-variant": "#594236",
+                    "tertiary-fixed-dim": "#ffb95c",
+                    "surface-tint": "#ffb68f",
+                    "surface-container-lowest": "#090e15",
+                    "primary-container": "#ff7300",
+                    "primary": "#ffb68f",
+                    "inverse-surface": "#dee2ed",
+                    "secondary-fixed-dim": "#02e600",
+                    "on-secondary-fixed-variant": "#015300",
+                    "error-container": "#93000a",
+                    "tertiary": "#ffb95c",
+                    "surface-dim": "#0f141b",
+                    "on-primary": "#542100",
+                    "on-error": "#690005",
+                    "on-surface": "#dee2ed",
+                    "error": "#ffb4ab"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .kinetic-ring {
+            stroke-dasharray: 283;
+            stroke-dashoffset: 70;
+            transform-origin: center;
+            transform: rotate(-90deg);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body selection:bg-primary-container/30">
+<!-- TopAppBar -->
+<nav class="flex justify-between items-center w-full px-6 py-4 z-50 docked full-width top-0 bg-[#0F141B] bg-gradient-to-b from-white/5 to-transparent shadow-[0_10px_30px_-15px_rgba(0,0,0,0.5)]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container/20">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Close-up portrait of a high-performance athlete in a dark gym environment with sharp orange rim lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAA9DZiw9QkYWsOqnpJwGgnH9sxgr6gvwxxu55iJuF-rGw4UytS4vxqcfdyY1_CUvIKRRhQLilXexa_Bg672Ssd-ur9JjCfDR7MfiSMIwZdKo0ctDboL-YwybHxKmnBI9vMMLx048kMuazfUEFswQuDZDpeODxh3Sw8nh5xamNZz-my3_L_3rI6xfID41i6peOg6etE0e5O-ogLvPk8Sw3icXgVxbllc7wcwMcuwNPB8_MqIBCE_Kgf16T9vkYjbmhmKVmqykM4hxg"/>
+</div>
+<div class="font-['Plus_Jakarta_Sans'] uppercase tracking-[0.15em] text-[10px] font-bold text-[#DEE2ED]/60">92kg Athlete</div>
+</div>
+<div class="text-lg font-black tracking-tighter text-[#DEE2ED]">GYMNIFY PRO V2.4</div>
+<div class="text-[#DEE2ED]/60 hover:text-[#FF7300] transition-colors active:scale-95 duration-150 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+</div>
+</nav>
+<main class="max-w-md mx-auto px-6 pt-8 pb-32 space-y-8">
+<!-- Exercise Header -->
+<header class="text-center space-y-2">
+<div class="inline-block px-3 py-1 bg-white/5 rounded-full">
+<span class="text-[10px] font-black tracking-widest uppercase text-primary-container">Übung</span>
+</div>
+<h1 class="text-2xl font-extrabold tracking-tight">Planche (Volle Progression)</h1>
+</header>
+<!-- Kinetic Gauge & Timer Cluster -->
+<section class="relative flex flex-col items-center justify-center py-4">
+<!-- Background Glow -->
+<div class="absolute inset-0 bg-primary-container/10 blur-[100px] rounded-full"></div>
+<!-- Torque Metric (Prominent Above) -->
+<div class="z-10 mb-4 text-center">
+<span class="block text-[10px] font-bold uppercase tracking-[0.2em] text-[#DEE2ED]/40 mb-1">Spezifisches Drehmoment</span>
+<div class="text-4xl font-black italic tracking-tighter text-on-background">112.4 <span class="text-primary-container text-xl not-italic">Nm</span></div>
+</div>
+<!-- Main Timer Visual -->
+<div class="relative w-72 h-72 flex items-center justify-center">
+<svg class="absolute w-full h-full">
+<circle class="text-white/5" cx="144" cy="144" fill="transparent" r="130" stroke="currentColor" stroke-width="4"></circle>
+<circle class="kinetic-ring" cx="144" cy="144" fill="transparent" r="130" stroke="url(#orange_grad)" stroke-linecap="round" stroke-width="8"></circle>
+<defs>
+<lineargradient id="orange_grad" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#FF7300;stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:#FF8C33;stop-opacity:1"></stop>
+</lineargradient>
+</defs>
+</svg>
+<div class="text-center z-10">
+<div class="text-[80px] font-black leading-none tracking-tighter tabular-nums">5.0</div>
+<div class="text-sm font-bold uppercase tracking-[0.3em] text-primary-container animate-pulse">Sekunden</div>
+</div>
+</div>
+<!-- Gate Indicators -->
+<div class="mt-8 grid grid-cols-3 gap-4 w-full">
+<div class="glass-panel border-b-2 border-primary-container rounded-lg p-3 text-center">
+<div class="text-[10px] font-black uppercase text-primary-container mb-1">Gate 1</div>
+<div class="text-[10px] font-medium text-on-background">HIGH</div>
+</div>
+<div class="glass-panel opacity-40 rounded-lg p-3 text-center">
+<div class="text-[10px] font-black uppercase text-on-background/60 mb-1">Gate 2</div>
+<div class="text-[10px] font-medium text-on-background/40">MID</div>
+</div>
+<div class="glass-panel opacity-40 rounded-lg p-3 text-center">
+<div class="text-[10px] font-black uppercase text-on-background/60 mb-1">Gate 3</div>
+<div class="text-[10px] font-medium text-on-background/40">LOW</div>
+</div>
+</div>
+<div class="mt-6">
+<span class="flex items-center gap-2 px-4 py-2 bg-primary-container/10 border border-primary-container/20 rounded-full">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="text-[10px] font-bold tracking-widest uppercase">Gate 1/3 ACTIVE</span>
+</span>
+</div>
+</section>
+<!-- Kinetic Controls (Form & Effort) -->
+<div class="grid grid-cols-1 gap-6">
+<!-- Form Quality -->
+<section class="space-y-4">
+<h3 class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#DEE2ED]/40 text-center">Form-Qualität</h3>
+<div class="flex gap-2">
+<button class="flex-1 py-4 rounded-xl border border-white/5 bg-white/5 hover:bg-secondary-container/20 hover:border-secondary-container/40 transition-all active:scale-95">
+<div class="text-[10px] font-black tracking-widest uppercase text-secondary">Clean</div>
+</button>
+<button class="flex-1 py-4 rounded-xl border border-white/5 bg-white/5 hover:bg-tertiary-container/20 hover:border-tertiary-container/40 transition-all active:scale-95">
+<div class="text-[10px] font-black tracking-widest uppercase text-tertiary">Breaking</div>
+</button>
+<button class="flex-1 py-4 rounded-xl border border-white/5 bg-white/5 hover:bg-error-container/20 hover:border-error-container/40 transition-all active:scale-95">
+<div class="text-[10px] font-black tracking-widest uppercase text-error">Failed</div>
+</button>
+</div>
+</section>
+<!-- RPE Slider -->
+<section class="space-y-4 glass-panel p-6 rounded-lg">
+<div class="flex justify-between items-center">
+<h3 class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#DEE2ED]/40">Intensität (RPE)</h3>
+<span class="text-xl font-black italic text-primary-container">8.5</span>
+</div>
+<div class="relative pt-2 pb-6">
+<input class="w-full h-1 bg-white/10 rounded-lg appearance-none cursor-pointer accent-primary-container" max="10" min="1" step="0.5" type="range" value="8.5"/>
+<div class="absolute left-0 bottom-0 text-[8px] font-bold text-white/20">LOW</div>
+<div class="absolute right-0 bottom-0 text-[8px] font-bold text-white/20">MAX</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-8 pb-6 pt-2 bg-[#0F141B]/80 backdrop-blur-xl border-t border-white/5 shadow-[0_-10px_40px_rgba(0,0,0,0.8)] rounded-t-[2rem]">
+<div class="flex flex-col items-center justify-center bg-gradient-to-br from-[#FF7300] to-[#FF8C33] text-white rounded-full p-3 shadow-[0_0_20px_rgba(255,115,0,0.4)] transition-all hover:text-[#FF7300] Active: translate-y-[-2px] duration-200">
+<span class="material-symbols-outlined" data-icon="bolt" data-weight="fill" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-extrabold tracking-widest mt-1">TORQUE</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#DEE2ED]/40 p-3 hover:text-[#FF7300] transition-all">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-extrabold tracking-widest mt-1">ATLAS</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#DEE2ED]/40 p-3 hover:text-[#FF7300] transition-all">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] font-extrabold tracking-widest mt-1">VISION</span>
+</div>
+</nav>
+</body></html>

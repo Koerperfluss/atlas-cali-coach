@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<XMI xmi.version="2.1" xmlns:UML="http://schema.omg.org/spec/UML/2.1">
+  <XMI.header>
+    <XMI.documentation>
+      <XMI.owner>Atlas App Projekt</XMI.owner>
+      <XMI.exporter>Claude Code</XMI.exporter>
+    </XMI.documentation>
+  </XMI.header>
+  <XMI.content>
+    <UML:Model name="Atlas Use Case Model" xmi.id="UCM_001">
+      <UML:Namespace.ownedElement>
+
+        <!-- Akteure -->
+        <UML:Actor xmi.id="ACT_01" name="Athlet" visibility="public"/>
+        <UML:Actor xmi.id="ACT_02" name="Trainer" visibility="public"/>
+        <UML:Actor xmi.id="ACT_03" name="Atlas KI" visibility="public"/>
+        <UML:Actor xmi.id="ACT_04" name="Medien-API" visibility="public"/>
+
+        <!-- Package: Tab 1 - Atlas KI Coach -->
+        <UML:Package xmi.id="PKG_01" name="Tab 1 - Atlas KI Coach">
+          <UML:Namespace.ownedElement>
+            <UML:UseCase xmi.id="UC_101" name="Training planen"/>
+            <UML:UseCase xmi.id="UC_102" name="Trainingsplan adaptieren"/>
+            <UML:UseCase xmi.id="UC_103" name="Video zur Formanalyse hochladen"/>
+            <UML:UseCase xmi.id="UC_104" name="Biomechanik-Feedback erhalten"/>
+            <UML:UseCase xmi.id="UC_105" name="Achsensymmetrie pruefen"/>
+            <UML:UseCase xmi.id="UC_106" name="Coaching-Frage stellen"/>
+            <UML:UseCase xmi.id="UC_107" name="Progressions-Empfehlung erhalten"/>
+            <UML:UseCase xmi.id="UC_108" name="RPE-basierte Belastung anpassen"/>
+            <UML:UseCase xmi.id="UC_109" name="Deload-Empfehlung erhalten"/>
+          </UML:Namespace.ownedElement>
+        </UML:Package>
+
+        <!-- Package: Tab 2 - Uebungsdatenbank -->
+        <UML:Package xmi.id="PKG_02" name="Tab 2 - Uebungsdatenbank">
+          <UML:Namespace.ownedElement>
+            <UML:UseCase xmi.id="UC_201" name="YouTube-Link einfuegen"/>
+            <UML:UseCase xmi.id="UC_202" name="Instagram-Link einfuegen"/>
+            <UML:UseCase xmi.id="UC_203" name="Eigenes Video hochladen"/>
+            <UML:UseCase xmi.id="UC_204" name="Auto-Thumbnail generieren"/>
+            <UML:UseCase xmi.id="UC_205" name="Auto-Beschreibung generieren"/>
+            <UML:UseCase xmi.id="UC_206" name="Uebung kategorisieren"/>
+            <UML:UseCase xmi.id="UC_207" name="Uebung in Plan einfuegen"/>
+            <UML:UseCase xmi.id="UC_208" name="Progression/Regression verknuepfen"/>
+            <UML:UseCase xmi.id="UC_209" name="Uebung suchen und filtern"/>
+          </UML:Namespace.ownedElement>
+        </UML:Package>
+
+        <!-- Package: Tab 3 - Wissensarchiv -->
+        <UML:Package xmi.id="PKG_03" name="Tab 3 - Wissensarchiv">
+          <UML:Namespace.ownedElement>
+            <UML:UseCase xmi.id="UC_301" name="Trainingsplan archivieren"/>
+            <UML:UseCase xmi.id="UC_302" name="Studie hinzufuegen"/>
+            <UML:UseCase xmi.id="UC_303" name="Notiz erstellen"/>
+            <UML:UseCase xmi.id="UC_304" name="Volltext-Suche durchfuehren"/>
+            <UML:UseCase xmi.id="UC_305" name="Inhalte taggen"/>
+            <UML:UseCase xmi.id="UC_306" name="KI-Kontext aus Archiv laden"/>
+          </UML:Namespace.ownedElement>
+        </UML:Package>
+
+        <!-- Package: Logbuch -->
+        <UML:Package xmi.id="PKG_04" name="Logbuch">
+          <UML:Namespace.ownedElement>
+            <UML:UseCase xmi.id="UC_401" name="Training-Session starten"/>
+            <UML:UseCase xmi.id="UC_402" name="Set loggen (Reps/Haltezeit/RPE)"/>
+            <UML:UseCase xmi.id="UC_403" name="Session-Zusammenfassung anzeigen"/>
+            <UML:UseCase xmi.id="UC_404" name="Historischen Vergleich anzeigen"/>
+            <UML:UseCase xmi.id="UC_405" name="Progressive Overload tracken"/>
+          </UML:Namespace.ownedElement>
+        </UML:Package>
+
+        <!-- Assoziationen Athlet -->
+        <UML:Association xmi.id="A_01">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="ACT_01"/>
+            <UML:AssociationEnd type="UC_101"/>
+          </UML:Association.connection>
+        </UML:Association>
+        <UML:Association xmi.id="A_02">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="ACT_01"/>
+            <UML:AssociationEnd type="UC_103"/>
+          </UML:Association.connection>
+        </UML:Association>
+        <UML:Association xmi.id="A_03">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="ACT_01"/>
+            <UML:AssociationEnd type="UC_106"/>
+          </UML:Association.connection>
+        </UML:Association>
+        <UML:Association xmi.id="A_04">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="ACT_01"/>
+            <UML:AssociationEnd type="UC_201"/>
+          </UML:Association.connection>
+        </UML:Association>
+        <UML:Association xmi.id="A_05">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="ACT_01"/>
+            <UML:AssociationEnd type="UC_401"/>
+          </UML:Association.connection>
+        </UML:Association>
+        <UML:Association xmi.id="A_06">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="ACT_01"/>
+            <UML:AssociationEnd type="UC_402"/>
+          </UML:Association.connection>
+        </UML:Association>
+
+        <!-- Assoziationen Trainer -->
+        <UML:Association xmi.id="A_10">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="ACT_02"/>
+            <UML:AssociationEnd type="UC_101"/>
+          </UML:Association.connection>
+        </UML:Association>
+        <UML:Association xmi.id="A_11">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="ACT_02"/>
+            <UML:AssociationEnd type="UC_102"/>
+          </UML:Association.connection>
+        </UML:Association>
+        <UML:Association xmi.id="A_12">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="ACT_02"/>
+            <UML:AssociationEnd type="UC_301"/>
+          </UML:Association.connection>
+        </UML:Association>
+
+        <!-- Assoziationen Atlas KI -->
+        <UML:Association xmi.id="A_20">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="ACT_03"/>
+            <UML:AssociationEnd type="UC_104"/>
+          </UML:Association.connection>
+        </UML:Association>
+        <UML:Association xmi.id="A_21">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="ACT_03"/>
+            <UML:AssociationEnd type="UC_105"/>
+          </UML:Association.connection>
+        </UML:Association>
+        <UML:Association xmi.id="A_22">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="ACT_03"/>
+            <UML:AssociationEnd type="UC_205"/>
+          </UML:Association.connection>
+        </UML:Association>
+        <UML:Association xmi.id="A_23">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="ACT_03"/>
+            <UML:AssociationEnd type="UC_306"/>
+          </UML:Association.connection>
+        </UML:Association>
+        <UML:Association xmi.id="A_24">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="ACT_03"/>
+            <UML:AssociationEnd type="UC_107"/>
+          </UML:Association.connection>
+        </UML:Association>
+
+        <!-- Assoziationen Medien-API -->
+        <UML:Association xmi.id="A_30">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="ACT_04"/>
+            <UML:AssociationEnd type="UC_204"/>
+          </UML:Association.connection>
+        </UML:Association>
+
+      </UML:Namespace.ownedElement>
+    </UML:Model>
+  </XMI.content>
+</XMI>

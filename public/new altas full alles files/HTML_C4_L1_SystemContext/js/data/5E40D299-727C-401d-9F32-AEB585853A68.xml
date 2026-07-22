@@ -1,0 +1,9 @@
+tocTab[tocTab.length] = new Array("0.1:1", "", "20 externe Ordner mit Studien_PDFs", "EARoot/EA1/EA4.html", "10.png", "E9", "0", "", "Component0","{945AE486-2994-46e8-83CE-D8BB7FFD01D1}");
+tocTab[tocTab.length] = new Array("0.1:2", "", "Admin (Knowledge-Maintainer)", "EARoot/EA1/EA5.html", "6.png", "E5", "0", "", "Actor0","{54D26720-6C1D-4df5-8232-7740F60B791C}");
+tocTab[tocTab.length] = new Array("0.1:3", "", "Anthropic Claude API", "EARoot/EA1/EA6.html", "10.png", "E7", "0", "", "Component0","{677C22EF-5617-4542-8973-2458078EC36A}");
+tocTab[tocTab.length] = new Array("0.1:4", "", "Athlet (Calisthenics-User)", "EARoot/EA1/EA7.html", "6.png", "E3", "0", "", "Actor0","{A2D7A944-DF0F-44c2-93E6-238B1D9086A4}");
+tocTab[tocTab.length] = new Array("0.1:5", "", "ATLAS Cali Coach V2 (PWA)", "EARoot/EA1/EA8.html", "10.png", "E6", "0", "", "Component0","{C34AAE59-B763-4987-965A-6C61776BC0E4}");
+tocTab[tocTab.length] = new Array("0.1:6", "", "FCM_APNS Push Notifications", "EARoot/EA1/EA9.html", "10.png", "E11", "0", "", "Component0","{14381040-DF30-427f-B39C-688B15FC34E0}");
+tocTab[tocTab.length] = new Array("0.1:7", "", "OpenAI Embeddings API", "EARoot/EA1/EA10.html", "10.png", "E8", "0", "", "Component0","{42568181-DA44-47e2-949A-9753F58952B8}");
+tocTab[tocTab.length] = new Array("0.1:8", "", "Trainer (Coach)", "EARoot/EA1/EA11.html", "6.png", "E4", "0", "", "Actor0","{80A4E820-834F-40b1-B0DD-5C2D4B166F4F}");
+tocTab[tocTab.length] = new Array("0.1:9", "", "YouTube_Instagram (oEmbed)", "EARoot/EA1/EA12.html", "10.png", "E10", "0", "", "Component0","{E833633B-B4B5-49f8-89A0-CD56B8AE3A82}");

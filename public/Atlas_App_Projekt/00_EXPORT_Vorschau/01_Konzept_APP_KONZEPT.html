@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATLAS — Calisthenics AI Coach &amp; Logbuch</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    max-width: 1000px; margin: 40px auto; padding: 0 24px;
+    background: #f8f9fa; color: #1a1a2e; line-height: 1.7;
+  }
+  h1 { font-size: 2em; color: #0f3460; border-bottom: 3px solid #e94560; padding-bottom: 12px; margin: 24px 0 16px; }
+  h2 { font-size: 1.5em; color: #16213e; margin: 20px 0 12px; }
+  h3 { font-size: 1.2em; color: #0f3460; margin: 16px 0 8px; }
+  p { margin: 8px 0; }
+  ul, ol { padding-left: 24px; margin: 8px 0; }
+  li { margin: 4px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+  th, td { border: 1px solid #ddd; padding: 10px 14px; text-align: left; }
+  th { background: #0f3460; color: white; font-weight: 600; }
+  tr:nth-child(even) { background: #f0f0f5; }
+  code { font-family: 'JetBrains Mono', monospace; background: #e8e8ee; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #1a1a2e; color: #e0e0e0; padding: 20px; border-radius: 8px; overflow-x: auto; margin: 16px 0; font-family: 'JetBrains Mono', monospace; font-size: 0.85em; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; }
+  .badge { display: inline-block; background: #e94560; color: white; padding: 2px 10px; border-radius: 12px; font-size: 0.8em; margin: 2px; }
+  .header-bar { background: linear-gradient(135deg, #0f3460 0%, #16213e 100%); color: white; padding: 24px; border-radius: 12px; margin-bottom: 24px; }
+  .header-bar h1 { color: white; border-bottom: 2px solid #e94560; }
+  .header-bar p { color: #b0b0cc; }
+  hr { border: none; border-top: 2px solid #ddd; margin: 24px 0; }
+  .sql-keyword { color: #569cd6; font-weight: bold; }
+  .sql-comment { color: #6a9955; font-style: italic; }
+  .sql-string { color: #ce9178; }
+  .sql-type { color: #4ec9b0; }
+  @media print {
+    body { max-width: 100%; margin: 0; padding: 16px; background: white; }
+    .header-bar { break-after: avoid; }
+    pre { white-space: pre-wrap; word-break: break-all; }
+  }
+</style>
+</head>
+<body>
+<div class="header-bar"><h1>ATLAS — Calisthenics AI Coach &amp; Logbuch</h1><p>Quelle: 01_Konzept\APP_KONZEPT.md | Atlas App Projekt</p></div>
+<h1>ATLAS — Calisthenics AI Coach &amp; Logbuch</h1>
+<br>
+<h2>Vision</h2>
+<p>Atlas ist eine intelligente Calisthenics-Trainings-App, die als persoenlicher KI-Coach, Logbuch und Wissensdatenbank fungiert. Die App kombiniert KI-gestuetzte Biomechanik-Analyse mit einer innovativen Uebungsdatenbank und einem umfassenden Wissensarchiv.</p>
+<br>
+<hr>
+<br>
+<h2>3-Tab-Architektur</h2>
+<br>
+<h3>Tab 1: ATLAS KI-Assistent (Coach &amp; Vision Agent)</h3>
+<ul>
+<li><strong>KI-Coach</strong>: Versteht Biomechanik, Trainingswissenschaften, Physik, Coaching-Methodik</li>
+<li><strong>Vision Agent</strong>: Analysiert Video/Bild fuer Form-Check, Achsensymmetrie, Bewegungsqualitaet</li>
+<li><strong>Trainingsplanung</strong>: Erstellt, adaptiert und optimiert individuelle Trainingsplaene</li>
+<li><strong>Videoanalyse</strong>: Frame-by-Frame Biomechanik-Analyse (Gelenkwinkel, Kraftvektoren, Symmetrie)</li>
+<li><strong>Chat-Interface</strong>: Natuerliche Sprache fuer Coaching-Fragen, Technik-Tipps, Progressions-Empfehlungen</li>
+</ul>
+<br>
+<h4>KI-Faehigkeiten</h4>
+<table>
+<tr><th>Bereich</th><th>Funktion</th></tr>
+<tr><td>Biomechanik</td><td>Gelenkwinkel-Messung, Bewegungsachsen-Analyse, Symmetrie-Check</td></tr>
+<tr><td>Coaching</td><td>RPE-basierte Belastungssteuerung, Deload-Empfehlungen, Periodisierung</td></tr>
+<tr><td>Trainingswissenschaft</td><td>Progressive Overload, Volumen-Management, Erholungs-Analyse</td></tr>
+<tr><td>Physik</td><td>Hebelarm-Analyse, Schwerpunkt-Berechnung, Kraftlinien-Visualisierung</td></tr>
+<tr><td>Ernaehrung</td><td>Makro-Empfehlungen basierend auf Trainingsphase und Ziel</td></tr>
+</table>
+<br>
+<h3>Tab 2: Uebungsdatenbank (Gymnify-Style)</h3>
+<ul>
+<li><strong>Medien-Import</strong>: YouTube-Link, Instagram-Link, eigene Videos einfuegen</li>
+<li><strong>Auto-Thumbnail</strong>: Automatische Vorschaubilder aus verlinkten Videos</li>
+<li><strong>Auto-Beschreibung</strong>: KI generiert Uebungsbeschreibung aus Video (Muskelgruppen, Schwierigkeit, Cues)</li>
+<li><strong>Kategorisierung</strong>: Push/Pull/Legs/Core, Schwierigkeitsgrad, Equipment, Progressionsstufe</li>
+<li><strong>Plan-Integration</strong>: Uebungen aus DB direkt in Trainingsplaene ziehen (Drag & Drop)</li>
+</ul>
+<br>
+<h4>Uebungs-Datenstruktur</h4>
+<ul>
+<li>Name, Kategorie (Push/Pull/Legs/Core/Skill)</li>
+<li>Primaere + Sekundaere Muskelgruppen</li>
+<li>Schwierigkeitsgrad (1-10 Calisthenics-Skala)</li>
+<li>Video-URL (YouTube/Instagram/lokal)</li>
+<li>Thumbnail (auto-generiert)</li>
+<li>Beschreibung (auto/manuell)</li>
+<li>Cues / Coaching-Punkte</li>
+<li>Progressionen (leichter → schwerer)</li>
+<li>Regressionen (einfachere Varianten)</li>
+</ul>
+<br>
+<h3>Tab 3: Wissensarchiv &amp; Datenbank</h3>
+<ul>
+<li><strong>Trainingsplaene</strong>: Alle bisherigen Plaene archiviert und durchsuchbar</li>
+<li><strong>Studien</strong>: Wissenschaftliche Paper, Zusammenfassungen, Erkenntnisse</li>
+<li><strong>Notizen</strong>: Eigene Coaching-Notizen, Erfahrungswerte, Klienten-Feedback</li>
+<li><strong>KI-Kontext</strong>: Archiv dient als Wissensbasis fuer den Atlas-KI-Assistenten (RAG)</li>
+<li><strong>Tagging</strong>: Alles mit Tags versehen (Muskelgruppe, Phase, Autor, Datum)</li>
+<li><strong>Volltextsuche</strong>: Ueber alle archivierten Inhalte</li>
+</ul>
+<br>
+<hr>
+<br>
+<h2>Kernfeatures</h2>
+<br>
+<h3>1. Logbuch (Training Log)</h3>
+<ul>
+<li>Set-by-Set Erfassung: Uebung, Reps, Haltezeit, RPE, Notizen</li>
+<li>Calisthenics-spezifisch: Haltezeiten (Planche, Front Lever), Skill-Progressionen</li>
+<li>Session-Zusammenfassung mit Volumen, Intensitaet, Dauer</li>
+<li>Historischer Vergleich (letztes Training, Woche, Monat)</li>
+</ul>
+<br>
+<h3>2. Progressive Overload Tracker</h3>
+<ul>
+<li>Automatische Erkennung: Stagnation, Fortschritt, Uebertraining</li>
+<li>Empfehlungen: naechste Progression, Deload-Woche, Volumen-Anpassung</li>
+<li>Visualisierung: Kraft-/Skill-Kurven ueber Zeit</li>
+</ul>
+<br>
+<h3>3. Form-Check (Vision AI)</h3>
+<ul>
+<li>Video hochladen → KI analysiert Bewegungsqualitaet</li>
+<li>Gelenkwinkel-Overlay auf Video</li>
+<li>Symmetrie-Score (links vs. rechts)</li>
+<li>Verbesserungsvorschlaege mit Referenz-Overlay</li>
+</ul>
+<br>
+<h3>4. Plan-Builder</h3>
+<ul>
+<li>Drag & Drop aus Uebungsdatenbank</li>
+<li>Wochen-/Mesozyklus-Struktur</li>
+<li>Auto-Balancing: Push/Pull-Ratio, Volumen-Verteilung</li>
+<li>Export als PDF/Share</li>
+</ul>
+<br>
+<hr>
+<br>
+<h2>Zielgruppe</h2>
+<ul>
+<li>Calisthenics-Athleten (Anfaenger bis Fortgeschritten)</li>
+<li>Personal Trainer mit Calisthenics-Fokus</li>
+<li>Selbststaendige Trainierende die Form-Feedback wollen</li>
+</ul>
+<br>
+<h2>Tech-Stack (Vorschlag)</h2>
+<ul>
+<li><strong>Frontend</strong>: React Native (iOS + Android) oder Flutter</li>
+<li><strong>Backend</strong>: Node.js / Python FastAPI</li>
+<li><strong>KI</strong>: Claude API (Coaching) + OpenAI Vision / MediaPipe (Pose Estimation)</li>
+<li><strong>DB</strong>: PostgreSQL + Supabase (Auth, Storage, Realtime)</li>
+<li><strong>Medien</strong>: Cloudflare R2 / S3 fuer Video-Thumbnails</li>
+<li><strong>Search</strong>: Meilisearch oder Typesense (Volltext ueber Archiv)</li>
+</ul>
+<br>
+</body></html>

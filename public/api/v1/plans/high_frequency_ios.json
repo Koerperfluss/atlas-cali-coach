@@ -1,0 +1,71 @@
+{
+  "id": "high_frequency_skills_90kg",
+  "name": "High-Frequency Skills (>90kg Athlet)",
+  "athleteProfile": {
+    "minWeightKg": 90
+  },
+  "blocks": [
+    {
+      "id": "warmup_activation",
+      "name": "Warm-up & Aktivierung",
+      "frequency": "daily",
+      "exercises": [
+        { "exerciseId": "wrist-prep", "sets": 1, "duration": "5-8m", "rest": 0, "rpe": "5", "note": "Seilspringen + Handgelenk-Zirkel." },
+        { "exerciseId": "t-spine-cat-cow", "sets": 2, "reps": "15", "rest": 30, "rpe": "5", "note": "QL-Release; Vorbereitung Scapula-Range." },
+        { "exerciseId": "ppt-hollow-body", "sets": 3, "duration": "20s", "rest": 45, "rpe": "6", "note": "Core-Lock: LWS aktiv in Boden pressen." },
+        { "exerciseId": "scap-shrugs", "sets": 2, "reps": "10", "rest": 45, "rpe": "6", "note": "Depression (FL) & Protraktion (PL)." }
+      ]
+    },
+    {
+      "id": "skill_strength",
+      "name": "Skill- & Kraft-Mainframes",
+      "frequency": "daily",
+      "exercises": [
+        { "exerciseId": "straddle-pl-cluster", "sets": 3, "duration": "2s+15s+2s", "rest": 180, "rpe": "8", "note": "15s auto-timer Pause sichert ATP für Typ-IIx." },
+        { "exerciseId": "half-lay-fl-power", "sets": 3, "duration": "3-5s", "rest": 180, "rpe": "8", "note": "Lat-Engagement; RPE 8 einhalten." },
+        { "exerciseId": "5-5-5-negatives", "sets": 2, "reps": "1", "rest": 150, "rpe": "8", "note": "5s ab/ mid / bottom (Band). HFM Modulator: Knie 5cm beugen falls LWS-Schmerz >3/10" },
+        { "exerciseId": "weighted-dips", "sets": 2, "reps": "5/12", "rest": 180, "rpe": "8-9", "note": "+62kg. Fokus auf Lockout-Power." },
+        { "exerciseId": "weighted-pullups", "sets": 2, "reps": "5/12", "rest": 180, "rpe": "8-9", "note": "+55kg. EMT für distale Bizepssehne." }
+      ]
+    },
+    {
+      "id": "gtg_psoas",
+      "name": "GtG & Psoas-Rehab",
+      "frequency": "daily_4_to_6x",
+      "exercises": [
+        { "exerciseId": "slow-dead-bug", "sets": 4, "reps": "10", "rest": 0, "rpe": "4", "note": "TVA-Bahnung; Rippenbogen tief." },
+        { "exerciseId": "glute-bridge-gtg", "sets": 4, "reps": "15", "rest": 0, "rpe": "4", "note": "Reziproke Hemmung des hypertonen Psoas." },
+        { "exerciseId": "sofa-stretch", "sets": 1, "duration": "60s", "rest": 0, "rpe": "4", "note": "Nach Skills: Statisches Release der Hüftbeuger." }
+      ]
+    }
+  ],
+  "iosAppLogic": {
+    "clusterTimer": {
+      "active": true,
+      "durationSeconds": 15,
+      "targetExerciseIds": ["straddle-pl-cluster"]
+    },
+    "leverageModifier": {
+      "triggerCondition": "LWS_PAIN_GT_3",
+      "action": "BEND_KNEES_5CM",
+      "targetExerciseIds": ["5-5-5-negatives"]
+    },
+    "mTorAmpkSplit": {
+      "minGapHours": 6,
+      "schedule": {
+        "morning": "CARDIO",
+        "evening": "SKILL"
+      }
+    },
+    "killSwitch": {
+      "preSetCheckRequired": true,
+      "checkMessage": "Schmerz-Check",
+      "triggerSubject": "PSOAS_TRIGGER",
+      "fallbackAction": "SWITCH_TO_ECCENTRIC_HIP_FIT"
+    },
+    "progression": {
+      "condition": "CLUSTER_RPE_LT_7",
+      "action": "REDUCE_BAND_RESISTANCE"
+    }
+  }
+}

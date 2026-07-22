@@ -1,0 +1,54 @@
+{
+  "id": "evidence-based-12set",
+  "name": "Evidenzbasierter 12-Set Plan (>90kg)",
+  "description": "Triple-Track Protokoll: 2-Set-Methode, 5/5/5 Negatives, Psoas/Posterior Konter-Tage.",
+  "days": [
+    {
+      "id": "eb-day-1-skill",
+      "name": "Tag 1: Skill-Tag (Planche + FL)",
+      "focus": "12 Sets: 4 Skill, 4 Compound, 4 Ausgleich",
+      "exercises": [
+        { "exerciseId": "scapula-pullups", "sets": 2, "reps": "8", "rest": 60, "rpe": "5", "note": "Aktivierung: Lat-Engram" },
+        { "exerciseId": "scap-shrugs", "sets": 2, "reps": "10", "rest": 60, "rpe": "5", "note": "Aktivierung: Scapula-Protraktion" },
+        { "exerciseId": "planche-strength", "sets": 1, "duration": "4-6s", "rest": 180, "rpe": "9", "note": "Hold-Set 1 (unassisted): Adv Open Tuck Max-Hold. Saubere Linie." },
+        { "exerciseId": "5-5-5-negatives", "sets": 1, "duration": "15s", "rest": 180, "rpe": "9", "note": "Hold-Set 2: 90° oder Low Straddle mit Mittel-Band. Inverted-Entry." },
+        { "exerciseId": "fl-strength", "sets": 1, "duration": "4-6s", "rest": 180, "rpe": "9", "note": "Hold-Set 1 (unassisted): Half Lay Max-Hold." },
+        { "exerciseId": "5-5-5-negatives", "sets": 1, "duration": "15s", "rest": 180, "rpe": "9", "note": "Hold-Set 2: Straddle Half Lay mit Mittel-Leicht-Band. Inverted-Entry." },
+        { "exerciseId": "weighted-dips", "sets": 2, "reps": "5-8", "rest": 180, "rpe": "9", "note": "Compound: RIR 1" },
+        { "exerciseId": "weighted-pullups", "sets": 2, "reps": "5-8", "rest": 180, "rpe": "9", "note": "Compound: RIR 1" },
+        { "exerciseId": "pseudo-planche-pushups", "sets": 2, "reps": "10", "rest": 120, "rpe": "10", "note": "Ausgleich: Set 2 bis Failure." },
+        { "exerciseId": "tuck-fl-rows", "sets": 2, "reps": "10", "rest": 120, "rpe": "10", "note": "Ausgleich: Set 2 bis Failure." }
+      ]
+    },
+    {
+      "id": "eb-day-2-counter1",
+      "name": "Tag 2: Konter-Tag #1 (Mi)",
+      "focus": "Anti-Psoas, Mobilität, Glute-Aktivierung",
+      "exercises": [
+        { "exerciseId": "foam-rolling", "sets": 1, "duration": "6m", "rest": 0, "rpe": "4", "note": "Hamstrings + Glutes + QL" },
+        { "exerciseId": "sofa-stretch", "sets": 2, "duration": "2m", "rest": 0, "rpe": "4", "note": "Psoas passiv öffnen" },
+        { "exerciseId": "glute-bridge-gtg", "sets": 2, "reps": "15", "rest": 60, "rpe": "5", "note": "Langsam, 3s Hold oben. Glute > Psoas-Reziprokhemmung" },
+        { "exerciseId": "banded-clamshells", "sets": 2, "reps": "12", "rest": 60, "rpe": "5", "note": "Glute medius" },
+        { "exerciseId": "90-90-hip-switches", "sets": 2, "reps": "8", "rest": 60, "rpe": "4", "note": "Innen-/Außenrotation der Hüfte" },
+        { "exerciseId": "dead-bug-slow", "sets": 3, "reps": "8", "rest": 60, "rpe": "5", "note": "Slow, Short Lever. TVA ohne Psoas-Zug" },
+        { "exerciseId": "pallof-press-band", "sets": 2, "reps": "12", "rest": 60, "rpe": "6", "note": "Anti-Rotation, QL-Schutz" },
+        { "exerciseId": "breathing", "sets": 1, "duration": "5m", "rest": 0, "rpe": "0", "note": "Zwerchfell-Atmung 90/90. Parasympathikus-Switch" }
+      ]
+    },
+    {
+      "id": "eb-day-3-counter2",
+      "name": "Tag 3: Konter-Tag #2 (Sa)",
+      "focus": "Kraftaufbau Posterior & Symmetrie",
+      "exercises": [
+        { "exerciseId": "hip-thrust", "sets": 2, "reps": "6-8", "rest": 120, "rpe": "9", "note": "RIR 1. Rippen tief, nur aus Glute heben." },
+        { "exerciseId": "rdl-heavy", "sets": 2, "reps": "6-8", "rest": 120, "rpe": "9", "note": "RIR 1. Lange Hamstring." },
+        { "exerciseId": "bulgarian-split-squats", "sets": 2, "reps": "8-10", "rest": 90, "rpe": "9", "note": "RIR 1. Unilateral." },
+        { "exerciseId": "reverse-lunge-3s-neg", "sets": 2, "reps": "8", "rest": 90, "rpe": "8", "note": "RIR 2. Glute-fokussiert." },
+        { "exerciseId": "nordic-curl-neg", "sets": 2, "reps": "5", "rest": 120, "rpe": "9", "note": "Negative, 3-5s Lowering. Hüfte gestreckt lassen!" },
+        { "exerciseId": "banded-hip-abduction", "sets": 2, "reps": "12", "rest": 60, "rpe": "8", "note": "Stehend. Glute medius." },
+        { "exerciseId": "sofa-stretch", "sets": 2, "duration": "1m", "rest": 0, "rpe": "4", "note": "Quad + Psoas Cooldown" },
+        { "exerciseId": "cat-cow", "sets": 1, "reps": "20", "rest": 0, "rpe": "4", "note": "Langsam - Wirbelsäulen-Mobilisation" }
+      ]
+    }
+  ]
+}

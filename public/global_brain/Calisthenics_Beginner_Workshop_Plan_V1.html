@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Körperfluss // Calisthenics Beginner Workshop (5 Sitzungen)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+        
+        :root {
+            --ink: #000;
+            --ph-color: #1b4332;
+            --bg: #fff;
+            --note: #fffef4;
+            --rule: #000;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        @media print {
+            @page { size: A4; margin: 0; }
+            body { background: #fff; }
+            .page { margin: 0; border: none; box-shadow: none; }
+        }
+
+        body {
+            font-family: 'IBM Plex Sans', sans-serif;
+            color: var(--ink);
+            line-height: 1.1;
+            background: #f0f0f0;
+            width: 210mm;
+            margin: 0 auto;
+        }
+
+        .page {
+            width: 210mm;
+            height: 297mm;
+            padding: 10mm 12mm;
+            background: #fff;
+            position: relative;
+            overflow: hidden;
+            page-break-after: always;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        header {
+            border-bottom: 3px solid var(--ink);
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        h1 { font-size: 16pt; font-weight: 600; text-transform: uppercase; letter-spacing: -0.5px; }
+        .meta-top { font-family: 'IBM Plex Mono', monospace; font-size: 7pt; text-align: right; }
+
+        .strip {
+            background: var(--ink);
+            color: #fff;
+            font-size: 8pt;
+            padding: 5px 10px;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .phase-header {
+            background: var(--ph-color);
+            color: #fff;
+            font-weight: 600;
+            font-size: 11pt;
+            padding: 5px 12px;
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .task-card {
+            border: 1.5px solid var(--ph-color);
+            margin-top: -1.5px;
+            display: grid;
+            grid-template-columns: 50px 1fr;
+            background: #fff;
+        }
+
+        .task-id-zone {
+            background: var(--ph-color);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'IBM Plex Mono', monospace;
+            font-weight: 600;
+            font-size: 14pt;
+        }
+
+        .task-data { padding: 8px 12px; }
+
+        .task-title { font-weight: 600; font-size: 11pt; border-bottom: 1px solid #eee; padding-bottom: 3px; margin-bottom: 6px; display: block; }
+
+        .instruction-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .instr-block { display: flex; flex-direction: column; gap: 3px; }
+        .instr-label { font-family: 'IBM Plex Mono', monospace; font-size: 6pt; font-weight: 600; color: #888; text-transform: uppercase; }
+        .instr-content { font-size: 8.5pt; line-height: 1.2; color: #111; }
+        .instr-content b { color: #000; }
+
+        .notes-area {
+            margin-top: 8px;
+            padding: 4px 8px;
+            background: var(--note);
+            border-top: 1px dashed #ccc;
+        }
+        .note-line { height: 18px; border-bottom: 0.5px solid #ccc; width: 100%; }
+
+        .checkbox-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 7pt;
+            color: #666;
+        }
+        .cb { width: 12px; height: 12px; border: 1.5px solid var(--ink); border-radius: 1px; margin-right: 4px; }
+
+        footer {
+            position: absolute; bottom: 8mm; left: 12mm; right: 12mm;
+            border-top: 1px solid #000; padding-top: 4px;
+            display: flex; justify-content: space-between;
+            font-family: 'IBM Plex Mono', monospace; font-size: 6pt;
+        }
+
+        /* PHASE COLORS */
+        .s1 { --ph-color: #1b4332; } /* Green */
+        .s2 { --ph-color: #1e3a5f; } /* Blue */
+        .s3 { --ph-color: #5c3317; } /* Brown */
+        .s4 { --ph-color: #3d1d5c; } /* Purple */
+        .s5 { --ph-color: #8b0000; } /* Dark Red */
+
+    </style>
+</head>
+<body>
+
+<!-- PAGE 1: SITZUNG 1 & 2 -->
+<div class="page">
+    <header>
+        <h1>Calisthenics Grundlagen Workshop</h1>
+        <div class="meta-top">VERSION 1.0 // SITZUNGEN 1-5<br>SINGLE SOURCE OF TRUTH // 18.05.2026</div>
+    </header>
+
+    <div class="strip">KERNPRINZIP: Steuerung vor Kraft. Qualität vor Quantität. Neuro-Aktivierung vor Intensität.</div>
+
+    <!-- SITZUNG 1 -->
+    <div class="phase-header s1"><span>SITZUNG 1: DER MOTOR & DIE SICHERUNG</span><span>BASICS</span></div>
+    
+    <div class="task-card s1">
+        <div class="task-id-zone">01</div>
+        <div class="task-data">
+            <span class="task-title">Theorie: Scapula-Motor & Hollow Body</span>
+            <div class="instruction-grid">
+                <div class="instr-block">
+                    <span class="instr-label">Was ist zu tun?</span>
+                    <span class="instr-content">Erklärung der 4 Quadranten (Protraktion, Retraktion, Depression, Elevation). Einführung "Kleine Kahn" (Hollow Body).</span>
+                </div>
+                <div class="instr-block">
+                    <span class="instr-label">Warum & Wie?</span>
+                    <span class="instr-content">Haftungsschutz durch Core-Spannung. Scapula-Depression schützt den Nacken vor der "Migräne-Kaskade".</span>
+                </div>
+            </div>
+            <div class="checkbox-row"><div style="display:flex;align-items:center"><div class="cb"></div> Verstanden</div></div>
+            <div class="notes-area"><div class="note-line"></div></div>
+        </div>
+    </div>
+
+    <div class="task-card s1">
+        <div class="task-id-zone">02</div>
+        <div class="task-data">
+            <span class="task-title">Praxis: Scapular Wecker (Aktivierung)</span>
+            <div class="instruction-grid">
+                <div class="instr-block">
+                    <span class="instr-label">Was ist zu tun?</span>
+                    <span class="instr-content">3 Sätze Scapular Push-ups (Boden/Knie) + 3 Sätze Scapular Pull-ups (aktives Hängen).</span>
+                </div>
+                <div class="instr-block">
+                    <span class="instr-label">Vorgehen</span>
+                    <span class="instr-content">Arme gestreckt lassen! Nur das Schulterblatt bewegt den Körper. Fokus auf den <b>Serratus Anterior</b>.</span>
+                </div>
+            </div>
+            <div class="checkbox-row">
+                <div style="display:flex;align-items:center"><div class="cb"></div> Satz 1</div>
+                <div style="display:flex;align-items:center"><div class="cb"></div> Satz 2</div>
+                <div style="display:flex;align-items:center"><div class="cb"></div> Satz 3</div>
+            </div>
+            <div class="notes-area"><div class="note-line"></div></div>
+        </div>
+    </div>
+
+    <!-- SITZUNG 2 -->
+    <div class="phase-header s2"><span>SITZUNG 2: HORIZONTALE KRAFT</span><span>PUSH & PULL</span></div>
+
+    <div class="task-card s2">
+        <div class="task-id-zone">03</div>
+        <div class="task-data">
+            <span class="task-title">Push: Der perfekte Liegestütz (L0-L1)</span>
+            <div class="instruction-grid">
+                <div class="instr-block">
+                    <span class="instr-label">Was ist zu tun?</span>
+                    <span class="instr-content">Incline Push-ups oder klassisch. Fokus: <b>Ellbogen 45°</b> zum Körper, volle Protraktion am höchsten Punkt.</span>
+                </div>
+                <div class="instr-block">
+                    <span class="instr-label">Technik-Logik</span>
+                    <span class="instr-content">Brust führt die Bewegung. Kein Hohlkreuz! Bauch und Po fest (Hollow Body Integration).</span>
+                </div>
+            </div>
+            <div class="notes-area"><div class="note-line"></div><div class="note-line"></div></div>
+        </div>
+    </div>
+
+    <div class="task-card s2">
+        <div class="task-id-zone">04</div>
+        <div class="task-data">
+            <span class="task-title">Pull: Inverted Row / Bogenrudern</span>
+            <div class="instruction-grid">
+                <div class="instr-block">
+                    <span class="instr-label">Was ist zu tun?</span>
+                    <span class="instr-content">Rudern an Ringen oder Stange. Retraktion zuerst, dann Armbeugung. Brust zur Stange.</span>
+                </div>
+                <div class="instr-block">
+                    <span class="instr-label">Vorgehen</span>
+                    <span class="instr-content">Körper wie ein Brett. Schultern aktiv nach hinten-unten ziehen (Depression + Retraktion).</span>
+                </div>
+            </div>
+            <div class="notes-area"><div class="note-line"></div></div>
+        </div>
+    </div>
+
+    <footer><span>Körperfluss Coaching // Sascha Lagler</span><span>SEITE 1 / 3</span><span>ADHD-Optimiert</span></footer>
+</div>
+
+<!-- PAGE 2: SITZUNG 3 & 4 -->
+<div class="page">
+    <header><h1>Calisthenics Grundlagen Workshop</h1><div class="meta-top">SEITE 2 / 3</div></header>
+
+    <!-- SITZUNG 3 -->
+    <div class="phase-header s3"><span>SITZUNG 3: VERTIKALE KRAFT</span><span>KLIMMZUG & SCHULTERDRUCK</span></div>
+
+    <div class="task-card s3">
+        <div class="task-id-zone">05</div>
+        <div class="task-data">
+            <span class="task-title">Pull: Klimmzug Progression (Negative)</span>
+            <div class="instruction-grid">
+                <div class="instr-block">
+                    <span class="instr-label">Was ist zu tun?</span>
+                    <span class="instr-content">Sprung nach oben, Kinn über Stange. 3-5 Sek. kontrolliert ablassen. Fokus auf Exzentrik.</span>
+                </div>
+                <div class="instr-block">
+                    <span class="instr-label">Technik-Logik</span>
+                    <span class="instr-content">Ellbogen nach vorne-unten führen. Nicht oben "einrollen". Schultern bleiben tief (Depression).</span>
+                </div>
+            </div>
+            <div class="notes-area"><div class="note-line"></div><div class="note-line"></div></div>
+        </div>
+    </div>
+
+    <div class="task-card s3">
+        <div class="task-id-zone">06</div>
+        <div class="task-data">
+            <span class="task-title">Push: Pike Push-ups (Handstand Vorstufe)</span>
+            <div class="instruction-grid">
+                <div class="instr-block">
+                    <span class="instr-label">Was ist zu tun?</span>
+                    <span class="instr-content">V-Position. Kopf führt zum Boden <b>vor</b> die Hände (Dreieck-Bildung). Ellbogen eng am Körper.</span>
+                </div>
+                <div class="instr-block">
+                    <span class="instr-label">Warnung</span>
+                    <span class="instr-content">Keine Ellbogen nach außen! Das verursacht Impingement. Kopf neutral halten.</span>
+                </div>
+            </div>
+            <div class="notes-area"><div class="note-line"></div></div>
+        </div>
+    </div>
+
+    <!-- SITZUNG 4 -->
+    <div class="phase-header s4"><span>SITZUNG 4: UNTERKÖRPER & KETTE</span><span>SQUAT & HINGE</span></div>
+
+    <div class="task-card s4">
+        <div class="task-id-zone">07</div>
+        <div class="task-data">
+            <span class="task-title">Squat: Die Kniebeuge (L0-L2)</span>
+            <div class="instruction-grid">
+                <div class="instr-block">
+                    <span class="instr-label">Was ist zu tun?</span>
+                    <span class="instr-content">Box Squats oder Bodyweight Squats. Volle ROM (Hüftfalte unter Knie). Fersen fest am Boden.</span>
+                </div>
+                <div class="instr-block">
+                    <span class="instr-label">Vorgehen</span>
+                    <span class="instr-content">Hüfte zuerst nach hinten. Knie aktiv nach außen drücken. Druckpunkt: Mittelfuß.</span>
+                </div>
+            </div>
+            <div class="notes-area"><div class="note-line"></div></div>
+        </div>
+    </div>
+
+    <div class="task-card s4">
+        <div class="task-id-zone">08</div>
+        <div class="task-data">
+            <span class="task-title">Hinge: SL-RDL & Nordic Curl Intro</span>
+            <div class="instruction-grid">
+                <div class="instr-block">
+                    <span class="instr-label">Was ist zu tun?</span>
+                    <span class="instr-content">Einbeiniges Kreuzheben (Balance) + assistierte Nordic Hamstring Curls.</span>
+                </div>
+                <div class="instr-block">
+                    <span class="instr-label">Technik-Logik</span>
+                    <span class="instr-content">Stärkung der hinteren Kette schützt das Knie. Fokus auf Dehnung im Beinbeuger.</span>
+                </div>
+            </div>
+            <div class="notes-area"><div class="note-line"></div><div class="note-line"></div></div>
+        </div>
+    </div>
+
+    <footer><span>Körperfluss Coaching // Sascha Lagler</span><span>SEITE 2 / 3</span><span>ADHD-Optimiert</span></footer>
+</div>
+
+<!-- PAGE 3: SITZUNG 5 & TRAININGSLOGIK -->
+<div class="page">
+    <header><h1>Calisthenics Grundlagen Workshop</h1><div class="meta-top">SEITE 3 / 3</div></header>
+
+    <!-- SITZUNG 5 -->
+    <div class="phase-header s5"><span>SITZUNG 5: INTEGRATION & PLANUNG</span><span>PERIODISIERUNG</span></div>
+
+    <div class="task-card s5">
+        <div class="task-id-zone">09</div>
+        <div class="task-data">
+            <span class="task-title">Trainings-Architektur (Theorie)</span>
+            <div class="instruction-grid">
+                <div class="instr-block">
+                    <span class="instr-label">Was ist zu tun?</span>
+                    <span class="instr-content">Verständnis Volumen (12-20 Sätze/Muskel/Woche) und Frequenz (2-3x pro Woche).</span>
+                </div>
+                <div class="instr-block">
+                    <span class="instr-label">Ziel</span>
+                    <span class="instr-content">8-Wochen-Zyklus planen: Akkumulation -> Intensität -> Deload.</span>
+                </div>
+            </div>
+            <div class="notes-area"><div class="note-line"></div><div class="note-line"></div></div>
+        </div>
+    </div>
+
+    <div class="task-card s5">
+        <div class="task-id-zone">10</div>
+        <div class="task-data">
+            <span class="task-title">Abschluss-Zirkel & Level-Matrix</span>
+            <div class="instruction-grid">
+                <div class="instr-block">
+                    <span class="instr-label">Was ist zu tun?</span>
+                    <span class="instr-content">Durchlauf aller 6 Fundamente nach individuellem Level. Evaluierung des Status Quo.</span>
+                </div>
+                <div class="instr-block">
+                    <span class="instr-label">Vorgehen</span>
+                    <span class="instr-content">Jeder wählt sein Ziel-Level (L0-L3) für die nächsten 4 Wochen. Technik-Check durch Trainer.</span>
+                </div>
+            </div>
+            <div class="checkbox-row">
+                <div style="display:flex;align-items:center"><div class="cb"></div> Pull</div>
+                <div style="display:flex;align-items:center"><div class="cb"></div> Push</div>
+                <div style="display:flex;align-items:center"><div class="cb"></div> Core</div>
+                <div style="display:flex;align-items:center"><div class="cb"></div> Beine</div>
+            </div>
+            <div class="notes-area"><div class="note-line"></div></div>
+        </div>
+    </div>
+
+    <!-- LEVEL MATRIX SHORT -->
+    <div style="margin-top:20px; border:1px solid #000; padding:10px;">
+        <h3 style="font-size:10pt; text-transform:uppercase; margin-bottom:5px;">Technik-Checkliste (Standard)</h3>
+        <ul style="font-size:8pt; list-style:none;">
+            <li>☐ <b>Rippen runter:</b> Bauch eingezogen, Becken gekippt.</li>
+            <li>☐ <b>Schultern tief:</b> Scapula-Depression fixiert.</li>
+            <li>☐ <b>Ellbogen eng:</b> Schutz vor Gelenksreizung.</li>
+            <li>☐ <b>Körper-Brett:</b> Keine Knicke in Hüfte oder Nacken.</li>
+        </ul>
+    </div>
+
+    <footer><span>Körperfluss Coaching // Sascha Lagler</span><span>SEITE 3 / 3</span><span>ADHD-Optimiert</span></footer>
+</div>
+
+</body>
+</html>

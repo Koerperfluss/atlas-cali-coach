@@ -1,0 +1,5 @@
+tocTab[tocTab.length] = new Array("0.1.3:1", "", "Kill-Switch akzeptieren", "EARoot/EA1/EA3/EA28.html", "7.png", "E143", "0", "", "UseCase0","{1FA553DD-850D-4abb-83E9-E9ACB784FCE6}");
+tocTab[tocTab.length] = new Array("0.1.3:2", "", "Pause-Timer nutzen", "EARoot/EA1/EA3/EA29.html", "7.png", "E141", "0", "", "UseCase0","{68255E0D-FF61-4ebf-9574-353D0D0FA8FE}");
+tocTab[tocTab.length] = new Array("0.1.3:3", "", "SessionSummary einsehen", "EARoot/EA1/EA3/EA30.html", "7.png", "E142", "0", "", "UseCase0","{A4D0A2E0-2B27-4884-9C8F-C17C66B087E2}");
+tocTab[tocTab.length] = new Array("0.1.3:4", "", "Set loggen mit Pain-Slider", "EARoot/EA1/EA3/EA31.html", "7.png", "E140", "0", "", "UseCase0","{9C427E76-079C-4ce7-A938-59DD1F6B6C75}");
+tocTab[tocTab.length] = new Array("0.1.3:5", "", "Workout starten", "EARoot/EA1/EA3/EA32.html", "7.png", "E139", "0", "", "UseCase0","{911A1DBB-C29E-4a88-A15A-BF494FDD30C0}");

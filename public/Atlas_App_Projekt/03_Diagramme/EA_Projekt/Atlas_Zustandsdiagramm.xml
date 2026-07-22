@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<XMI xmi.version="2.1" xmlns:UML="http://schema.omg.org/spec/UML/2.1">
+  <XMI.header>
+    <XMI.documentation>
+      <XMI.owner>Atlas App Projekt</XMI.owner>
+      <XMI.exporter>Claude Code</XMI.exporter>
+    </XMI.documentation>
+  </XMI.header>
+  <XMI.content>
+    <UML:Model name="Atlas Zustandsdiagramm - Training Session" xmi.id="STATE_MODEL_001">
+      <UML:Namespace.ownedElement>
+
+        <UML:StateMachine xmi.id="SM_SESSION" name="TrainingsSession Lebenszyklus">
+          <UML:StateMachine.top>
+            <UML:CompositeState xmi.id="CS_SESSION" name="SessionStates">
+
+              <!-- Initial -->
+              <UML:Pseudostate xmi.id="PS_INIT" kind="initial"/>
+
+              <!-- States -->
+              <UML:SimpleState xmi.id="ST_IDLE" name="Idle (kein Training)">
+                <UML:State.entry>
+                  <UML:Action xmi.id="ACT_IDLE" name="Dashboard anzeigen, heutigen Plan laden"/>
+                </UML:State.entry>
+              </UML:SimpleState>
+
+              <UML:SimpleState xmi.id="ST_PLAN_SEL" name="Plan gewaehlt">
+                <UML:State.entry>
+                  <UML:Action xmi.id="ACT_PLAN" name="Uebungsliste laden, Timer vorbereiten"/>
+                </UML:State.entry>
+              </UML:SimpleState>
+
+              <UML:SimpleState xmi.id="ST_ACTIVE" name="Training aktiv">
+                <UML:State.entry>
+                  <UML:Action xmi.id="ACT_ACTIVE" name="Session-Timer starten, erste Uebung anzeigen"/>
+                </UML:State.entry>
+              </UML:SimpleState>
+
+              <UML:SimpleState xmi.id="ST_SET" name="Set wird ausgefuehrt">
+                <UML:State.entry>
+                  <UML:Action xmi.id="ACT_SET" name="Set-Counter anzeigen, Reps/Zeit tracken"/>
+                </UML:State.entry>
+              </UML:SimpleState>
+
+              <UML:SimpleState xmi.id="ST_PAUSE" name="Pause zwischen Sets">
+                <UML:State.entry>
+                  <UML:Action xmi.id="ACT_PAUSE" name="Pause-Timer starten, naechstes Set vorbereiten"/>
+                </UML:State.entry>
+              </UML:SimpleState>
+
+              <UML:SimpleState xmi.id="ST_LOG" name="Set loggen">
+                <UML:State.entry>
+                  <UML:Action xmi.id="ACT_LOG" name="Reps/Haltezeit/RPE Eingabefelder anzeigen"/>
+                </UML:State.entry>
+              </UML:SimpleState>
+
+              <UML:SimpleState xmi.id="ST_NEXT_EX" name="Naechste Uebung">
+                <UML:State.entry>
+                  <UML:Action xmi.id="ACT_NEXT" name="Uebungswechsel, neues Video/Beschreibung laden"/>
+                </UML:State.entry>
+              </UML:SimpleState>
+
+              <UML:SimpleState xmi.id="ST_SUMMARY" name="Session-Zusammenfassung">
+                <UML:State.entry>
+                  <UML:Action xmi.id="ACT_SUMMARY" name="Volumen, Dauer, RPE berechnen, KI-Empfehlung holen"/>
+                </UML:State.entry>
+              </UML:SimpleState>
+
+              <!-- Final -->
+              <UML:FinalState xmi.id="FS_DONE" name="Session beendet"/>
+
+              <!-- Transitionen -->
+              <UML:Transition xmi.id="TR_01" source="PS_INIT" target="ST_IDLE"/>
+              <UML:Transition xmi.id="TR_02" source="ST_IDLE" target="ST_PLAN_SEL" name="Plan auswaehlen"/>
+              <UML:Transition xmi.id="TR_03" source="ST_PLAN_SEL" target="ST_ACTIVE" name="Training starten"/>
+              <UML:Transition xmi.id="TR_04" source="ST_ACTIVE" target="ST_SET" name="Set beginnen"/>
+              <UML:Transition xmi.id="TR_05" source="ST_SET" target="ST_LOG" name="Set beendet"/>
+              <UML:Transition xmi.id="TR_06" source="ST_LOG" target="ST_PAUSE" name="Gespeichert + weitere Sets"/>
+              <UML:Transition xmi.id="TR_07" source="ST_PAUSE" target="ST_SET" name="Pause abgelaufen"/>
+              <UML:Transition xmi.id="TR_08" source="ST_LOG" target="ST_NEXT_EX" name="Gespeichert + letzes Set der Uebung"/>
+              <UML:Transition xmi.id="TR_09" source="ST_NEXT_EX" target="ST_SET" name="Weitere Uebungen vorhanden"/>
+              <UML:Transition xmi.id="TR_10" source="ST_NEXT_EX" target="ST_SUMMARY" name="Letzte Uebung fertig"/>
+              <UML:Transition xmi.id="TR_11" source="ST_SUMMARY" target="FS_DONE" name="Zusammenfassung bestaetigt"/>
+
+              <!-- Abbruch jederzeit -->
+              <UML:Transition xmi.id="TR_ABORT" source="ST_ACTIVE" target="ST_SUMMARY" name="Training abbrechen"/>
+              <UML:Transition xmi.id="TR_BACK" source="ST_PLAN_SEL" target="ST_IDLE" name="Zurueck"/>
+
+            </UML:CompositeState>
+          </UML:StateMachine.top>
+        </UML:StateMachine>
+
+      </UML:Namespace.ownedElement>
+    </UML:Model>
+  </XMI.content>
+</XMI>

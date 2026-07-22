@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Claude Code" exporterVersion="1.0" comment="ATLAS Cali Coach V2 - C4 Level 2: Container Diagram (Hub-and-Spoke)"/>
+  <uml:Model xmi:type="uml:Model" name="C4_L2_Container" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_C4L2" name="C4 L2 Container">
+
+      <!-- UI-LAYER Boundary -->
+      <packagedElement xmi:type="uml:Package" xmi:id="B_UI" name="UI-LAYER (Boundary)">
+        <packagedElement xmi:type="uml:Component" xmi:id="C_SHELL" name="ModularShell (React_TS PWA)"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="C_HUB" name="MainHub (4-Tab-Orchestrator)"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="C_TAB_COACH" name="Tab_Coach (AI-Cues Micro-FE)"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="C_TAB_LOG" name="Tab_Logbook (State-Input Micro-FE)"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="C_TAB_DB" name="Tab_Database (Visual-DB Chimneyfire-Style)"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="C_TAB_OVR" name="Tab_Overview (Performance-Telemetry)"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="C_VISION_UI" name="VisionInterface (Camera_Video Upload)"/>
+      </packagedElement>
+
+      <!-- BACKEND-ENGINES Boundary -->
+      <packagedElement xmi:type="uml:Package" xmi:id="B_BACKEND" name="BACKEND-ENGINES (Boundary)">
+        <packagedElement xmi:type="uml:Component" xmi:id="C_SESSION" name="SessionManager (Workout-State Runtime)"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="C_ZNS" name="ZNSManager (72h Neural Recovery_Kill-Switch)"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="C_SSC" name="SSCEngine (TUT_Prilepin Analysis)"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="C_PROFILE" name="ProfileManager (User-Metriken)"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="C_LOGBOOK_CTX" name="LogbookContext (Set-State-Sync)"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="C_ADAPT" name="AdaptiveRecommendations (Plan-Adjuster)"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="C_KILL" name="KillSwitch (Stop-Alert-Emitter)"/>
+      </packagedElement>
+
+      <!-- AI-INFRASTRUCTURE Boundary -->
+      <packagedElement xmi:type="uml:Package" xmi:id="B_AI" name="AI-INFRASTRUCTURE (Boundary)">
+        <packagedElement xmi:type="uml:Component" xmi:id="C_ATLAS_AI" name="AtlasAICoach (Claude-LLM Orchestrator)"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="C_VISION_AI" name="VisionAI (MediaPipe Pose-Estimation)"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="C_WEAK_LINK" name="WeakLinkAnalyzer (Biomech-Chain)"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="C_EMBED" name="EmbeddingService (RAG-Vectorizer)"/>
+      </packagedElement>
+
+      <!-- DATA-LAYER Boundary -->
+      <packagedElement xmi:type="uml:Package" xmi:id="B_DATA" name="DATA-LAYER (Boundary)">
+        <packagedElement xmi:type="uml:Component" xmi:id="C_EX_DB" name="ExerciseDB (Biomechanik-Tags_Media)"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="C_KB" name="ATLAS_KNOWLEDGE_BASE (Wissensgraph)"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="C_PROFILE_DB" name="ProfileDB (User-Settings)"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="C_PG_VEC" name="pgvector (Semantic-Search)"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="C_STORAGE" name="ObjectStorage (Videos_Thumbnails)"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="C_CACHE" name="RedisCache (Session_Queue)"/>
+      </packagedElement>
+
+      <!-- API-LAYER Boundary -->
+      <packagedElement xmi:type="uml:Package" xmi:id="B_API" name="API-LAYER (Boundary)">
+        <packagedElement xmi:type="uml:Component" xmi:id="C_API_CHAT" name="api_v1_chat (POST)"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="C_API_SESSION" name="api_v1_session (POST_GET)"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="C_API_EXERCISE" name="api_v1_exercise (GET_POST_PUT)"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="C_API_VISION" name="api_v1_vision (POST Video)"/>
+        <packagedElement xmi:type="uml:Component" xmi:id="C_API_AUTH" name="api_v1_auth (POST Login_Refresh)"/>
+      </packagedElement>
+
+      <!-- Hub-Spoke Beziehungen (UI-Layer intern) -->
+      <packagedElement xmi:type="uml:Dependency" xmi:id="HS_01" client="C_SHELL" supplier="C_HUB" name="hostet"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="HS_02" client="C_HUB" supplier="C_TAB_COACH"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="HS_03" client="C_HUB" supplier="C_TAB_LOG"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="HS_04" client="C_HUB" supplier="C_TAB_DB"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="HS_05" client="C_HUB" supplier="C_TAB_OVR"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="HS_06" client="C_HUB" supplier="C_VISION_UI"/>
+
+      <!-- UI -> API -->
+      <packagedElement xmi:type="uml:Dependency" xmi:id="UA_01" client="C_TAB_COACH" supplier="C_API_CHAT" name="HTTPS"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="UA_02" client="C_TAB_LOG" supplier="C_API_SESSION" name="HTTPS"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="UA_03" client="C_TAB_DB" supplier="C_API_EXERCISE" name="HTTPS"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="UA_04" client="C_VISION_UI" supplier="C_API_VISION" name="multipart_HTTPS"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="UA_05" client="C_SHELL" supplier="C_API_AUTH" name="JWT"/>
+
+      <!-- API -> Backend Engines -->
+      <packagedElement xmi:type="uml:Dependency" xmi:id="AB_01" client="C_API_SESSION" supplier="C_SESSION"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="AB_02" client="C_API_CHAT" supplier="C_ATLAS_AI"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="AB_03" client="C_API_EXERCISE" supplier="C_EX_DB"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="AB_04" client="C_API_VISION" supplier="C_VISION_AI"/>
+
+      <!-- SessionManager als zentraler Hub -->
+      <packagedElement xmi:type="uml:Dependency" xmi:id="SM_01" client="C_SESSION" supplier="C_ZNS"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="SM_02" client="C_SESSION" supplier="C_SSC"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="SM_03" client="C_SESSION" supplier="C_PROFILE"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="SM_04" client="C_SESSION" supplier="C_LOGBOOK_CTX"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="SM_05" client="C_SESSION" supplier="C_ADAPT"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="SM_06" client="C_ZNS" supplier="C_KILL"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="SM_07" client="C_KILL" supplier="C_HUB" name="Stop-Alert"/>
+
+      <!-- AI -> Knowledge -->
+      <packagedElement xmi:type="uml:Dependency" xmi:id="AI_01" client="C_ATLAS_AI" supplier="C_KB"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="AI_02" client="C_ATLAS_AI" supplier="C_EX_DB"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="AI_03" client="C_VISION_AI" supplier="C_WEAK_LINK"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="AI_04" client="C_WEAK_LINK" supplier="C_KB"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="AI_05" client="C_KB" supplier="C_PG_VEC"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="AI_06" client="C_EMBED" supplier="C_PG_VEC"/>
+
+      <!-- Data persistence -->
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DP_01" client="C_SESSION" supplier="C_CACHE"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DP_02" client="C_PROFILE" supplier="C_PROFILE_DB"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DP_03" client="C_VISION_AI" supplier="C_STORAGE"/>
+
+      <!-- Adaptive Loop -->
+      <packagedElement xmi:type="uml:Dependency" xmi:id="AL_01" client="C_ADAPT" supplier="C_TAB_COACH" name="adaptive_plan_update"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="AL_02" client="C_WEAK_LINK" supplier="C_ADAPT" name="biomech-correction"/>
+
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <diagrams>
+      <diagram xmi:id="DGM_C4L2" diagramType="Component">
+        <model package="PKG_C4L2" owner="PKG_C4L2"/>
+        <properties name="C4 L2 Container Hub-and-Spoke" type="Component"/>
+      </diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>

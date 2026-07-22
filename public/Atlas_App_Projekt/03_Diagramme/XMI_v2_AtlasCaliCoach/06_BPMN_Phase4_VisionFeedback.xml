@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Claude Code" exporterVersion="1.0" comment="BPMN Phase 4: Continuous Vision-AI Feedback Loop"/>
+  <uml:Model xmi:type="uml:Model" name="BPMN_Phase4" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_BPMN4" name="BPMN Phase 4 Vision Feedback">
+
+      <packagedElement xmi:type="uml:Activity" xmi:id="ACT_BPMN4" name="Vision AI Feedback Loop">
+
+        <group xmi:type="uml:ActivityPartition" xmi:id="L4_USER" name="Athlet"/>
+        <group xmi:type="uml:ActivityPartition" xmi:id="L4_UI" name="VisionInterface UI"/>
+        <group xmi:type="uml:ActivityPartition" xmi:id="L4_VISION" name="VisionAI"/>
+        <group xmi:type="uml:ActivityPartition" xmi:id="L4_AI" name="AtlasAICoach"/>
+        <group xmi:type="uml:ActivityPartition" xmi:id="L4_KB" name="ATLAS Knowledge Base"/>
+        <group xmi:type="uml:ActivityPartition" xmi:id="L4_ADAPT" name="AdaptiveRecommendations"/>
+
+        <node xmi:type="uml:InitialNode" xmi:id="P4_TRIG" name="Trigger Video Upload (jederzeit)"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P4_A01" name="Athlet_laedt_Video_hoch_vor_waehrend_oder_nach_Training" inPartition="L4_USER"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P4_A02" name="VisionInterface_uebernimmt_Video_und_Uebungs_Tag" inPartition="L4_UI"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P4_A03" name="MediaPipe_extrahiere_Pose_Keypoints_33_Landmarks" inPartition="L4_VISION"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P4_A04" name="berechne_Gelenkwinkel_Hueft_Schulter_Knie_Ellbogen" inPartition="L4_VISION"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P4_A05" name="Symmetrie_Check_links_rechts_Delta" inPartition="L4_VISION"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P4_A06" name="Weak_Link_Analyse_der_kinetischen_Kette" inPartition="L4_AI"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P4_A07" name="Abgleich_mit_ATLAS_KB_Form_Triggers_Studien" inPartition="L4_KB"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P4_A08" name="Identifiziere_Top_3_Biomech_Fehler" inPartition="L4_AI"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P4_A09" name="Messe_relative_Uebungsschwere_und_Fatigue" inPartition="L4_AI"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P4_A10" name="Claude_API_generiere_Coaching_Text" inPartition="L4_AI"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P4_A11" name="generiere_annotiertes_Video_mit_Skelett_Overlay" inPartition="L4_VISION"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P4_A12" name="Display_Feedback_im_VisionInterface" inPartition="L4_UI"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P4_A13" name="ADAPTIVE_PLAN_UPDATE_basierend_auf_Weak_Link" inPartition="L4_ADAPT"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P4_A14" name="Push_Update_an_TabCoach_und_TabLogbook" inPartition="L4_ADAPT"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P4_A15" name="Adjustiert_naechste_Session_Volumen_Frequenz" inPartition="L4_ADAPT"/>
+        <node xmi:type="uml:ActivityFinalNode" xmi:id="P4_RETURN" name="Loop zurueck zu Phase 2_3 (kontinuierlich)"/>
+
+        <edge xmi:type="uml:ControlFlow" xmi:id="P4_E00" source="P4_TRIG" target="P4_A01"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P4_E01" source="P4_A01" target="P4_A02"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P4_E02" source="P4_A02" target="P4_A03"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P4_E03" source="P4_A03" target="P4_A04"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P4_E04" source="P4_A04" target="P4_A05"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P4_E05" source="P4_A05" target="P4_A06"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P4_E06" source="P4_A06" target="P4_A07"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P4_E07" source="P4_A07" target="P4_A08"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P4_E08" source="P4_A08" target="P4_A09"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P4_E09" source="P4_A09" target="P4_A10"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P4_E10" source="P4_A10" target="P4_A11"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P4_E11" source="P4_A11" target="P4_A12"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P4_E12" source="P4_A12" target="P4_A13"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P4_E13" source="P4_A13" target="P4_A14"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P4_E14" source="P4_A14" target="P4_A15"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P4_E15" source="P4_A15" target="P4_RETURN"/>
+
+      </packagedElement>
+
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <diagrams>
+      <diagram xmi:id="DGM_BPMN4" diagramType="Activity">
+        <model package="PKG_BPMN4" owner="ACT_BPMN4"/>
+        <properties name="BPMN Phase 4 Vision Feedback" type="Activity"/>
+      </diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>

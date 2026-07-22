@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<XMI xmi.version="2.1" xmlns:UML="http://schema.omg.org/spec/UML/2.1">
+  <XMI.header>
+    <XMI.documentation>
+      <XMI.owner>Atlas App Projekt</XMI.owner>
+      <XMI.exporter>Claude Code</XMI.exporter>
+    </XMI.documentation>
+  </XMI.header>
+  <XMI.content>
+    <UML:Model name="Atlas Programmablaufdiagramm" xmi.id="ACT_MODEL_001">
+      <UML:Namespace.ownedElement>
+
+        <!-- ===== HAUPTFLUSS: App-Start bis Training-Ende ===== -->
+        <UML:ActivityGraph xmi.id="AG_MAIN" name="Hauptfluss - Training Session">
+          <UML:ActivityGraph.partition>
+            <UML:Partition xmi.id="PART_USER" name="Athlet"/>
+            <UML:Partition xmi.id="PART_APP" name="Atlas App"/>
+            <UML:Partition xmi.id="PART_KI" name="Atlas KI"/>
+          </UML:ActivityGraph.partition>
+
+          <UML:StateMachine.top>
+            <UML:CompositeState xmi.id="CS_MAIN" name="Training Session Flow">
+
+              <!-- Start -->
+              <UML:Pseudostate xmi.id="PS_START" kind="initial" name="Start"/>
+
+              <!-- Login/Auth -->
+              <UML:ActionState xmi.id="AS_001" name="App oeffnen und einloggen" partition="PART_USER"/>
+
+              <!-- Dashboard -->
+              <UML:ActionState xmi.id="AS_002" name="Dashboard anzeigen (heutiger Plan, letzte Session, Streak)" partition="PART_APP"/>
+
+              <!-- Entscheidung: Was tun? -->
+              <UML:Pseudostate xmi.id="DEC_001" kind="junction" name="Aktion waehlen"/>
+
+              <!-- === PFAD A: Training starten === -->
+              <UML:ActionState xmi.id="AS_100" name="Trainingsplan fuer heute laden" partition="PART_APP"/>
+              <UML:ActionState xmi.id="AS_101" name="Erste Uebung anzeigen (aus Uebungs-DB)" partition="PART_APP"/>
+              <UML:ActionState xmi.id="AS_102" name="Set ausfuehren" partition="PART_USER"/>
+              <UML:ActionState xmi.id="AS_103" name="Reps / Haltezeit / RPE eingeben" partition="PART_USER"/>
+              <UML:ActionState xmi.id="AS_104" name="Set im Logbuch speichern" partition="PART_APP"/>
+
+              <!-- Entscheidung: Weitere Sets? -->
+              <UML:Pseudostate xmi.id="DEC_002" kind="junction" name="Weitere Sets?"/>
+              <UML:ActionState xmi.id="AS_105" name="Naechstes Set vorbereiten (Timer/Pause)" partition="PART_APP"/>
+
+              <!-- Entscheidung: Weitere Uebungen? -->
+              <UML:Pseudostate xmi.id="DEC_003" kind="junction" name="Weitere Uebungen?"/>
+              <UML:ActionState xmi.id="AS_106" name="Naechste Uebung laden" partition="PART_APP"/>
+
+              <!-- Session Ende -->
+              <UML:ActionState xmi.id="AS_107" name="Training abschliessen" partition="PART_USER"/>
+              <UML:ActionState xmi.id="AS_108" name="Session-Zusammenfassung berechnen (Volumen, Dauer, RPE-Schnitt)" partition="PART_APP"/>
+              <UML:ActionState xmi.id="AS_109" name="Progressive Overload analysieren und Empfehlung geben" partition="PART_KI"/>
+              <UML:ActionState xmi.id="AS_110" name="Zusammenfassung + KI-Feedback anzeigen" partition="PART_APP"/>
+
+              <!-- === PFAD B: Form-Check === -->
+              <UML:ActionState xmi.id="AS_200" name="Video aufnehmen oder hochladen" partition="PART_USER"/>
+              <UML:ActionState xmi.id="AS_201" name="Uebung aus DB waehlen (Referenz)" partition="PART_USER"/>
+              <UML:ActionState xmi.id="AS_202" name="Pose Estimation + Gelenkwinkel berechnen" partition="PART_KI"/>
+              <UML:ActionState xmi.id="AS_203" name="Achsensymmetrie + Form-Score berechnen" partition="PART_KI"/>
+              <UML:ActionState xmi.id="AS_204" name="Annotiertes Video + Verbesserungen anzeigen" partition="PART_APP"/>
+
+              <!-- === PFAD C: Uebungs-DB bearbeiten === -->
+              <UML:ActionState xmi.id="AS_300" name="Link einfuegen (YouTube/Instagram/Upload)" partition="PART_USER"/>
+              <UML:ActionState xmi.id="AS_301" name="Thumbnail extrahieren" partition="PART_APP"/>
+              <UML:ActionState xmi.id="AS_302" name="Auto-Beschreibung generieren (Muskelgruppen, Cues, Schwierigkeit)" partition="PART_KI"/>
+              <UML:ActionState xmi.id="AS_303" name="Uebung kategorisieren und speichern" partition="PART_USER"/>
+              <UML:ActionState xmi.id="AS_304" name="Progressionen/Regressionen verknuepfen" partition="PART_USER"/>
+
+              <!-- === PFAD D: KI-Chat === -->
+              <UML:ActionState xmi.id="AS_400" name="Coaching-Frage eingeben (Text/Sprache)" partition="PART_USER"/>
+              <UML:ActionState xmi.id="AS_401" name="Kontext aus Wissensarchiv + Logbuch laden (RAG)" partition="PART_KI"/>
+              <UML:ActionState xmi.id="AS_402" name="Biomechanik-/Coaching-Antwort generieren" partition="PART_KI"/>
+              <UML:ActionState xmi.id="AS_403" name="Antwort mit Quellen anzeigen" partition="PART_APP"/>
+
+              <!-- Ende -->
+              <UML:FinalState xmi.id="FS_END" name="Ende"/>
+
+              <!-- === TRANSITIONEN === -->
+              <UML:Transition xmi.id="T_00" source="PS_START" target="AS_001"/>
+              <UML:Transition xmi.id="T_01" source="AS_001" target="AS_002"/>
+              <UML:Transition xmi.id="T_02" source="AS_002" target="DEC_001"/>
+
+              <!-- Decision: Aktion waehlen -->
+              <UML:Transition xmi.id="T_10" source="DEC_001" target="AS_100" name="Training starten"/>
+              <UML:Transition xmi.id="T_20" source="DEC_001" target="AS_200" name="Form-Check"/>
+              <UML:Transition xmi.id="T_30" source="DEC_001" target="AS_300" name="Uebung hinzufuegen"/>
+              <UML:Transition xmi.id="T_40" source="DEC_001" target="AS_400" name="KI fragen"/>
+
+              <!-- Training Flow -->
+              <UML:Transition xmi.id="T_11" source="AS_100" target="AS_101"/>
+              <UML:Transition xmi.id="T_12" source="AS_101" target="AS_102"/>
+              <UML:Transition xmi.id="T_13" source="AS_102" target="AS_103"/>
+              <UML:Transition xmi.id="T_14" source="AS_103" target="AS_104"/>
+              <UML:Transition xmi.id="T_15" source="AS_104" target="DEC_002"/>
+              <UML:Transition xmi.id="T_16" source="DEC_002" target="AS_105" name="Ja"/>
+              <UML:Transition xmi.id="T_17" source="AS_105" target="AS_102"/>
+              <UML:Transition xmi.id="T_18" source="DEC_002" target="DEC_003" name="Nein"/>
+              <UML:Transition xmi.id="T_19" source="DEC_003" target="AS_106" name="Ja"/>
+              <UML:Transition xmi.id="T_1A" source="AS_106" target="AS_101"/>
+              <UML:Transition xmi.id="T_1B" source="DEC_003" target="AS_107" name="Nein"/>
+              <UML:Transition xmi.id="T_1C" source="AS_107" target="AS_108"/>
+              <UML:Transition xmi.id="T_1D" source="AS_108" target="AS_109"/>
+              <UML:Transition xmi.id="T_1E" source="AS_109" target="AS_110"/>
+              <UML:Transition xmi.id="T_1F" source="AS_110" target="FS_END"/>
+
+              <!-- Form-Check Flow -->
+              <UML:Transition xmi.id="T_21" source="AS_200" target="AS_201"/>
+              <UML:Transition xmi.id="T_22" source="AS_201" target="AS_202"/>
+              <UML:Transition xmi.id="T_23" source="AS_202" target="AS_203"/>
+              <UML:Transition xmi.id="T_24" source="AS_203" target="AS_204"/>
+              <UML:Transition xmi.id="T_25" source="AS_204" target="FS_END"/>
+
+              <!-- Uebungs-DB Flow -->
+              <UML:Transition xmi.id="T_31" source="AS_300" target="AS_301"/>
+              <UML:Transition xmi.id="T_32" source="AS_301" target="AS_302"/>
+              <UML:Transition xmi.id="T_33" source="AS_302" target="AS_303"/>
+              <UML:Transition xmi.id="T_34" source="AS_303" target="AS_304"/>
+              <UML:Transition xmi.id="T_35" source="AS_304" target="FS_END"/>
+
+              <!-- KI-Chat Flow -->
+              <UML:Transition xmi.id="T_41" source="AS_400" target="AS_401"/>
+              <UML:Transition xmi.id="T_42" source="AS_401" target="AS_402"/>
+              <UML:Transition xmi.id="T_43" source="AS_402" target="AS_403"/>
+              <UML:Transition xmi.id="T_44" source="AS_403" target="FS_END"/>
+
+            </UML:CompositeState>
+          </UML:StateMachine.top>
+        </UML:ActivityGraph>
+
+      </UML:Namespace.ownedElement>
+    </UML:Model>
+  </XMI.content>
+</XMI>

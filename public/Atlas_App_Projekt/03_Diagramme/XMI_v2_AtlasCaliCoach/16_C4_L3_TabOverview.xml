@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Claude Code" exporterVersion="1.0" comment="C4 Level 3 - Tab Overview Component Drill-Down (Performance Dashboard)"/>
+  <uml:Model xmi:type="uml:Model" name="C4_L3_TabOverview" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_T4_DETAIL" name="Tab Overview Component Drill-Down">
+
+      <packagedElement xmi:type="uml:Component" xmi:id="T4_Dashboard" name="PerformanceDashboard_Grid"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T4_StreakTile" name="StreakTile_FlameIcon"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T4_ReadinessTile" name="ReadinessTile_ZNS_Score"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T4_VolumeChart" name="VolumeOverTime_Recharts"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T4_RpeChart" name="RPE_Heatmap_per_Exercise"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T4_ZnsCurve" name="ZNS_Recovery_72h_Curve"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T4_SscEff" name="SSC_Efficiency_TUT_vs_Target"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T4_PrilepinChart" name="Prilepin_VolumeBand_Indicator"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T4_FormScoreCard" name="FormScore_VisionAI_Cards"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T4_SymmetryRing" name="Symmetry_DonutRing_LinksRechts"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T4_WeakLinkList" name="WeakLink_TopJoints_List"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T4_PnlPRBadge" name="PR_Badge_neuePersonalRecords"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T4_OvrStore" name="OverviewStore_ReactQuery_Cached_5min"/>
+      <packagedElement xmi:type="uml:Component" xmi:id="T4_TelemetryAPI" name="TelemetryAPI_Client"/>
+
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T4_D01" client="T4_Dashboard" supplier="T4_StreakTile"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T4_D02" client="T4_Dashboard" supplier="T4_ReadinessTile"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T4_D03" client="T4_Dashboard" supplier="T4_VolumeChart"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T4_D04" client="T4_Dashboard" supplier="T4_RpeChart"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T4_D05" client="T4_Dashboard" supplier="T4_ZnsCurve"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T4_D06" client="T4_Dashboard" supplier="T4_SscEff"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T4_D07" client="T4_Dashboard" supplier="T4_PrilepinChart"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T4_D08" client="T4_Dashboard" supplier="T4_FormScoreCard"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T4_D09" client="T4_FormScoreCard" supplier="T4_SymmetryRing"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T4_D10" client="T4_FormScoreCard" supplier="T4_WeakLinkList"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T4_D11" client="T4_Dashboard" supplier="T4_PnlPRBadge"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T4_D12" client="T4_Dashboard" supplier="T4_OvrStore"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="T4_D13" client="T4_OvrStore" supplier="T4_TelemetryAPI"/>
+
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <diagrams>
+      <diagram xmi:id="DGM_T4" diagramType="Component"><model package="PKG_T4_DETAIL" owner="PKG_T4_DETAIL"/><properties name="C4 L3 Tab Overview Components" type="Component"/></diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>

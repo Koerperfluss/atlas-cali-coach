@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlas — Architektur-Uebersicht</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    max-width: 1000px; margin: 40px auto; padding: 0 24px;
+    background: #f8f9fa; color: #1a1a2e; line-height: 1.7;
+  }
+  h1 { font-size: 2em; color: #0f3460; border-bottom: 3px solid #e94560; padding-bottom: 12px; margin: 24px 0 16px; }
+  h2 { font-size: 1.5em; color: #16213e; margin: 20px 0 12px; }
+  h3 { font-size: 1.2em; color: #0f3460; margin: 16px 0 8px; }
+  p { margin: 8px 0; }
+  ul, ol { padding-left: 24px; margin: 8px 0; }
+  li { margin: 4px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+  th, td { border: 1px solid #ddd; padding: 10px 14px; text-align: left; }
+  th { background: #0f3460; color: white; font-weight: 600; }
+  tr:nth-child(even) { background: #f0f0f5; }
+  code { font-family: 'JetBrains Mono', monospace; background: #e8e8ee; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre { background: #1a1a2e; color: #e0e0e0; padding: 20px; border-radius: 8px; overflow-x: auto; margin: 16px 0; font-family: 'JetBrains Mono', monospace; font-size: 0.85em; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; }
+  .badge { display: inline-block; background: #e94560; color: white; padding: 2px 10px; border-radius: 12px; font-size: 0.8em; margin: 2px; }
+  .header-bar { background: linear-gradient(135deg, #0f3460 0%, #16213e 100%); color: white; padding: 24px; border-radius: 12px; margin-bottom: 24px; }
+  .header-bar h1 { color: white; border-bottom: 2px solid #e94560; }
+  .header-bar p { color: #b0b0cc; }
+  hr { border: none; border-top: 2px solid #ddd; margin: 24px 0; }
+  .sql-keyword { color: #569cd6; font-weight: bold; }
+  .sql-comment { color: #6a9955; font-style: italic; }
+  .sql-string { color: #ce9178; }
+  .sql-type { color: #4ec9b0; }
+  @media print {
+    body { max-width: 100%; margin: 0; padding: 16px; background: white; }
+    .header-bar { break-after: avoid; }
+    pre { white-space: pre-wrap; word-break: break-all; }
+  }
+</style>
+</head>
+<body>
+<div class="header-bar"><h1>Atlas — Architektur-Uebersicht</h1><p>Quelle: 02_Architektur\ARCHITEKTUR_UEBERSICHT.md | Atlas App Projekt</p></div>
+<h1>Atlas — Architektur-Uebersicht</h1>
+<br>
+<h2>4-Schichten-Architektur</h2>
+<br>
+<pre><code class="language-">
+┌─────────────────────────────────────────────────────────┐
+│                    FRONTEND (Mobile App)                 │
+│  ┌──────────┐  ┌──────────────┐  ┌───────────────────┐ │
+│  │ Tab 1:   │  │ Tab 2:       │  │ Tab 3:            │ │
+│  │ Atlas KI │  │ Uebungs-DB   │  │ Wissensarchiv     │ │
+│  │ Coach    │  │ (Gymnify)    │  │ (RAG-Basis)       │ │
+│  └────┬─────┘  └──────┬───────┘  └─────────┬─────────┘ │
+│       │               │                    │            │
+│  ┌────┴───────────────┴────────────────────┴──────────┐ │
+│  │         Logbuch / Training Logger                   │ │
+│  │    (Set-Tracking, RPE, Haltezeiten, Fortschritt)   │ │
+│  └─────────────────────┬───────────────────────────────┘ │
+└────────────────────────┼─────────────────────────────────┘
+                         │ REST/GraphQL
+┌────────────────────────┼─────────────────────────────────┐
+│                    API LAYER                              │
+│  ┌──────┐ ┌──────┐ ┌──────┐ ┌────────┐ ┌─────────────┐ │
+│  │ Auth │ │ Plan │ │ Log  │ │ Uebung │ │ FormAnalyse │ │
+│  │ API  │ │ API  │ │ API  │ │ API    │ │ API         │ │
+│  └──┬───┘ └──┬───┘ └──┬───┘ └───┬────┘ └──────┬──────┘ │
+└─────┼────────┼────────┼─────────┼──────────────┼─────────┘
+      │        │        │         │              │
+┌─────┼────────┼────────┼─────────┼──────────────┼─────────┐
+│     │     KI SERVICES │         │              │         │
+│  ┌──┴──────────────────┴────────┴──┐  ┌───────┴───────┐ │
+│  │ Claude API                      │  │ Vision AI     │ │
+│  │ - Coaching Chat                 │  │ - MediaPipe   │ │
+│  │ - RAG (Wissensarchiv → Context) │  │ - Pose Est.   │ │
+│  │ - Auto-Beschreibung             │  │ - Winkel      │ │
+│  │ - Plan-Generierung              │  │ - Symmetrie   │ │
+│  └─────────────────────────────────┘  └───────────────┘ │
+│  ┌────────────────┐  ┌───────────────────┐              │
+│  │ Embedding Svc  │  │ Thumbnail Extract │              │
+│  │ (text→vector)  │  │ (yt-dlp/oEmbed)  │              │
+│  └────────────────┘  └───────────────────┘              │
+└──────────────────────────────────────────────────────────┘
+      │
+┌─────┼────────────────────────────────────────────────────┐
+│     │           DATENSCHICHT                             │
+│  ┌──┴───────────────┐  ┌──────────────┐  ┌───────────┐ │
+│  │ PostgreSQL       │  │ pgvector     │  │ Object    │ │
+│  │ (Supabase)       │  │ (Semantic    │  │ Storage   │ │
+│  │                  │  │  Search)     │  │ (Videos,  │ │
+│  │ - Users          │  │              │  │  Thumbs)  │ │
+│  │ - Plaene         │  │ Wissens-     │  │           │ │
+│  │ - Sessions       │  │ eintraege    │  │ S3/R2     │ │
+│  │ - Log-Eintraege  │  │ .embedding   │  │           │ │
+│  │ - Uebungen       │  │              │  │           │ │
+│  │ - FormAnalysen   │  │              │  │           │ │
+│  │ - Chat-History   │  │              │  │           │ │
+│  └──────────────────┘  └──────────────┘  └───────────┘ │
+└──────────────────────────────────────────────────────────┘
+</code></pre>
+<br>
+<h2>Datenfluss: KI-Chat mit RAG</h2>
+<br>
+<pre><code class="language-">
+User-Frage
+    │
+    ▼
+[Embedding generieren] ──→ text-embedding-3-small
+    │
+    ▼
+[pgvector Similarity Search] ──→ Top-5 relevante Wissens-Eintraege
+    │
+    ▼
+[Context zusammenstellen]
+    │  - System Prompt (Atlas-Persoenlichkeit)
+    │  - RAG-Context (Studien, Plaene, Notizen)
+    │  - User Logbuch (letzte 5 Sessions)
+    │  - Chat-History (letzte 10 Nachrichten)
+    │
+    ▼
+[Claude API] ──→ Antwort mit Quellenangabe
+    │
+    ▼
+[Antwort + Quellen anzeigen]
+</code></pre>
+<br>
+<h2>Datenfluss: Form-Check</h2>
+<br>
+<pre><code class="language-">
+Video-Upload
+    │
+    ▼
+[Object Storage] ──→ video_url
+    │
+    ▼
+[MediaPipe Pose Estimation]
+    │  - 33 Koerper-Landmarks pro Frame
+    │  - Confidence Score pro Landmark
+    │
+    ▼
+[Gelenkwinkel berechnen]
+    │  - Schulter-Winkel (Flexion/Extension)
+    │  - Ellbogen-Winkel
+    │  - Hueft-Winkel
+    │  - Knie-Winkel
+    │
+    ▼
+[Symmetrie-Score]
+    │  - Links vs. Rechts Vergleich
+    │  - Abweichung in Grad
+    │
+    ▼
+[Claude Vision API] ──→ Coaching-Feedback
+    │  - Input: Keypoints + Winkel + Uebungs-Referenz
+    │  - Output: Verbesserungen, Cues, naechste Progression
+    │
+    ▼
+[Video-Overlay generieren]
+    │  - Skeleton-Overlay
+    │  - Winkel-Anzeige
+    │  - Symmetrie-Linien
+    │
+    ▼
+[Ergebnis speichern + anzeigen]
+</code></pre>
+<br>
+<h2>Tech-Stack Entscheidungen</h2>
+<br>
+<table>
+<tr><th>Komponente</th><th>Technologie</th><th>Begruendung</th></tr>
+<tr><td>Frontend</td><td>React Native (Expo)</td><td>Cross-Platform, groesste Community, Expo fuer schnelles Prototyping</td></tr>
+<tr><td>Backend</td><td>Supabase (hosted)</td><td>Auth + DB + Storage + Realtime in einem, kostenloser Tier fuer MVP</td></tr>
+<tr><td>KI Chat</td><td>Claude API (Anthropic)</td><td>Bestes Reasoning, System-Prompt-Treue, Caching fuer Kontext</td></tr>
+<tr><td>Vision</td><td>MediaPipe + Claude Vision</td><td>MediaPipe: lokal auf Device (schnell), Claude Vision: Coaching-Interpretation</td></tr>
+<tr><td>Embeddings</td><td>OpenAI text-embedding-3-small</td><td>Standard, 1536 dim, guenstig, pgvector-kompatibel</td></tr>
+<tr><td>Search</td><td>pgvector (in Supabase)</td><td>Kein extra Service noetig, direkt in PostgreSQL</td></tr>
+<tr><td>Medien</td><td>Supabase Storage</td><td>Integriert, CDN, S3-kompatibel</td></tr>
+</table>
+<br>
+</body></html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ATLAS_UseCases</title>
+<link href="css/ea.css" rel="stylesheet" type="text/css" />
+<script>
+const guid_look = new Map([['629F2757-AF5A-48AA-A0CE-8D1E83C60F30', 'EA1.html'],
+['0F40649F-9C5F-4AE3-B205-F01EB6BA1BE8', 'EA2.html'],
+['0F40649F-9C5F-4AE3-B205-F01EB6BA1BE8', 'EA1/EA3.html'],
+['95FAC217-E850-48D8-8166-105E7AAE146C', 'EA1/EA4.html'],
+['7FCF2C71-A6A4-40C9-9791-C50D8E98C188', 'EA1/EA5.html'],
+['46245ED4-ED09-4CAB-A5B8-F8BFB3C71D47', 'EA1/EA6.html'],
+['D13712A6-15A2-452F-A161-68B46882D566', 'EA1/EA7.html'],
+['1E3D71A5-974B-4B89-ABA6-F5BC505354C0', 'EA1/EA8.html'],
+['B475E6CC-4EE0-49A5-ABA3-049457816F35', 'EA1/EA9.html'],
+['A007F008-F92F-4AF6-8783-EE0F7AE546B2', 'EA1/EA10.html'],
+['3EF485E0-9FD5-47A4-B500-EAE3415B9D42', 'EA1/EA11.html'],
+['61572160-A8EB-48EC-996C-9E7D8B601C99', 'EA1/EA12.html'],
+['CAA2E620-A3C9-4830-ACD0-F1E50C655BEE', 'EA1/EA13.html'],
+['D13712A6-15A2-452F-A161-68B46882D566', 'EA1/EA1/EA14.html'],
+['967CC245-9435-4B9A-A7FC-EE771BB7FE5B', 'EA1/EA1/EA15.html'],
+['DBA03983-691B-4C45-8F61-30F6CFA22C9E', 'EA1/EA1/EA16.html'],
+['7BFF41CC-693F-4B52-9B6F-515DF7C66EAF', 'EA1/EA1/EA17.html'],
+['CACB4453-DE23-419E-A386-11EC8754605E', 'EA1/EA1/EA18.html'],
+['559C39BC-8B66-4E26-8565-D25649E2F12D', 'EA1/EA1/EA19.html'],
+['86C9C6B3-418F-4EFD-8976-B84F87F0230B', 'EA1/EA1/EA20.html'],
+['1E3D71A5-974B-4B89-ABA6-F5BC505354C0', 'EA1/EA2/EA21.html'],
+['D82E0B25-C49A-43BA-B7B2-B427802E86EE', 'EA1/EA2/EA22.html'],
+['DD100D6B-3740-4F9A-B818-15759D101600', 'EA1/EA2/EA23.html'],
+['5ABC4460-A1C3-4EB8-81C9-B8D64EEE6DB7', 'EA1/EA2/EA24.html'],
+['CE7EE523-4DEA-4A86-A2AF-CE4426478591', 'EA1/EA2/EA25.html'],
+['6D446BE0-D583-460A-8F36-AD2E0F1248BB', 'EA1/EA2/EA26.html'],
+['B475E6CC-4EE0-49A5-ABA3-049457816F35', 'EA1/EA3/EA27.html'],
+['1FA553DD-850D-4ABB-83E9-E9ACB784FCE6', 'EA1/EA3/EA28.html'],
+['68255E0D-FF61-4EBF-9574-353D0D0FA8FE', 'EA1/EA3/EA29.html'],
+['A4D0A2E0-2B27-4884-9C8F-C17C66B087E2', 'EA1/EA3/EA30.html'],
+['9C427E76-079C-4CE7-A938-59DD1F6B6C75', 'EA1/EA3/EA31.html'],
+['911A1DBB-C29E-4A88-A15A-BF494FDD30C0', 'EA1/EA3/EA32.html'],
+['A007F008-F92F-4AF6-8783-EE0F7AE546B2', 'EA1/EA4/EA33.html'],
+['D0ABC434-0004-4FDD-946B-AB76908E0E2B', 'EA1/EA4/EA34.html'],
+['90B4C0C4-DFBB-4377-8F8E-D4C66A3CFDB5', 'EA1/EA4/EA35.html'],
+['F08DDF3B-8E0D-4FDA-BE00-B22FD75DED18', 'EA1/EA4/EA36.html'],
+['2339A2D8-D17D-4CA7-95CB-5F1F0D3818FF', 'EA1/EA4/EA37.html'],
+['037CC395-0B36-4917-A297-EB6B3EA49526', 'EA1/EA4/EA38.html'],
+['3EF485E0-9FD5-47A4-B500-EAE3415B9D42', 'EA1/EA5/EA39.html'],
+['91187DA0-2433-48EF-96C8-B22C6427AEC7', 'EA1/EA5/EA40.html'],
+['709A9A1A-7C91-4B0C-8C4C-04B4CADDDF97', 'EA1/EA5/EA41.html'],
+['255A0422-6789-433B-9AD2-84E6A4843EDF', 'EA1/EA5/EA42.html'],
+['BC997C83-6109-4F73-971F-0C7BF83B2AB9', 'EA1/EA5/EA43.html'],
+]);
+
+		function switchProjectProperties()
+		{
+			if (document.getElementById("proj00").style.display == "none")
+			{
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			}
+			else
+			{
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+		}
+
+		function switchAdvancedProperties()
+		{
+
+			if (document.getElementById("adv00").style.display == "none")
+			{
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			}
+			else
+			{
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+
+		function getAnchor() {
+			var currentUrl = document.URL,
+			urlParts   = currentUrl.split('#');
+			return (urlParts.length > 1) ? urlParts[1] : null;
+		}
+
+		function initPage()
+		{
+			const queryString = window.location.search;
+			const urlParams = new URLSearchParams(queryString);
+			const guidlink = urlParams.get('guid');
+
+			if (guidlink != null)
+			{
+				var link = guidlink.toUpperCase();
+				var page = guid_look.get(link);
+
+				if (page != null)
+				{
+					var pageredir = page;
+					const anchor = getAnchor();
+					if (anchor != null)
+						pageredir += "#" + anchor;
+					window.location.replace("EARoot/" + pageredir);
+					return;
+				}
+			}
+
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++)
+			{
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+			if (document.getElementById('TableGroup') != null)
+			{
+				toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+			}
+
+		}
+		
+		document.addEventListener('DOMContentLoaded', () => {
+			const img = document.querySelector('.diagram_image img');
+			const mapAreas = document.querySelectorAll('area');
+			
+			if (img && mapAreas.length > 0) {
+				//Get original and rendered image dimensions
+				const originalWidth = img.naturalWidth;
+				const originalHeight = img.naturalHeight;
+				const renderedWidth = img.clientWidth || originalWidth; 
+				const renderedHeight = img.clientHeight || originalHeight; 
+				
+				//Calculate scaling factors
+				const scaleX = renderedWidth / originalWidth;
+				const scaleY = renderedHeight / originalHeight;
+				
+				//Adjust map area coordinates
+				mapAreas.forEach((area) => {
+				  const originalCoords = area.getAttribute('coords').split(',').map(Number);
+				  const scaledCoords = originalCoords.map((coord, index) =>
+					index % 2 === 0 ? coord * scaleX : coord * scaleY
+				  );
+				  area.setAttribute('coords', scaledCoords.join(','));
+				});
+			}
+		});
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> ATLAS_UseCases </h1>
+			<img class="header_image" src="images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p></p>
+		</div>
+		
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="images/4.png" alt="Package"/> <a href="./EARoot/EA1/EA3.html">ATLAS Cali Coach Use Cases</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell">
+						<div class="welcome_message">
+						<h2>Welcome to your model</h2>
+						<p>To get started navigate through the model via the index on the left</p> 
+						</div>
+						
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		
+
+</div>
+</body>
+</html>

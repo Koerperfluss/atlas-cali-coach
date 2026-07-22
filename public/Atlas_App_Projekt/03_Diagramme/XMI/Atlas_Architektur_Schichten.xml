@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Claude Code" exporterVersion="1.0" comment="Atlas 4-Schichten-Architektur (Layered Architecture)"/>
+  <uml:Model xmi:type="uml:Model" name="Atlas_Architektur_Schichten" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_ARCH" name="Atlas Schichten-Architektur">
+
+      <!-- Presentation Layer (Frontend) -->
+      <packagedElement xmi:type="uml:Package" xmi:id="L1_PRESENTATION" name="Presentation Layer (React Native)">
+        <packagedElement xmi:type="uml:Class" xmi:id="L1_C01" name="LoginScreen"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L1_C02" name="DashboardScreen"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L1_C03" name="AtlasCoachScreen"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L1_C04" name="UebungsDatenbankScreen"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L1_C05" name="WissensArchivScreen"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L1_C06" name="FormCheckScreen"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L1_C07" name="TrainingsLogbuchScreen"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L1_C08" name="TabNavigator"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L1_S01" name="ZustandStore"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L1_S02" name="ReactQueryClient"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L1_S03" name="ApiClient"/>
+      </packagedElement>
+
+      <!-- Application Layer (API) -->
+      <packagedElement xmi:type="uml:Package" xmi:id="L2_APPLICATION" name="Application Layer (FastAPI Routers)">
+        <packagedElement xmi:type="uml:Class" xmi:id="L2_R01" name="AuthRouter"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L2_R02" name="PlanRouter"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L2_R03" name="LogbuchRouter"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L2_R04" name="UebungsRouter"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L2_R05" name="WissensRouter"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L2_R06" name="FormAnalyseRouter"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L2_R07" name="ChatRouter"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L2_M01" name="JWTMiddleware"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L2_M02" name="RateLimitMiddleware"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L2_M03" name="AuditLogMiddleware"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L2_M04" name="ErrorHandler"/>
+      </packagedElement>
+
+      <!-- Domain/Service Layer -->
+      <packagedElement xmi:type="uml:Package" xmi:id="L3_DOMAIN" name="Domain Layer (Services + Business Logic)">
+        <packagedElement xmi:type="uml:Class" xmi:id="L3_SVC01" name="AuthService"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L3_SVC02" name="PlanService"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L3_SVC03" name="LogbuchService"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L3_SVC04" name="UebungsService"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L3_SVC05" name="WissensService"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L3_SVC06" name="FormCheckService"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L3_SVC07" name="AtlasKIService"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L3_SVC08" name="EmbeddingService"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L3_SVC09" name="MediaService"/>
+      </packagedElement>
+
+      <!-- Infrastructure Layer -->
+      <packagedElement xmi:type="uml:Package" xmi:id="L4_INFRA" name="Infrastructure Layer (Adapter + Externe)">
+        <packagedElement xmi:type="uml:Class" xmi:id="L4_REPO01" name="UserRepository"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L4_REPO02" name="PlanRepository"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L4_REPO03" name="SessionRepository"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L4_REPO04" name="UebungsRepository"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L4_REPO05" name="WissensRepository"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L4_AD01" name="ClaudeAdapter"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L4_AD02" name="MediaPipeAdapter"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L4_AD03" name="OpenAIEmbeddingAdapter"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L4_AD04" name="S3StorageAdapter"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L4_AD05" name="RedisAdapter"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L4_AD06" name="YouTubeOEmbedAdapter"/>
+        <packagedElement xmi:type="uml:Class" xmi:id="L4_AD07" name="FCMAdapter"/>
+      </packagedElement>
+
+      <!-- Schicht-Beziehungen (Layered Dependencies) -->
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_L1_L2" client="L1_PRESENTATION" supplier="L2_APPLICATION" name="HTTPS"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_L2_L3" client="L2_APPLICATION" supplier="L3_DOMAIN" name="uses"/>
+      <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_L3_L4" client="L3_DOMAIN" supplier="L4_INFRA" name="depends_on"/>
+
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <diagrams>
+      <diagram xmi:id="DGM_ARCH" diagramType="Package">
+        <model package="PKG_ARCH" owner="PKG_ARCH"/>
+        <properties name="Atlas 4-Schichten-Architektur" type="Package"/>
+      </diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>

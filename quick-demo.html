@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cali Logbook - Sascha's Training</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            color: white;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Header -->
+        <header class="mb-8">
+            <h1
+                class="text-4xl font-bold mb-2 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+                🏋️ Cali Logbook
+            </h1>
+            <p class="text-gray-400">Sascha's Optimized GTG Focus Training</p>
+        </header>
+
+        <!-- Dashboard Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="card">
+                <h3 class="text-gray-400 text-sm uppercase mb-2">Current Plan</h3>
+                <p class="text-2xl font-bold text-blue-400">Optimized GTG</p>
+            </div>
+            <div class="card">
+                <h3 class="text-gray-400 text-sm uppercase mb-2">Weight</h3>
+                <p class="text-2xl font-bold">92 kg</p>
+            </div>
+            <div class="card">
+                <h3 class="text-gray-400 text-sm uppercase mb-2">Level</h3>
+                <p class="text-2xl font-bold text-purple-400">Advanced</p>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <button onclick="showWorkout()" class="card text-left cursor-pointer">
+                <h3 class="text-xl font-bold mb-2">🔥 Start Workout</h3>
+                <p class="text-gray-400 text-sm">Continue your "Optimized GTG" plan.</p>
+            </button>
+            <button onclick="showGTG()" class="card text-left cursor-pointer">
+                <h3 class="text-xl font-bold mb-2">⚡ Log GTG Set</h3>
+                <p class="text-gray-400 text-sm">Quickly log a Front Lever or Planche hold.</p>
+            </button>
+        </div>
+
+        <!-- Today's Workout -->
+        <div id="workout-section" class="card mb-8" style="display:none;">
+            <h2 class="text-2xl font-bold mb-4">📋 Today's Workout</h2>
+
+            <!-- Day Selection -->
+            <div class="mb-6">
+                <label class="block text-sm font-medium mb-3">Wähle deinen Trainingstag:</label>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                    <button onclick="selectDay('push', this)"
+                        class="day-btn bg-slate-700 hover:bg-blue-600 py-2 px-4 rounded font-semibold">Push</button>
+                    <button onclick="selectDay('pull', this)"
+                        class="day-btn bg-slate-700 hover:bg-blue-600 py-2 px-4 rounded font-semibold">Pull</button>
+                    <button onclick="selectDay('legs', this)"
+                        class="day-btn bg-slate-700 hover:bg-blue-600 py-2 px-4 rounded font-semibold">Legs</button>
+                    <button onclick="selectDay('upper', this)"
+                        class="day-btn bg-slate-700 hover:bg-blue-600 py-2 px-4 rounded font-semibold">Upper</button>
+                    <button onclick="selectDay('lower', this)"
+                        class="day-btn bg-slate-700 hover:bg-blue-600 py-2 px-4 rounded font-semibold">Lower</button>
+                    <button onclick="selectDay('full', this)"
+                        class="day-btn bg-slate-700 hover:bg-blue-600 py-2 px-4 rounded font-semibold">Full
+                        Body</button>
+                    <button onclick="selectDay('gtg', this)"
+                        class="day-btn bg-blue-600 py-2 px-4 rounded font-semibold">GTG
+                        Focus</button>
+                    <button onclick="selectDay('recovery', this)"
+                        class="day-btn bg-slate-700 hover:bg-green-600 py-2 px-4 rounded font-semibold">🌿
+                        Recovery</button>
+                </div>
+            </div>
+
+            <!-- Workout Content -->
+            <div id="workout-content" class="space-y-4">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+
+            <button onclick="completeWorkout()" class="btn-primary mt-6 w-full">
+                ✓ Complete Workout
+            </button>
+        </div>
+
+        <!-- GTG Logger -->
+        <div id="gtg-section" class="card" style="display:none;">
+            <h2 class="text-2xl font-bold mb-4">⚡ GTG Quick Logger</h2>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-2">Exercise</label>
+                    <select id="gtg-exercise" class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-2">
+                        <option>Front Lever Hold</option>
+                        <option>Straddle Planche Hold</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-2">Hold Time (seconds)</label>
+                    <input type="number" id="gtg-time" value="3" min="1" max="60"
+                        class="w-full bg-slate-700 border border-slate-600 rounded-lg px-4 py-2">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-2">Quality (1-5)</label>
+                    <div class="flex gap-2">
+                        <button onclick="setQuality(1)"
+                            class="quality-btn flex-1 bg-slate-700 hover:bg-blue-600 py-2 rounded">1</button>
+                        <button onclick="setQuality(2)"
+                            class="quality-btn flex-1 bg-slate-700 hover:bg-blue-600 py-2 rounded">2</button>
+                        <button onclick="setQuality(3)"
+                            class="quality-btn flex-1 bg-slate-700 hover:bg-blue-600 py-2 rounded">3</button>
+                        <button onclick="setQuality(4)"
+                            class="quality-btn flex-1 bg-slate-700 hover:bg-blue-600 py-2 rounded">4</button>
+                        <button onclick="setQuality(5)"
+                            class="quality-btn flex-1 bg-slate-700 hover:bg-blue-600 py-2 rounded">5</button>
+                    </div>
+                </div>
+
+                <button onclick="logGTG()" class="btn-primary w-full">
+                    📝 Log Set
+                </button>
+            </div>
+
+            <div id="gtg-log" class="mt-6 space-y-2">
+                <h3 class="font-semibold text-gray-400">Today's GTG Sets:</h3>
+                <div id="gtg-entries" class="text-sm text-gray-300">
+                    <!-- Logged sets will appear here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let gtgSets = [];
+        let selectedQuality = 3;
+        let currentDay = 'gtg';
+
+        const workoutPlans = {
+            push: {
+                warmup: ['Wrist Mobility - 2 min', 'Shoulder Circles - 10 each', 'Scapula Push-ups - 10 reps', 'Band Pull-aparts - 15 reps'],
+                strength: ['Weighted Dips - 4x6 @ 15kg', 'Pseudo Planche Push-ups - 3x8', 'Pike Push-ups - 3x10', 'Diamond Push-ups - 3x12'],
+                accessory: ['Tricep Extensions - 3x12', 'Lateral Raises - 3x15'],
+                cardio: ['Jump Rope - 10 min', 'Burpees - 5x10']
+            },
+            pull: {
+                warmup: ['Wrist Mobility - 2 min', 'Shoulder Circles - 10 each', 'Dead Hangs - 3x20s', 'Scapula Pull-ups - 10 reps'],
+                strength: ['Weighted Pull-ups - 4x5 @ 20kg', 'Tuck Front Lever Rows - 3x6', 'Australian Pull-ups - 3x10', 'Face Pulls - 3x15'],
+                accessory: ['Bicep Curls - 3x12', 'Reverse Flyes - 3x15'],
+                cardio: ['Rowing - 10 min', 'Sprints - 6x30s']
+            },
+            legs: {
+                warmup: ['Hip Circles - 10 each', 'Leg Swings - 10 each', 'Bodyweight Squats - 15 reps', 'Lunges - 10 each leg'],
+                strength: ['Pistol Squats - 3x8 each', 'Bulgarian Split Squats - 3x10 each', 'Nordic Curls - 3x6', 'Calf Raises - 3x20'],
+                accessory: ['Jump Squats - 3x10', 'Single Leg RDL - 3x10 each'],
+                cardio: ['Jump Rope - 15 min', 'Box Jumps - 5x10']
+            },
+            upper: {
+                warmup: ['Full Upper Body Mobility - 5 min', 'Band Pull-aparts - 15 reps', 'Scapula Work - 2 min'],
+                strength: ['Weighted Pull-ups - 4x5', 'Weighted Dips - 4x6', 'Archer Push-ups - 3x6 each', 'Inverted Rows - 3x10'],
+                accessory: ['Pike Push-ups - 3x10', 'Face Pulls - 3x15'],
+                cardio: ['Battle Ropes - 5 rounds x 30s', 'Burpees - 5x10']
+            },
+            lower: {
+                warmup: ['Hip Mobility - 5 min', 'Leg Swings - 10 each', 'Glute Bridges - 15 reps'],
+                strength: ['Weighted Pistol Squats - 3x8 each', 'Single Leg Deadlifts - 3x10 each', 'Nordic Curls - 3x6', 'Weighted Calf Raises - 3x15'],
+                accessory: ['Jump Squats - 3x12', 'Lateral Lunges - 3x10 each'],
+                cardio: ['Sprints - 8x30s', 'Hill Runs - 5x1min']
+            },
+            full: {
+                warmup: ['Full Body Mobility - 5 min', 'Jumping Jacks - 30 reps', 'Arm Circles - 20 each'],
+                strength: ['Pull-ups - 3x8', 'Dips - 3x10', 'Pistol Squats - 3x6 each', 'Push-ups - 3x15', 'Inverted Rows - 3x10'],
+                accessory: ['Plank - 3x60s', 'Hollow Body Hold - 3x30s'],
+                cardio: ['Circuit Training - 20 min', 'Burpees + Jump Rope combo']
+            },
+            gtg: {
+                warmup: ['Wrist Mobility - 2 min', 'Shoulder Circles - 10 each', 'Scapula Push-ups - 10 reps', 'Dead Hangs - 3x20s'],
+                strength: ['Weighted Pull-ups - 4x5 @ 20kg', 'Weighted Dips - 4x6 @ 15kg', 'Pseudo Planche Push-ups - 3x8', 'Tuck Front Lever Rows - 3x6'],
+                gtg: ['Front Lever Hold - 6-8 sets x 3-4s (throughout day)', 'Straddle Planche Hold - 6-8 sets x 3-4s (throughout day)'],
+                cardio: ['Jump Rope - 10 min', 'Burpees - 5x10']
+            },
+            recovery: {
+                mobility: ['Wrist Mobility - 5 min', 'Shoulder Dislocates - 3x10', 'Cat-Cow Stretches - 2 min', 'Hip Circles - 20 each direction', 'Ankle Mobility - 3 min'],
+                stretching: ['Deep Squat Hold - 3 min', 'Pigeon Pose - 2 min each side', 'Shoulder Stretch - 90s each side', 'Hamstring Stretch - 2 min each leg', 'Chest Opener - 2 min'],
+                active: ['Leichter Spaziergang - 20-30 min', 'Yoga Flow - 15 min', 'Foam Rolling - 10 min'],
+                optional: ['Sauna - 15 min', 'Kalte Dusche - 2 min', 'Meditation - 10 min']
+            }
+        };
+
+        function selectDay(day, button) {
+            currentDay = day;
+            document.querySelectorAll('.day-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'bg-green-600');
+                btn.classList.add('bg-slate-700');
+            });
+            button.classList.remove('bg-slate-700');
+            button.classList.add(day === 'recovery' ? 'bg-green-600' : 'bg-blue-600');
+
+            renderWorkout(day);
+        }
+
+        function renderWorkout(day) {
+            const plan = workoutPlans[day];
+            const content = document.getElementById('workout-content');
+
+            if (day === 'recovery') {
+                content.innerHTML = `
+                    <div class="border-l-4 border-green-500 pl-4">
+                        <h3 class="text-lg font-semibold text-green-400">🌿 Mobility Work</h3>
+                        <ul class="text-gray-300 mt-2 space-y-1">
+                            ${plan.mobility.map(ex => `<li>• ${ex}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="border-l-4 border-blue-400 pl-4">
+                        <h3 class="text-lg font-semibold text-blue-400">🧘 Stretching</h3>
+                        <ul class="text-gray-300 mt-2 space-y-1">
+                            ${plan.stretching.map(ex => `<li>• ${ex}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="border-l-4 border-purple-400 pl-4">
+                        <h3 class="text-lg font-semibold text-purple-400">🚶 Active Recovery</h3>
+                        <ul class="text-gray-300 mt-2 space-y-1">
+                            ${plan.active.map(ex => `<li>• ${ex}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="border-l-4 border-yellow-400 pl-4">
+                        <h3 class="text-lg font-semibold text-yellow-400">✨ Optional Wellness</h3>
+                        <ul class="text-gray-300 mt-2 space-y-1">
+                            ${plan.optional.map(ex => `<li>• ${ex}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            } else {
+                let html = `
+                    <div class="border-l-4 border-blue-500 pl-4">
+                        <h3 class="text-lg font-semibold text-blue-400">Warm-up</h3>
+                        <ul class="text-gray-300 mt-2 space-y-1">
+                            ${plan.warmup.map(ex => `<li>• ${ex}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="border-l-4 border-purple-500 pl-4">
+                        <h3 class="text-lg font-semibold text-purple-400">Strength Work</h3>
+                        <ul class="text-gray-300 mt-2 space-y-1">
+                            ${plan.strength.map(ex => `<li>• ${ex}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+
+                if (plan.gtg) {
+                    html += `
+                        <div class="border-l-4 border-green-500 pl-4">
+                            <h3 class="text-lg font-semibold text-green-400">GTG Protocol</h3>
+                            <ul class="text-gray-300 mt-2 space-y-1">
+                                ${plan.gtg.map(ex => `<li>• ${ex}</li>`).join('')}
+                            </ul>
+                        </div>
+                    `;
+                }
+
+                if (plan.accessory) {
+                    html += `
+                        <div class="border-l-4 border-orange-500 pl-4">
+                            <h3 class="text-lg font-semibold text-orange-400">Accessory Work</h3>
+                            <ul class="text-gray-300 mt-2 space-y-1">
+                                ${plan.accessory.map(ex => `<li>• ${ex}</li>`).join('')}
+                            </ul>
+                        </div>
+                    `;
+                }
+
+                html += `
+                    <div class="border-l-4 border-yellow-500 pl-4">
+                        <h3 class="text-lg font-semibold text-yellow-400">Cardio (Optional)</h3>
+                        <ul class="text-gray-300 mt-2 space-y-1">
+                            ${plan.cardio.map(ex => `<li>• ${ex}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+
+                content.innerHTML = html;
+            }
+        }
+
+        function showWorkout() {
+            document.getElementById('workout-section').style.display = 'block';
+            document.getElementById('gtg-section').style.display = 'none';
+            const gtgBtn = document.querySelector('.day-btn.bg-blue-600') || document.querySelectorAll('.day-btn')[6];
+            selectDay('gtg', gtgBtn);
+        }
+
+        function showGTG() {
+            document.getElementById('gtg-section').style.display = 'block';
+            document.getElementById('workout-section').style.display = 'none';
+        }
+
+        function setQuality(q) {
+            selectedQuality = q;
+            document.querySelectorAll('.quality-btn').forEach((btn, i) => {
+                if (i + 1 <= q) {
+                    btn.classList.add('bg-blue-600');
+                    btn.classList.remove('bg-slate-700');
+                } else {
+                    btn.classList.remove('bg-blue-600');
+                    btn.classList.add('bg-slate-700');
+                }
+            });
+        }
+
+        function logGTG() {
+            const exercise = document.getElementById('gtg-exercise').value;
+            const time = document.getElementById('gtg-time').value;
+            const now = new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+
+            gtgSets.push({ exercise, time, quality: selectedQuality, timestamp: now });
+
+            const entry = document.createElement('div');
+            entry.className = 'bg-slate-700/50 p-2 rounded';
+            entry.innerHTML = `<strong>${now}</strong> - ${exercise}: ${time}s (Quality: ${selectedQuality}/5)`;
+
+            document.getElementById('gtg-entries').appendChild(entry);
+
+            alert(`✓ Set logged! ${exercise} - ${time}s`);
+        }
+
+        function completeWorkout() {
+            const dayName = currentDay === 'recovery' ? 'Recovery Day' : currentDay.toUpperCase();
+            alert(`🎉 Great job! ${dayName} completed!`);
+            document.getElementById('workout-section').style.display = 'none';
+        }
+
+        // Initialize quality buttons
+        setQuality(3);
+    </script>
+</body>
+
+</html>

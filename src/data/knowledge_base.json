@@ -1,0 +1,76 @@
+{
+  "oranchuk_hypertrophy": [
+    {
+      "muscleLength": "Long (Stretch)",
+      "ratePerWeek": "0.86% - 1.69%",
+      "frequency": "2-3x/week",
+      "minIntensity": "60% MVC",
+      "details": "Maximally hypertrophic. E.g. Full Planche is better for tendon adaptation and muscle growth than Tuck Planche."
+    },
+    {
+      "muscleLength": "Middle",
+      "ratePerWeek": "0.35% - 0.75%",
+      "frequency": "2-3x/week",
+      "minIntensity": "50% MVC",
+      "details": "Moderate hypertrophy response."
+    },
+    {
+      "muscleLength": "Short (Contraction)",
+      "ratePerWeek": "0.08% - 0.83%",
+      "frequency": "2-3x/week",
+      "minIntensity": "40% MVC",
+      "details": "Low hypertrophy response, only useful for specific endpoint contractions."
+    }
+  ],
+  "sommers_ssc_rules": {
+    "targetVolumeSeconds": 60,
+    "intensityMinPercent": 50,
+    "intensityMaxPercent": 80,
+    "prilepinSweetspotMin": 60,
+    "prilepinSweetspotMax": 70,
+    "cycleDurationWeeks": [8, 12]
+  },
+  "mdpi_biomechanics": {
+    "armSpanHardnessIncreasePercent": [6, 15],
+    "bodyLengthHardnessIncreasePercent": [8, 20],
+    "torsoLengthHardnessIncreasePercent": [5, 12],
+    "bodyWeightInfluence": "Linear",
+    "description": "Morphological deviations will scale the actual RPE/intensity of holds. Taller or long-limbed athletes need higher band assistance to match the same relative intensity."
+  },
+  "push_pull_balance": {
+    "optimalRatio": [1.0, 1.2],
+    "imbalanceThreshold": 1.5,
+    "risks": {
+      "shoulderImpingementIncreasePercent": 45,
+      "scapulaDyskinesisIncreasePercent": 60,
+      "rotatorCuffTendinopathyIncreasePercent": 35
+    }
+  },
+  "surface_emg": [
+    {
+      "surface": "Hard Floor",
+      "flexorDigitorumEMG": 61,
+      "triceps": "Stable",
+      "deltoid": "Stable"
+    },
+    {
+      "surface": "Soft Mat",
+      "flexorDigitorumEMG": 55,
+      "triceps": "-3%",
+      "deltoid": "-1%"
+    },
+    {
+      "surface": "Rings (Unstable)",
+      "flexorDigitorumEMG": 45,
+      "triceps": "Stable",
+      "deltoid": "Stable",
+      "note": "24% less finger flexor load but extremely high neural/shoulder challenge."
+    },
+    {
+      "surface": "Parallettes",
+      "flexorDigitorumEMG": 48,
+      "triceps": "-2%",
+      "deltoid": "+4%"
+    }
+  ]
+}

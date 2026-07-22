@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Claude Code" exporterVersion="1.0" comment="BPMN Phase 2: User Onboarding und Plan Generation"/>
+  <uml:Model xmi:type="uml:Model" name="BPMN_Phase2" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_BPMN2" name="BPMN Phase 2 Onboarding">
+
+      <packagedElement xmi:type="uml:Activity" xmi:id="ACT_BPMN2" name="User Onboarding und Plan Generation">
+
+        <group xmi:type="uml:ActivityPartition" xmi:id="L2_USER" name="Athlet"/>
+        <group xmi:type="uml:ActivityPartition" xmi:id="L2_COACH" name="AtlasAICoach"/>
+        <group xmi:type="uml:ActivityPartition" xmi:id="L2_PROFILE" name="ProfileManager"/>
+        <group xmi:type="uml:ActivityPartition" xmi:id="L2_SESSION" name="SessionManager"/>
+
+        <node xmi:type="uml:InitialNode" xmi:id="P2_START" name="App First Open"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P2_A01" name="Begruessung_durch_AtlasCoach" inPartition="L2_COACH"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P2_A02" name="Frage_Ziel_Hypertrophie_Skill_Kraft" inPartition="L2_COACH"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P2_A03" name="Antwort_Ziel_eingeben" inPartition="L2_USER"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P2_A04" name="Frage_aktuelles_Level_Anfaenger_bis_Pro" inPartition="L2_COACH"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P2_A05" name="Frage_Trainings_Frequenz_3_4_5_x_pro_Woche" inPartition="L2_COACH"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P2_A06" name="Frage_Equipment_Stange_Boden_Reck" inPartition="L2_COACH"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P2_A07" name="Frage_Verletzungen_Mobility_Limits" inPartition="L2_COACH"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P2_A08" name="Eingabe_Metriken" inPartition="L2_USER"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P2_A09" name="Speichere_Profil_in_ProfileManager" inPartition="L2_PROFILE"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P2_A10" name="Trigger_PlanGenerator" inPartition="L2_COACH"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P2_A11" name="Lade_passende_Uebungen_aus_ExerciseDB" inPartition="L2_COACH"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P2_A12" name="Apply_12_Set_Dual_Skill_Protokoll" inPartition="L2_COACH"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P2_A13" name="Berechne_Volumen_Frequenz_RPE_pro_Tag" inPartition="L2_COACH"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P2_A14" name="Erstelle_individualisierten_Plan" inPartition="L2_COACH"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P2_A15" name="Initialisiere_LogbookGrid_fuer_User" inPartition="L2_SESSION"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P2_A16" name="zeige_fertigen_Plan_Vorschau" inPartition="L2_USER"/>
+        <node xmi:type="uml:DecisionNode" xmi:id="P2_DEC" name="Akzeptiert_oder_aendern"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P2_A17" name="Plan_zur_Anpassung_zurueck" inPartition="L2_COACH"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P2_A18" name="Akzeptiere_und_starte_Trainings_Modus" inPartition="L2_USER"/>
+        <node xmi:type="uml:ActivityFinalNode" xmi:id="P2_END" name="Ready fuer Phase 3"/>
+
+        <edge xmi:type="uml:ControlFlow" xmi:id="P2_E00" source="P2_START" target="P2_A01"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P2_E01" source="P2_A01" target="P2_A02"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P2_E02" source="P2_A02" target="P2_A03"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P2_E03" source="P2_A03" target="P2_A04"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P2_E04" source="P2_A04" target="P2_A05"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P2_E05" source="P2_A05" target="P2_A06"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P2_E06" source="P2_A06" target="P2_A07"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P2_E07" source="P2_A07" target="P2_A08"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P2_E08" source="P2_A08" target="P2_A09"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P2_E09" source="P2_A09" target="P2_A10"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P2_E10" source="P2_A10" target="P2_A11"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P2_E11" source="P2_A11" target="P2_A12"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P2_E12" source="P2_A12" target="P2_A13"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P2_E13" source="P2_A13" target="P2_A14"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P2_E14" source="P2_A14" target="P2_A15"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P2_E15" source="P2_A15" target="P2_A16"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P2_E16" source="P2_A16" target="P2_DEC"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P2_E17" source="P2_DEC" target="P2_A17" name="aendern"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P2_E18" source="P2_A17" target="P2_A11"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P2_E19" source="P2_DEC" target="P2_A18" name="akzeptieren"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P2_E20" source="P2_A18" target="P2_END"/>
+
+      </packagedElement>
+
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <diagrams>
+      <diagram xmi:id="DGM_BPMN2" diagramType="Activity">
+        <model package="PKG_BPMN2" owner="ACT_BPMN2"/>
+        <properties name="BPMN Phase 2 Onboarding" type="Activity"/>
+      </diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>

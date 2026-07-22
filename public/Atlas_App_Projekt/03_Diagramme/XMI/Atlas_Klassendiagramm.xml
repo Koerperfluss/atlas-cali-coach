@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Claude Code" exporterVersion="1.0"/>
+  <uml:Model xmi:type="uml:Model" name="Atlas_Klassen_Model" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_CLS" name="Atlas Datenmodell">
+
+      <!-- ===== Klasse: User ===== -->
+      <packagedElement xmi:type="uml:Class" xmi:id="CL_USER" name="User">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_U01" name="id" visibility="private">
+          <type xmi:type="uml:PrimitiveType" href="UUID"/>
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_U02" name="email" visibility="private">
+          <type xmi:type="uml:PrimitiveType" href="String"/>
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_U03" name="name" visibility="private">
+          <type xmi:type="uml:PrimitiveType" href="String"/>
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_U04" name="rolle" visibility="private">
+          <type xmi:type="uml:PrimitiveType" href="Enum_Rolle"/>
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_U05" name="profilbild_url" visibility="private">
+          <type xmi:type="uml:PrimitiveType" href="String"/>
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_U06" name="created_at" visibility="private">
+          <type xmi:type="uml:PrimitiveType" href="DateTime"/>
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_U07" name="trainings_streak" visibility="private">
+          <type xmi:type="uml:PrimitiveType" href="Integer"/>
+        </ownedAttribute>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="OP_U01" name="login" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="OP_U02" name="getTrainingsHistory" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="OP_U03" name="updateProfil" visibility="public"/>
+      </packagedElement>
+
+      <!-- ===== Klasse: TrainingsPlan ===== -->
+      <packagedElement xmi:type="uml:Class" xmi:id="CL_PLAN" name="TrainingsPlan">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_P01" name="id" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_P02" name="name" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_P03" name="ziel" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_P04" name="dauer_wochen" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_P05" name="phase" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_P06" name="erstellt_von" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_P07" name="created_at" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_P08" name="ist_aktiv" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="OP_P01" name="getHeutigerTag" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="OP_P02" name="exportAsPDF" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="OP_P03" name="duplizieren" visibility="public"/>
+      </packagedElement>
+
+      <!-- ===== Klasse: TrainingsTag ===== -->
+      <packagedElement xmi:type="uml:Class" xmi:id="CL_TAG" name="TrainingsTag">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_T01" name="id" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_T02" name="wochentag" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_T03" name="fokus" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_T04" name="notizen" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_T05" name="reihenfolge" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="OP_T01" name="getUebungen" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="OP_T02" name="addUebung" visibility="public"/>
+      </packagedElement>
+
+      <!-- ===== Klasse: Uebung ===== -->
+      <packagedElement xmi:type="uml:Class" xmi:id="CL_UEB" name="Uebung">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_UE01" name="id" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_UE02" name="name" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_UE03" name="kategorie" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_UE04" name="primaere_muskelgruppen" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_UE05" name="sekundaere_muskelgruppen" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_UE06" name="schwierigkeit" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_UE07" name="video_url" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_UE08" name="thumbnail_url" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_UE09" name="beschreibung" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_UE10" name="coaching_cues" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_UE11" name="equipment" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_UE12" name="ist_isometrisch" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_UE13" name="progression_von" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_UE14" name="regression_von" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="OP_UE01" name="autoGenerateBeschreibung" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="OP_UE02" name="extractThumbnail" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="OP_UE03" name="getProgressionen" visibility="public"/>
+      </packagedElement>
+
+      <!-- ===== Klasse: SetVorlage ===== -->
+      <packagedElement xmi:type="uml:Class" xmi:id="CL_SETV" name="SetVorlage">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_SV01" name="id" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_SV02" name="soll_reps" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_SV03" name="soll_haltezeit_sek" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_SV04" name="soll_rpe" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_SV05" name="pause_sek" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_SV06" name="reihenfolge" visibility="private"/>
+      </packagedElement>
+
+      <!-- ===== Klasse: TrainingsSession ===== -->
+      <packagedElement xmi:type="uml:Class" xmi:id="CL_SESS" name="TrainingsSession">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_S01" name="id" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_S02" name="user_id" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_S03" name="plan_id" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_S04" name="datum" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_S05" name="dauer_min" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_S06" name="gesamtvolumen" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_S07" name="durchschnitt_rpe" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_S08" name="notizen" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_S09" name="stimmung" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="OP_S01" name="berechneZusammenfassung" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="OP_S02" name="vergleicheMitLetzter" visibility="public"/>
+      </packagedElement>
+
+      <!-- ===== Klasse: LogEintrag ===== -->
+      <packagedElement xmi:type="uml:Class" xmi:id="CL_LOG" name="LogEintrag">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_L01" name="id" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_L02" name="session_id" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_L03" name="uebung_id" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_L04" name="set_nummer" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_L05" name="ist_reps" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_L06" name="ist_haltezeit_sek" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_L07" name="ist_rpe" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_L08" name="ist_gewicht_kg" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_L09" name="notizen" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_L10" name="timestamp" visibility="private"/>
+      </packagedElement>
+
+      <!-- ===== Klasse: FormAnalyse ===== -->
+      <packagedElement xmi:type="uml:Class" xmi:id="CL_FORM" name="FormAnalyse">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_F01" name="id" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_F02" name="user_id" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_F03" name="uebung_id" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_F04" name="video_url" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_F05" name="form_score" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_F06" name="symmetrie_score" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_F07" name="gelenkwinkel" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_F08" name="verbesserungen" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_F09" name="annotiertes_video_url" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_F10" name="created_at" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="OP_F01" name="analyzePose" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="OP_F02" name="berechneSymmetrie" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="OP_F03" name="generiereOverlay" visibility="public"/>
+      </packagedElement>
+
+      <!-- ===== Klasse: WissensEintrag ===== -->
+      <packagedElement xmi:type="uml:Class" xmi:id="CL_WISSEN" name="WissensEintrag">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_W01" name="id" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_W02" name="typ" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_W03" name="titel" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_W04" name="inhalt" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_W05" name="tags" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_W06" name="quelle_url" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_W07" name="embedding" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_W08" name="created_at" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="OP_W01" name="generateEmbedding" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="OP_W02" name="semanticSearch" visibility="public"/>
+      </packagedElement>
+
+      <!-- ===== Klasse: AtlasKI ===== -->
+      <packagedElement xmi:type="uml:Class" xmi:id="CL_KI" name="AtlasKI">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_K01" name="model" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_K02" name="system_prompt" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_K03" name="conversation_history" visibility="private"/>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="AT_K04" name="rag_context_window" visibility="private"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="OP_K01" name="chat" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="OP_K02" name="analyzeForm" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="OP_K03" name="generatePlan" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="OP_K04" name="empfehleProgression" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="OP_K05" name="loadRAGContext" visibility="public"/>
+        <ownedOperation xmi:type="uml:Operation" xmi:id="OP_K06" name="autoDescribeExercise" visibility="public"/>
+      </packagedElement>
+
+      <!-- ===== Assoziationen ===== -->
+      <packagedElement xmi:type="uml:Association" xmi:id="ASSOC_01" name="erstellt" memberEnd="ASSOC_01_e1 ASSOC_01_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_01_e1" type="CL_USER" association="ASSOC_01">
+          <lowerValue xmi:type="uml:LiteralInteger" value="1"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" value="1"/>
+        </ownedEnd>
+        <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_01_e2" type="CL_PLAN" association="ASSOC_01">
+          <lowerValue xmi:type="uml:LiteralInteger" value="0"/>
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" value="*"/>
+        </ownedEnd>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="ASSOC_02" name="enthaelt" memberEnd="ASSOC_02_e1 ASSOC_02_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_02_e1" type="CL_PLAN" association="ASSOC_02"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_02_e2" type="CL_TAG" association="ASSOC_02"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="ASSOC_03" name="beinhaltet" memberEnd="ASSOC_03_e1 ASSOC_03_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_03_e1" type="CL_TAG" association="ASSOC_03"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_03_e2" type="CL_UEB" association="ASSOC_03"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="ASSOC_04" name="hat_vorlage" memberEnd="ASSOC_04_e1 ASSOC_04_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_04_e1" type="CL_UEB" association="ASSOC_04"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_04_e2" type="CL_SETV" association="ASSOC_04"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="ASSOC_05" name="absolviert" memberEnd="ASSOC_05_e1 ASSOC_05_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_05_e1" type="CL_USER" association="ASSOC_05"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_05_e2" type="CL_SESS" association="ASSOC_05"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="ASSOC_06" name="protokolliert" memberEnd="ASSOC_06_e1 ASSOC_06_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_06_e1" type="CL_SESS" association="ASSOC_06"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_06_e2" type="CL_LOG" association="ASSOC_06"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="ASSOC_07" name="referenziert" memberEnd="ASSOC_07_e1 ASSOC_07_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_07_e1" type="CL_LOG" association="ASSOC_07"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_07_e2" type="CL_UEB" association="ASSOC_07"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="ASSOC_08" name="analysiert" memberEnd="ASSOC_08_e1 ASSOC_08_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_08_e1" type="CL_USER" association="ASSOC_08"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_08_e2" type="CL_FORM" association="ASSOC_08"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="ASSOC_09" name="archiviert" memberEnd="ASSOC_09_e1 ASSOC_09_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_09_e1" type="CL_USER" association="ASSOC_09"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_09_e2" type="CL_WISSEN" association="ASSOC_09"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="ASSOC_10" name="nutzt_kontext" memberEnd="ASSOC_10_e1 ASSOC_10_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_10_e1" type="CL_KI" association="ASSOC_10"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_10_e2" type="CL_WISSEN" association="ASSOC_10"/>
+      </packagedElement>
+
+      <packagedElement xmi:type="uml:Association" xmi:id="ASSOC_11" name="fuehrt_aus" memberEnd="ASSOC_11_e1 ASSOC_11_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_11_e1" type="CL_KI" association="ASSOC_11"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_11_e2" type="CL_FORM" association="ASSOC_11"/>
+      </packagedElement>
+
+      <!-- Selbstreferenz Progression -->
+      <packagedElement xmi:type="uml:Association" xmi:id="ASSOC_12" name="progression_von" memberEnd="ASSOC_12_e1 ASSOC_12_e2">
+        <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_12_e1" name="einfacher" type="CL_UEB" association="ASSOC_12"/>
+        <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_12_e2" name="schwerer" type="CL_UEB" association="ASSOC_12"/>
+      </packagedElement>
+
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <diagrams>
+      <diagram xmi:id="DGM_CLS" diagramType="Logical">
+        <model package="PKG_CLS" owner="PKG_CLS"/>
+        <properties name="Atlas Klassendiagramm" type="Logical"/>
+        <elements>
+          <element subject="CL_USER"/>
+          <element subject="CL_PLAN"/>
+          <element subject="CL_TAG"/>
+          <element subject="CL_UEB"/>
+          <element subject="CL_SETV"/>
+          <element subject="CL_SESS"/>
+          <element subject="CL_LOG"/>
+          <element subject="CL_FORM"/>
+          <element subject="CL_WISSEN"/>
+          <element subject="CL_KI"/>
+        </elements>
+      </diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>

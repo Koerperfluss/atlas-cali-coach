@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<XMI xmi.version="2.1" xmlns:UML="http://schema.omg.org/spec/UML/2.1">
+  <XMI.header>
+    <XMI.documentation>
+      <XMI.owner>Atlas App Projekt</XMI.owner>
+      <XMI.exporter>Claude Code</XMI.exporter>
+    </XMI.documentation>
+  </XMI.header>
+  <XMI.content>
+    <UML:Model name="Atlas Sequenzdiagramm - Form Check" xmi.id="SEQ_MODEL_001">
+      <UML:Namespace.ownedElement>
+
+        <UML:Collaboration xmi.id="COLLAB_FORM" name="Form-Check Sequenz">
+          <UML:Namespace.ownedElement>
+
+            <!-- Lifelines -->
+            <UML:ClassifierRole xmi.id="LF_USER" name="Athlet" base="Actor"/>
+            <UML:ClassifierRole xmi.id="LF_APP" name="Atlas App" base="Component"/>
+            <UML:ClassifierRole xmi.id="LF_API" name="FormAnalyse API" base="Component"/>
+            <UML:ClassifierRole xmi.id="LF_VISION" name="Vision AI" base="Component"/>
+            <UML:ClassifierRole xmi.id="LF_CLAUDE" name="Claude API" base="Component"/>
+            <UML:ClassifierRole xmi.id="LF_DB" name="PostgreSQL" base="Component"/>
+            <UML:ClassifierRole xmi.id="LF_STORAGE" name="Object Storage" base="Component"/>
+
+          </UML:Namespace.ownedElement>
+
+          <UML:Collaboration.interaction>
+            <UML:Interaction xmi.id="INT_FORM" name="Video Form-Check">
+              <UML:Interaction.message>
+
+                <!-- 1. User nimmt Video auf -->
+                <UML:Message xmi.id="MSG_01" name="1: videoAufnehmen()" sender="LF_USER" receiver="LF_APP"/>
+
+                <!-- 2. User waehlt Uebung -->
+                <UML:Message xmi.id="MSG_02" name="2: uebungAuswaehlen(uebung_id)" sender="LF_USER" receiver="LF_APP"/>
+
+                <!-- 3. App laedt Video hoch -->
+                <UML:Message xmi.id="MSG_03" name="3: uploadVideo(video_file)" sender="LF_APP" receiver="LF_STORAGE"/>
+                <UML:Message xmi.id="MSG_04" name="4: return video_url" sender="LF_STORAGE" receiver="LF_APP"/>
+
+                <!-- 5. App sendet Analyse-Request -->
+                <UML:Message xmi.id="MSG_05" name="5: analyzeForm(video_url, uebung_id)" sender="LF_APP" receiver="LF_API"/>
+
+                <!-- 6. API ruft Vision AI -->
+                <UML:Message xmi.id="MSG_06" name="6: extractPoseKeypoints(video_url)" sender="LF_API" receiver="LF_VISION"/>
+                <UML:Message xmi.id="MSG_07" name="7: return keypoints[] (33 Landmarks pro Frame)" sender="LF_VISION" receiver="LF_API"/>
+
+                <!-- 8. API berechnet Gelenkwinkel -->
+                <UML:Message xmi.id="MSG_08" name="8: berechneGelenkwinkel(keypoints)" sender="LF_API" receiver="LF_API" note="self-call"/>
+
+                <!-- 9. API berechnet Symmetrie -->
+                <UML:Message xmi.id="MSG_09" name="9: berechneSymmetrie(keypoints_links, keypoints_rechts)" sender="LF_API" receiver="LF_API" note="self-call"/>
+
+                <!-- 10. API fragt Claude fuer Coaching-Feedback -->
+                <UML:Message xmi.id="MSG_10" name="10: generateFeedback(gelenkwinkel, symmetrie, uebung_referenz)" sender="LF_API" receiver="LF_CLAUDE"/>
+                <UML:Message xmi.id="MSG_11" name="11: return coaching_feedback + verbesserungen[]" sender="LF_CLAUDE" receiver="LF_API"/>
+
+                <!-- 12. API generiert annotiertes Video -->
+                <UML:Message xmi.id="MSG_12" name="12: generiereOverlay(video_url, keypoints, winkel)" sender="LF_API" receiver="LF_VISION"/>
+                <UML:Message xmi.id="MSG_13" name="13: return annotated_video_url" sender="LF_VISION" receiver="LF_API"/>
+
+                <!-- 14. Upload annotiertes Video -->
+                <UML:Message xmi.id="MSG_14" name="14: uploadAnnotatedVideo(annotated_video)" sender="LF_API" receiver="LF_STORAGE"/>
+
+                <!-- 15. Ergebnis speichern -->
+                <UML:Message xmi.id="MSG_15" name="15: saveFormAnalyse(result)" sender="LF_API" receiver="LF_DB"/>
+
+                <!-- 16. Return an App -->
+                <UML:Message xmi.id="MSG_16" name="16: return FormAnalyse(score, symmetrie, feedback, video)" sender="LF_API" receiver="LF_APP"/>
+
+                <!-- 17. Anzeige -->
+                <UML:Message xmi.id="MSG_17" name="17: zeigeErgebnis(annotiertes_video, score, verbesserungen)" sender="LF_APP" receiver="LF_USER"/>
+
+              </UML:Interaction.message>
+            </UML:Interaction>
+          </UML:Collaboration.interaction>
+        </UML:Collaboration>
+
+      </UML:Namespace.ownedElement>
+    </UML:Model>
+  </XMI.content>
+</XMI>

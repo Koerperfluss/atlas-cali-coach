@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Claude Code" exporterVersion="1.0"/>
+  <uml:Model xmi:type="uml:Model" name="Atlas_State_Model" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_STATE" name="Atlas Zustandsmodell">
+
+      <packagedElement xmi:type="uml:StateMachine" xmi:id="SM_SESSION" name="TrainingsSessionLebenszyklus">
+
+        <region xmi:type="uml:Region" xmi:id="REG_MAIN" name="Main">
+
+          <!-- Pseudostate Initial -->
+          <subvertex xmi:type="uml:Pseudostate" xmi:id="PS_INIT" name="Initial" kind="initial"/>
+
+          <!-- States -->
+          <subvertex xmi:type="uml:State" xmi:id="ST_IDLE" name="Idle">
+            <entry xmi:type="uml:OpaqueBehavior" xmi:id="ENT_IDLE" name="Dashboard anzeigen heutigen Plan laden"/>
+          </subvertex>
+
+          <subvertex xmi:type="uml:State" xmi:id="ST_PLAN_SEL" name="PlanGewaehlt">
+            <entry xmi:type="uml:OpaqueBehavior" xmi:id="ENT_PLAN" name="Uebungsliste laden Timer vorbereiten"/>
+          </subvertex>
+
+          <subvertex xmi:type="uml:State" xmi:id="ST_ACTIVE" name="TrainingAktiv">
+            <entry xmi:type="uml:OpaqueBehavior" xmi:id="ENT_ACTIVE" name="Session-Timer starten erste Uebung anzeigen"/>
+          </subvertex>
+
+          <subvertex xmi:type="uml:State" xmi:id="ST_SET" name="SetAusgefuehrt">
+            <entry xmi:type="uml:OpaqueBehavior" xmi:id="ENT_SET" name="Set-Counter anzeigen Reps/Zeit tracken"/>
+          </subvertex>
+
+          <subvertex xmi:type="uml:State" xmi:id="ST_PAUSE" name="PauseZwischenSets">
+            <entry xmi:type="uml:OpaqueBehavior" xmi:id="ENT_PAUSE" name="Pause-Timer starten naechstes Set vorbereiten"/>
+          </subvertex>
+
+          <subvertex xmi:type="uml:State" xmi:id="ST_LOG" name="SetLoggen">
+            <entry xmi:type="uml:OpaqueBehavior" xmi:id="ENT_LOG" name="Reps Haltezeit RPE Eingabefelder anzeigen"/>
+          </subvertex>
+
+          <subvertex xmi:type="uml:State" xmi:id="ST_NEXT_EX" name="NaechsteUebung">
+            <entry xmi:type="uml:OpaqueBehavior" xmi:id="ENT_NEXT" name="Uebungswechsel neues Video laden"/>
+          </subvertex>
+
+          <subvertex xmi:type="uml:State" xmi:id="ST_SUMMARY" name="SessionZusammenfassung">
+            <entry xmi:type="uml:OpaqueBehavior" xmi:id="ENT_SUMMARY" name="Volumen Dauer RPE berechnen KI-Empfehlung holen"/>
+          </subvertex>
+
+          <!-- Final -->
+          <subvertex xmi:type="uml:FinalState" xmi:id="FS_DONE" name="SessionBeendet"/>
+
+          <!-- Transitions -->
+          <transition xmi:type="uml:Transition" xmi:id="TR_01" source="PS_INIT" target="ST_IDLE"/>
+          <transition xmi:type="uml:Transition" xmi:id="TR_02" source="ST_IDLE" target="ST_PLAN_SEL" name="PlanAuswaehlen"/>
+          <transition xmi:type="uml:Transition" xmi:id="TR_03" source="ST_PLAN_SEL" target="ST_ACTIVE" name="TrainingStarten"/>
+          <transition xmi:type="uml:Transition" xmi:id="TR_04" source="ST_ACTIVE" target="ST_SET" name="SetBeginnen"/>
+          <transition xmi:type="uml:Transition" xmi:id="TR_05" source="ST_SET" target="ST_LOG" name="SetBeendet"/>
+          <transition xmi:type="uml:Transition" xmi:id="TR_06" source="ST_LOG" target="ST_PAUSE" name="GespeichertWeitereSets"/>
+          <transition xmi:type="uml:Transition" xmi:id="TR_07" source="ST_PAUSE" target="ST_SET" name="PauseAbgelaufen"/>
+          <transition xmi:type="uml:Transition" xmi:id="TR_08" source="ST_LOG" target="ST_NEXT_EX" name="LetzesSetDerUebung"/>
+          <transition xmi:type="uml:Transition" xmi:id="TR_09" source="ST_NEXT_EX" target="ST_SET" name="WeitereUebungen"/>
+          <transition xmi:type="uml:Transition" xmi:id="TR_10" source="ST_NEXT_EX" target="ST_SUMMARY" name="LetzteUebungFertig"/>
+          <transition xmi:type="uml:Transition" xmi:id="TR_11" source="ST_SUMMARY" target="FS_DONE" name="Bestaetigt"/>
+          <transition xmi:type="uml:Transition" xmi:id="TR_ABORT" source="ST_ACTIVE" target="ST_SUMMARY" name="TrainingAbbrechen"/>
+          <transition xmi:type="uml:Transition" xmi:id="TR_BACK" source="ST_PLAN_SEL" target="ST_IDLE" name="Zurueck"/>
+
+        </region>
+
+      </packagedElement>
+
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <diagrams>
+      <diagram xmi:id="DGM_STATE" diagramType="State">
+        <model package="PKG_STATE" owner="SM_SESSION"/>
+        <properties name="Atlas Zustandsdiagramm TrainingsSession" type="State"/>
+      </diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>

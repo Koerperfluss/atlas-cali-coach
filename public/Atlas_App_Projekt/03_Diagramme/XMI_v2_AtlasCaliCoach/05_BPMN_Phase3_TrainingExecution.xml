@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Claude Code" exporterVersion="1.0" comment="BPMN Phase 3: Training Execution mit ZNS Kill-Switch"/>
+  <uml:Model xmi:type="uml:Model" name="BPMN_Phase3" visibility="public">
+    <packagedElement xmi:type="uml:Package" xmi:id="PKG_BPMN3" name="BPMN Phase 3 Training Execution">
+
+      <packagedElement xmi:type="uml:Activity" xmi:id="ACT_BPMN3" name="Training Execution Loop">
+
+        <group xmi:type="uml:ActivityPartition" xmi:id="L3_USER" name="Athlet"/>
+        <group xmi:type="uml:ActivityPartition" xmi:id="L3_UI" name="LogbookGrid UI"/>
+        <group xmi:type="uml:ActivityPartition" xmi:id="L3_SESSION" name="SessionManager"/>
+        <group xmi:type="uml:ActivityPartition" xmi:id="L3_ZNS" name="ZNSManager"/>
+        <group xmi:type="uml:ActivityPartition" xmi:id="L3_SSC" name="SSCEngine"/>
+
+        <node xmi:type="uml:InitialNode" xmi:id="P3_START" name="Workout Start"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P3_A01" name="Lade_heutigen_Plan_aus_ProfileManager" inPartition="L3_SESSION"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P3_A02" name="Zeige_erste_Uebung" inPartition="L3_UI"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P3_A03" name="Set_ausfuehren" inPartition="L3_USER"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P3_A04" name="Eingabe_Reps_Load_RPE_Pain_Slider" inPartition="L3_UI"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P3_A05" name="emit_SetCompleteEvent" inPartition="L3_UI"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P3_A06" name="syncronisiere_Set_State" inPartition="L3_SESSION"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P3_A07" name="berechne_TUT_und_Prilepin" inPartition="L3_SSC"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P3_A08" name="berechne_neural_Fatigue_72h_Window" inPartition="L3_ZNS"/>
+        <node xmi:type="uml:DecisionNode" xmi:id="P3_DEC1" name="ZNS_Ueberlastung_p_gt_threshold"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P3_A09" name="KILL_SWITCH_Stop_Alert" inPartition="L3_ZNS"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P3_A10" name="zeige_STOP_Modal_im_UI" inPartition="L3_UI"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P3_A11" name="logge_Set_im_LogbookContext" inPartition="L3_SESSION"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P3_A12" name="starte_Pause_Timer_aus_SSC_Empfehlung" inPartition="L3_UI"/>
+        <node xmi:type="uml:DecisionNode" xmi:id="P3_DEC2" name="weitere_Sets_in_Uebung"/>
+        <node xmi:type="uml:DecisionNode" xmi:id="P3_DEC3" name="weitere_Uebungen_im_Plan"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P3_A13" name="naechste_Uebung_laden" inPartition="L3_UI"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P3_A14" name="SessionSummary_berechnen" inPartition="L3_SESSION"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P3_A15" name="Volumen_Dauer_RPE_aggregieren" inPartition="L3_SESSION"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P3_A16" name="Update_72h_ZNS_Recovery_Score" inPartition="L3_ZNS"/>
+        <node xmi:type="uml:OpaqueAction" xmi:id="P3_A17" name="zeige_Summary_an_User" inPartition="L3_UI"/>
+        <node xmi:type="uml:ActivityFinalNode" xmi:id="P3_END" name="Workout Ende"/>
+
+        <edge xmi:type="uml:ControlFlow" xmi:id="P3_E00" source="P3_START" target="P3_A01"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P3_E01" source="P3_A01" target="P3_A02"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P3_E02" source="P3_A02" target="P3_A03"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P3_E03" source="P3_A03" target="P3_A04"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P3_E04" source="P3_A04" target="P3_A05"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P3_E05" source="P3_A05" target="P3_A06"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P3_E06" source="P3_A06" target="P3_A07"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P3_E07" source="P3_A06" target="P3_A08"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P3_E08" source="P3_A08" target="P3_DEC1"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P3_E09" source="P3_DEC1" target="P3_A09" name="ja"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P3_E10" source="P3_A09" target="P3_A10"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P3_E11" source="P3_A10" target="P3_A14"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P3_E12" source="P3_DEC1" target="P3_A11" name="nein"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P3_E13" source="P3_A11" target="P3_A12"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P3_E14" source="P3_A12" target="P3_DEC2"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P3_E15" source="P3_DEC2" target="P3_A03" name="ja"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P3_E16" source="P3_DEC2" target="P3_DEC3" name="nein"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P3_E17" source="P3_DEC3" target="P3_A13" name="ja"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P3_E18" source="P3_A13" target="P3_A02"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P3_E19" source="P3_DEC3" target="P3_A14" name="nein"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P3_E20" source="P3_A14" target="P3_A15"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P3_E21" source="P3_A15" target="P3_A16"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P3_E22" source="P3_A16" target="P3_A17"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="P3_E23" source="P3_A17" target="P3_END"/>
+
+      </packagedElement>
+
+    </packagedElement>
+  </uml:Model>
+  <xmi:Extension extender="Enterprise Architect" extenderID="6.5">
+    <diagrams>
+      <diagram xmi:id="DGM_BPMN3" diagramType="Activity">
+        <model package="PKG_BPMN3" owner="ACT_BPMN3"/>
+        <properties name="BPMN Phase 3 Training Execution" type="Activity"/>
+      </diagram>
+    </diagrams>
+  </xmi:Extension>
+</xmi:XMI>
