@@ -67,7 +67,7 @@ export const LibraryView: React.FC = () => {
         <div className="space-y-8 pb-10">
             <header>
                 <h2 className="text-3xl font-bold text-white italic tracking-tight uppercase">Knowledge Base</h2>
-                <p className="text-gray-500 text-sm mt-1 uppercase font-black tracking-widest italic">Barbulls Evidence-Based Research</p>
+                <p className="text-gray-500 text-sm mt-1 uppercase font-black tracking-widest italic">Cali Coach Atlas Evidence-Based Research</p>
             </header>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

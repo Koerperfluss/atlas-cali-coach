@@ -562,7 +562,7 @@ export default function App() {
             <div className="w-9 h-9 rounded-full bg-[#f59e0b] flex items-center justify-center shadow-lg shadow-[#f59e0b]/20 text-black font-black italic">A</div>
             <div>
               <h1 className="text-sm font-black text-white tracking-widest leading-none uppercase">ATLAS AI</h1>
-              <p className="text-[7.5px] font-black text-[#f59e0b] uppercase tracking-[0.2em] mt-1">BARBULLS v4.0 System</p>
+              <p className="text-[7.5px] font-black text-[#f59e0b] uppercase tracking-[0.2em] mt-1">CALI COACH ATLAS v4.0 System</p>
             </div>
           </div>
 

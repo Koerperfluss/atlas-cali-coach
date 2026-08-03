@@ -86,7 +86,7 @@ export const Onboarding = ({ onComplete }: { onComplete: (profile: UserProfile) 
                     responseText = "Bitte gib deinen Gemini API-Key direkt in das Textfeld ein.";
                 }
             } else {
-                responseText = "Alles klar, wir nutzen das integrierte lokale Expertensystem (BARBULLS v4.0 Matrix).\n\nWelche isometrischen Skills möchtest du meistern? Wähle deine Hauptprojekte für Schub- und Zugkraft.";
+                responseText = "Alles klar, wir nutzen das integrierte lokale Expertensystem (CALI COACH ATLAS v4.0 Matrix).\n\nWelche isometrischen Skills möchtest du meistern? Wähle deine Hauptprojekte für Schub- und Zugkraft.";
             }
             nextStep = 'ask_goals';
             nextOptions = ["Planche & Front Lever", "Handstand & Front Lever", "Planche & Human Flag"];

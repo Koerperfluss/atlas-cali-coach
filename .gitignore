@@ -33,3 +33,10 @@ dist-ssr
 *.jpg
 *.jpeg
 *.gif
+
+# Build & Env
+build/
+.env
+
+# Leaked compiled bundles
+cali-logbook_files/

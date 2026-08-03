@@ -1,6 +1,7 @@
 {
   "hosting": {
     "public": "dist",
+    "site": "cali-coach-atlas",
     "ignore": [
       "firebase.json",
       "**/.*",
