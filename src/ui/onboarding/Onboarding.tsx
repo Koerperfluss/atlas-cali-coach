@@ -10,6 +10,37 @@ interface ChatMessage {
     actionType?: 'api_key' | 'biometrics' | 'injuries' | 'confirm';
 }
 
+// --- Intelligente Biometrie-Extraktion (liest aus Freitext/eingefügten Plänen) ---
+function parseBiometrics(text: string): { weight?: number; height?: number; armSpan?: number; torsoLength?: number } {
+    const out: { weight?: number; height?: number; armSpan?: number; torsoLength?: number } = {};
+
+    // Gewicht: erste Zahl direkt vor "kg" (z. B. "89 kg" in einem eingefügten Plan)
+    const w = text.match(/(\d+(?:[,.]\d+)?)\s*kg/i);
+    if (w) out.weight = Math.round(parseFloat(w[1].replace(',', '.')));
+
+    // Alle cm-Werte sammeln
+    const cms = Array.from(text.matchAll(/(\d+(?:[,.]\d+)?)\s*cm/ig))
+        .map(m => parseFloat(m[1].replace(',', '.')));
+
+    if (cms.length) {
+        // Höhe: plausibel 150–220 cm (ignoriert z. B. "25 cm Barren")
+        const height = cms.find(v => v >= 150 && v <= 220);
+        if (height) out.height = Math.round(height);
+        // Armspannweite: plausibel 150–235 cm (bevorzugt Wert > Höhe, sonst ≈ Höhe)
+        const arms = cms.filter(v => v >= 150 && v <= 235);
+        if (arms.length) {
+            const taller = arms.find(a => out.height && a > out.height);
+            if (taller) out.armSpan = Math.round(taller);
+            else if (out.height) out.armSpan = out.height;
+            else out.armSpan = Math.round(arms[arms.length - 1]);
+        }
+        // Rumpflänge: plausibel 40–100 cm
+        const torso = cms.find(v => v >= 40 && v <= 100);
+        if (torso) out.torsoLength = Math.round(torso);
+    }
+    return out;
+}
+
 export const Onboarding = ({ onComplete, onSkip }: { onComplete: (profile: UserProfile) => void; onSkip?: () => void }) => {
     const [messages, setMessages] = useState<ChatMessage[]>([]);
     const [input, setInput] = useState('');
@@ -99,28 +130,30 @@ export const Onboarding = ({ onComplete, onSkip }: { onComplete: (profile: UserP
             
             setAthleteData(updatedData);
             nextStep = 'ask_biometrics';
-            responseText = `Ausgezeichnet. Für ${updatedData.targetPushSkill === 'planche' ? 'Planche (Schub)' : 'Handstand (Überkopf)'} und ${updatedData.targetPullSkill === 'front_lever' ? 'Front Lever (Zug)' : 'Human Flag'} spielen deine körperlichen Hebel eine entscheidende mechanische Rolle.\n\nLaut MDPI-Biomechanik-Modellen bestimmt das Verhältnis von Rumpflänge zu Armspannweite den Lastarm beim Planche-Lean und FL-Hold. Bitte gib mir deine Biometrie an:\n\nFormat: Gewicht (kg), Höhe (cm), Armspannweite (cm), Rumpflänge (cm).\n(z.B. "75kg, 180cm, 180cm, 70cm")`;
+            responseText = `Ausgezeichnet. Für ${updatedData.targetPushSkill === 'planche' ? 'Planche (Schub)' : 'Handstand (Überkopf)'} und ${updatedData.targetPullSkill === 'front_lever' ? 'Front Lever (Zug)' : 'Human Flag'} spielen deine körperlichen Hebel eine entscheidende mechanische Rolle.\n\nLaut MDPI-Biomechanik-Modellen bestimmt das Verhältnis von Rumpflänge zu Armspannweite den Lastarm beim Planche-Lean und FL-Hold. Bitte gib mir deine Biometrie an:\n\nDu kannst sie einfach formlos angeben, z. B. "89 kg, 186 cm" – oder **deinen Trainingsplan / deine Zusammenfassung hier einfügen** (ich lese die Werte automatisch heraus). Optional auch: Armspannweite und Rumpflänge in cm.`;
             nextOptions = ["75kg, 180cm, 180cm, 70cm (Standard)", "92kg, 185cm, 185cm, 72cm (Schwergewicht)"];
         } 
         else if (chatStep === 'ask_biometrics') {
-            // Parse biometrics
-            const nums = userText.match(/\d+/g);
-            if (nums && nums.length >= 4) {
-                updatedData.weight = parseInt(nums[0]);
-                updatedData.height = parseInt(nums[1]);
-                updatedData.armSpan = parseInt(nums[2]);
-                updatedData.torsoLength = parseInt(nums[3]);
-            }
-            
+            // Intelligente Extraktion: liest aus Alltagssprache + zuvor eingefügten Plänen
+            const priorText = messages.filter(m => m.sender === 'athlete').map(m => m.text).join('\n');
+            const bio = parseBiometrics(priorText + '\n' + userText);
+            if (bio.weight) updatedData.weight = bio.weight;
+            if (bio.height) updatedData.height = bio.height;
+            if (bio.armSpan) updatedData.armSpan = bio.armSpan;
+            if (bio.torsoLength) updatedData.torsoLength = bio.torsoLength;
+
+            setAthleteData(updatedData);
+
             // Calculate Leverage Torque Factor
             const heightRatio = updatedData.height / 180;
             const armSpanRatio = updatedData.armSpan / 180;
             const torsoRatio = updatedData.torsoLength / 70;
             const leverageFactor = (updatedData.weight / 75) * (1.0 + (heightRatio - 1.0) * 0.14) * (1.0 + (armSpanRatio - 1.0) * 0.105) * (1.0 + (torsoRatio - 1.0) * 0.085);
-            
-            setAthleteData(updatedData);
+
+            const used = `Ich habe aus deinen Angaben folgende Werte erkannt:\n• Gewicht: ${updatedData.weight} kg\n• Größe: ${updatedData.height} cm\n• Armspannweite: ${updatedData.armSpan} cm\n• Rumpflänge: ${updatedData.torsoLength} cm\n\n`;
+
             nextStep = 'ask_injuries';
-            responseText = `Analyse der Hebelverhältnisse abgeschlossen:\n\nDein mechanischer Skalierungsfaktor liegt bei ${leverageFactor.toFixed(2)}x der Referenzlast.\n${leverageFactor > 1.15 ? '⚠️ Hohe mechanische Drehmomente an Schulter/Ellbogen durch hohes Gewicht/lange Glieder. Wir müssen die Last über Bänder degressiv steuern.' : '✅ Günstige mechanische Hebel für isometrische Halteübungen. Schnellerer Kraftübertrag zu erwarten.'}\n\nHast du eine Vorgeschichte von Verletzungen oder Gelenkschmerzen? (Schulter, Ellbogen, Handgelenk, LWS/Hüfte)`;
+            responseText = `Analyse der Hebelverhältnisse abgeschlossen.\n\n${used}Dein mechanischer Skalierungsfaktor liegt bei ${leverageFactor.toFixed(2)}x der Referenzlast.\n${leverageFactor > 1.15 ? '⚠️ Hohe mechanische Drehmomente an Schulter/Ellbogen durch hohes Gewicht/lange Glieder. Wir müssen die Last über Bänder degressiv steuern.' : '✅ Günstige mechanische Hebel für isometrische Halteübungen. Schnellerer Kraftübertrag zu erwarten.'}\n\nHast du eine Vorgeschichte von Verletzungen oder Gelenkschmerzen? (Schulter, Ellbogen, Handgelenk, LWS/Hüfte)`;
             nextOptions = ["Keine Verletzungen", "Schulter-Impingement", "Ellbogen-Sehnenreizung", "LWS QL Tightness"];
         } 
         else if (chatStep === 'ask_injuries') {
