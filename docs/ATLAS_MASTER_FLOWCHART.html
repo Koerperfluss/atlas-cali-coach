@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATLAS AI Coaching App — Master Enterprise Flowchart v4.0</title>
+<style>
+  :root{
+    --primary:#f59e0b; --primary-dim:#92400e; --bg:#030303; --bg1:#0f0f0f;
+    --bg2:#1a1a1a; --bg3:#252525; --border:rgba(255,255,255,.06);
+    --text:#e4e4e7; --muted:#71717a;
+    --phase1:#3b82f6; --phase2:#8b5cf6; --phase3:#10b981; --phase4:#f59e0b;
+    --kill:#ef4444; --vision:#06b6d4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+  header{border-bottom:1px solid var(--border);padding:18px 32px;display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,.8);backdrop-filter:blur(20px);position:sticky;top:0;z-index:100;flex-wrap:wrap;gap:10px}
+  .logo{display:flex;align-items:center;gap:14px}
+  .dot{width:34px;height:34px;background:var(--primary);border-radius:50%;box-shadow:0 0 26px rgba(245,158,11,.6)}
+  .logo-title{font-size:18px;font-weight:900;color:#fff;letter-spacing:-.3px}
+  .logo-sub{font-size:9px;color:var(--muted);font-weight:700;letter-spacing:.3em;text-transform:uppercase}
+  .badge{font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:6px 16px;border:1px solid var(--primary);color:var(--primary);border-radius:20px}
+  nav{display:flex;gap:4px;padding:12px 32px;background:var(--bg1);border-bottom:1px solid var(--border);overflow-x:auto;flex-wrap:wrap}
+  nav button{font:800 10px/1 'Inter';letter-spacing:.16em;text-transform:uppercase;padding:10px 16px;border-radius:12px;border:none;cursor:pointer;background:transparent;color:var(--muted);transition:.2s;white-space:nowrap}
+  nav button:hover{color:#fff;background:rgba(255,255,255,.05)}
+  nav button.active{background:var(--primary);color:#000;box-shadow:0 0 20px rgba(245,158,11,.3)}
+  main{padding:28px 32px 60px;max-width:1500px;margin:0 auto}
+  .view{display:none}.view.active{display:block}
+  .section-title{font-size:26px;font-weight:900;letter-spacing:-1px;color:#fff;margin-bottom:4px}
+  .section-sub{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.28em;text-transform:uppercase;margin-bottom:26px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+  .card{background:var(--bg1);border:1px solid var(--border);border-radius:16px;padding:16px}
+  .pill{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:20px;margin-bottom:10px}
+  .pill.live{background:rgba(16,185,129,.12);color:#34d399;border:1px solid rgba(16,185,129,.3)}
+  .pill.stub{background:rgba(6,182,212,.12);color:#06b6d4;border:1px solid rgba(6,182,212,.3)}
+  .pill.planned{background:rgba(245,158,11,.12);color:var(--primary);border:1px solid rgba(245,158,11,.3)}
+  .pill.kill{background:rgba(239,68,68,.14);color:#f87171;border:1px solid rgba(239,68,68,.35)}
+  .card h3{font-size:14px;font-weight:800;color:#fff;margin-bottom:6px}
+  .card p{font-size:11.5px;color:var(--muted);line-height:1.6}
+  .card p b{color:var(--text)}
+  .flow{display:flex;flex-direction:column;gap:0;position:relative}
+  .phase{display:flex;gap:18px;padding:16px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+  .ph-num{font:900 40px/1 'JetBrains Mono',monospace;opacity:.14;min-width:70px;color:var(--text)}
+  .ph-body{flex:1}
+  .ph-name{font-size:14px;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:.06em}
+  .steps{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .step{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;min-width:180px;flex:1 1 200px}
+  .step .s-label{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--primary);margin-bottom:4px}
+  .step .s-title{font-size:12px;font-weight:700;color:#fff;margin-bottom:3px}
+  .step .s-desc{font-size:10.5px;color:var(--muted);line-height:1.5}
+  .step .s-owner{font-size:9px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:6px}
+  .arrow{text-align:center;color:var(--muted);font-size:16px;padding:2px 0}
+  .dataflow{display:flex;flex-direction:column;gap:0}
+  .df{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
+  .df .from{font:700 12px 'JetBrains Mono',monospace;color:var(--phase3)}
+  .df .to{font:700 12px 'JetBrains Mono',monospace;color:var(--phase2)}
+  .df .mid{flex:1;min-width:200px}
+  .df .mid .desc{font-size:11px;color:var(--muted);line-height:1.5}
+  .df .mid .type{font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);margin-bottom:3px}
+  .df .sig{font-size:10px;color:var(--text);font-family:'JetBrains Mono',monospace;background:var(--bg2);padding:4px 8px;border-radius:8px;border:1px solid var(--border)}
+  .kb{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .kb .card{background:var(--bg1)}
+  .disc{background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(59,130,246,.10));border:1px solid rgba(245,158,11,.3);border-radius:14px;padding:16px;margin-bottom:20px}
+  .disc .t{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--primary);margin-bottom:6px}
+  .disc p{font-size:12px;color:var(--text);line-height:1.65}
+  table{width:100%;border-collapse:collapse;font-size:11.5px}
+  th{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--border)}
+  td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text)}
+  td.muted{color:var(--muted)}
+  .tag{display:inline-block;font-size:9px;font-weight:800;padding:3px 8px;border-radius:6px;margin-right:6px;margin-bottom:4px}
+  .stat{font-size:22px;font-weight:900;color:#fff}
+  .stat span{font-size:11px;font-weight:600;color:var(--muted)}
+  ul.docs li{list-style:none;padding:9px 12px;border:1px solid var(--border);border-radius:12px;background:var(--bg1);margin-bottom:8px;font-size:12px;color:var(--text)}
+  ul.docs li b{color:var(--primary)}
+  ul.docs li p{margin-top:3px;color:var(--muted);font-size:11px}
+  .loop{background:rgba(6,182,212,.07);border:1px solid rgba(6,182,212,.25);border-radius:14px;padding:14px;margin-top:16px;font-size:11.5px;color:var(--text);line-height:1.6}
+  h4.kb-label{font-size:12px;font-weight:800;color:var(--vision);text-transform:uppercase;letter-spacing:.1em;margin:4px 0 6px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><div class="dot"></div><div><div class="logo-title">ATLAS AI Coach</div><div class="logo-sub">Enterprise Architecture · BARBULLS v4.0</div></div></div>
+  <div class="badge">EA Master Flowchart · 2026</div>
+</header>
+
+<nav>
+  <button class="active" onclick="showView('overview')">Übersicht</button>
+  <button onclick="showView('bpmn')">BPMN Phasen</button>
+  <button onclick="showView('onboarding')">Onboarding Flow</button>
+  <button onclick="showView('c4')">C4 Komponenten</button>
+  <button onclick="showView('data')">Datenfluss</button>
+  <button onclick="showView('kbase')">Knowledge Base</button>
+  <button onclick="showView('stack')">Tech Stack</button>
+</nav>
+
+<main>
+
+<!-- ============ ÜBERSICHT ============ -->
+<section id="view-overview" class="view active">
+  <div class="section-title">System Übersicht</div>
+  <div class="section-sub">Hub-and-Spoke Architektur · 4 Phasen · 3 Layer</div>
+  <div class="grid g4" style="margin-bottom:20px">
+    <div class="card"><div class="stat">4<span> BPMN Phasen</span></div></div>
+    <div class="card"><div class="stat">16<span> EA Pakete</span></div></div>
+    <div class="card"><div class="stat">11<span> Kern-Komponenten</span></div></div>
+    <div class="card"><div class="stat">72h<span> ZNS Recovery Window</span></div></div>
+  </div>
+
+  <div class="section-sub">UI Layer — ModularShell</div>
+  <div class="grid g4" style="margin-bottom:20px">
+    <div class="card"><div class="pill live">Coach</div><h3>🤖 COACH</h3><p>AI Cues + Vision</p></div>
+    <div class="card"><div class="pill live">Logbuch</div><h3>📓 LOGBUCH</h3><p>Sets + Pain Tracking</p></div>
+    <div class="card"><div class="pill live">Datenbank</div><h3>🗃 DATABASE</h3><p>Übungsbibliothek</p></div>
+    <div class="card"><div class="pill live">Übersicht</div><h3>📊 OVERVIEW</h3><p>ZNS + SSC Dashboard</p></div>
+  </div>
+
+  <div class="section-sub">Engine Layer — Domain Engines</div>
+  <div class="grid g3" style="margin-bottom:20px">
+    <div class="card"><div class="pill live">Live</div><h3>⚡ SessionManager</h3><p>Workout State Machine · 12-Set Limit</p></div>
+    <div class="card"><div class="pill kill">Kritisch</div><h3>🧠 ZNSManager + Kill-Switch</h3><p>72h Neural Recovery · CNS Stop-Alert</p></div>
+    <div class="card"><div class="pill live">Live</div><h3>📐 SSCEngine</h3><p>TUT Analysis · Prilepin 60–70% Zone</p></div>
+    <div class="card"><div class="pill stub">Stub</div><h3>📹 VisionInterface</h3><p>Gelenkwinkel · Weak-Link-Analyse</p></div>
+  </div>
+
+  <div class="section-sub">Data Layer — Knowledge &amp; Persistence</div>
+  <div class="grid g3">
+    <div class="card"><div class="pill live">Live</div><h3>📚 ATLAS_KNOWLEDGE_BASE</h3><p>Wissens-Graph: ZNS, SSC, Biomechanik, Isometrie, Evidenz-Kompendium</p></div>
+    <div class="card"><div class="pill live">Live</div><h3>🏋️ ExerciseDB</h3><p>Biomechanisch getaggt: Muskeln, Gelenke, ZNS-Faktor, Skills, Media-Links</p></div>
+    <div class="card"><div class="pill live">Live</div><h3>👤 ProfileManager</h3><p>92kg Baseline, LUF-Level, Verletzungshistorie, Ziele, Sprache</p></div>
+  </div>
+</section>
+
+<!-- ============ BPMN ============ -->
+<section id="view-bpmn" class="view">
+  <div class="section-title">BPMN 2.0 Prozessfluss</div>
+  <div class="section-sub">4 chronologische Phasen · End-to-End Lifecycle</div>
+
+  <div class="flow">
+    <div class="phase">
+      <div class="ph-num">01</div>
+      <div class="ph-body">
+        <div class="ph-name" style="color:var(--phase1)">Data Ingestion</div>
+        <div class="steps">
+          <div class="step"><div class="s-label">Ordner-Scan</div><div class="s-title">📂 Hintergrundprozess</div><div class="s-desc">System durchsucht ~20 Quellordner: Studien, PDFs, Trainingspläne, Knowledge-Base-Unterordner</div></div>
+          <div class="step"><div class="s-label">EBM Extraktion</div><div class="s-title">🔬 Analyse</div><div class="s-desc">Evidenzbasierte Studien zu SSC, ZNS-Adaptation, Isometrie, Prilepin werden extrahiert und analysiert</div></div>
+          <div class="step"><div class="s-label">Knowledge Graph Build</div><div class="s-title">🧠 Wissens-Matrix</div><div class="s-desc">Biomechanische Entscheidungsbäume werden gebaut und in die Knowledge Base integriert</div></div>
+          <div class="step"><div class="s-label">ExerciseDB Ingestion</div><div class="s-title">🏋️ Biomechanik</div><div class="s-desc">Biomechanisches Tagging: Zielgelenke, Muskeln, ZNS-Faktor, Skill-Level, Media-Referenzen</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="arrow">↓ Daten bereit → Starte Onboarding</div>
+
+    <div class="phase">
+      <div class="ph-num">02</div>
+      <div class="ph-body">
+        <div class="ph-name" style="color:var(--phase2)">Onboarding &amp; Plan</div>
+        <div class="steps">
+          <div class="step"><div class="s-label">Atlas Coach Interview</div><div class="s-title">💬 Gesprächsführung</div><div class="s-desc">Interaktives Onboarding via Atlas AI Coach, führt durch die komplette Anamnese mit vollem Wissen aus der KB</div></div>
+          <div class="step"><div class="s-label">Metriken erfassen</div><div class="s-title">📋 ProfileManager</div><div class="s-desc">Gewicht (92kg Baseline), LUF-Level, Verletzungshistorie (Hüfte, Schulter), Trainingsziele, Erfahrung</div></div>
+          <div class="step"><div class="s-label">Plan Generierung</div><div class="s-title">📅 Adaptive Planning</div><div class="s-desc">12-Set Dual-Skill Trainingsplan, GTG-Logik, individuell angepasst an Profil und Verletzungsstatus</div></div>
+          <div class="step"><div class="s-label">Logbuch erstellen</div><div class="s-title">📓 LogbookGrid</div><div class="s-desc">Vollständig individualisiertes Logbuch wird generiert, Exercise DB verlinkt</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="arrow">↓ Plan aktiv → Starte Training Execution Loop</div>
+
+    <div class="phase">
+      <div class="ph-num">03</div>
+      <div class="ph-body">
+        <div class="ph-name" style="color:var(--phase3)">Training Execution</div>
+        <div class="steps">
+          <div class="step"><div class="s-label">Session Start</div><div class="s-title">▶️ SessionManager</div><div class="s-desc">User lädt aktiven Trainingstag. initializeSession(). ZNS-Baseline geladen</div></div>
+          <div class="step"><div class="s-label">Set Logging</div><div class="s-title">✍️ LogbookGrid</div><div class="s-desc">Echtzeit-Eingabe: Reps, Last (kg), Live-Pain-Slider (0–10). logSet() pro Set</div></div>
+          <div class="step"><div class="s-label">SSC Berechnung</div><div class="s-title">📐 SSCEngine</div><div class="s-desc">TUT-Effizienz und Prilepin-Zone (Sweetspot 60–70% Intensität)</div></div>
+          <div class="step"><div class="s-label">ZNS Fatigue Calc</div><div class="s-title">🧠 ZNSManager</div><div class="s-desc">CNS-Drive &amp; systemische Erschöpfung. 72h Recovery-Fenster</div></div>
+          <div class="step" style="border-color:rgba(239,68,68,.4)"><div class="s-label" style="color:var(--kill)">ZNS-Überlastung?</div><div class="s-title">⚠️ Score &gt; Schwelle ODER Pain ≥ 8</div><div class="s-desc">JA → Kill-Switch 🔴 | NEIN → Nächster Set</div></div>
+          <div class="step" style="border-color:rgba(239,68,68,.6);background:var(--bg2)"><div class="s-label" style="color:var(--kill)">🛑 Kill-Switch Trigger</div><div class="s-title">Neural Stop</div><div class="s-desc">ZNSManager sendet Stop-Alert → SessionManager sperrt UI-Grid. Alert als latestAlert im Logbuch</div></div>
+          <div class="step"><div class="s-label">Session End &amp; Sync</div><div class="s-title">✅ LocalStorage Sync</div><div class="s-desc">LogbookService.saveSession(). endSession(). Neural patterns → Knowledge Base</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="arrow">↓ Session beendet ODER Video vorhanden → Vision-AI Loop</div>
+
+    <div class="phase">
+      <div class="ph-num">04</div>
+      <div class="ph-body">
+        <div class="ph-name" style="color:var(--vision)">Vision-AI Loop ∞</div>
+        <div class="steps">
+          <div class="step"><div class="s-label">Video Upload</div><div class="s-title">📹 VisionInterface</div><div class="s-desc">User lädt Video hoch. Trigger: jederzeit im Coach-Tab</div></div>
+          <div class="step"><div class="s-label">Gelenkwinkel-Extraktion</div><div class="s-title">🦴 MediaPipe</div><div class="s-desc">Pose-Estimation: 33 Landmarks. Gelenk-Achsen, Symmetrie, Beckenkippung</div></div>
+          <div class="step"><div class="s-label">Weak-Link-Analyse</div><div class="s-title">🔗 Biomechanik</div><div class="s-desc">Kinetische Kette: Welches Segment limitiert die Bewegung? (z.B. Scapula bei Planche)</div></div>
+          <div class="step"><div class="s-label">KB Abgleich</div><div class="s-title">📚 RAG Query</div><div class="s-desc">Fehler werden mit der Knowledge Base abgeglichen, literaturbasierte Cues</div></div>
+          <div class="step"><div class="s-label">Adaptive Planung</div><div class="s-title">🎯 Nächste Session</div><div class="s-desc">Trainingsplan wird angepasst: Volumen, Intensität, Übungsauswahl</div></div>
+        </div>
+        <div class="loop">↺ <b>FEEDBACK-SCHLEIFE:</b> Phase 4 wirkt direkt auf Phase 2 (Plan-Anpassung) und Phase 3 (Session-Parameter) zurück. Dieser Loop ist kontinuierlich, hat keinen definierten Endpunkt und verfeinert das System permanent.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ONBOARDING ============ -->
+<section id="view-onboarding" class="view">
+  <div class="section-title">Onboarding Flow</div>
+  <div class="section-sub">Atlas AI Coach geführtes Erstgespräch · ProfileManager Output</div>
+
+  <div class="disc"><div class="t">⚠️ Kernarchitektur-Entscheidung</div><p>Der Atlas AI Coach führt das gesamte Onboarding. Er hat volles Zugriff auf alle Inhalte der Knowledge Base (Studien, Evidenz, Biomechanik, Pläne) und nutzt dieses Wissen, um das Profil des Athleten präzise einzuordnen. Das Ergebnis ist kein generischer Plan, sondern eine auf Basis von Literatur maßgeschneiderte Trainingsstruktur.</p></div>
+
+  <div class="flow">
+    <div class="phase"><div class="ph-num">1</div><div class="ph-body"><div class="ph-name">Begrüßung &amp; Ziel</div><p style="color:var(--muted);font-size:12px;margin-top:6px">Coach fragt nach primärem Trainingsziel: Planche? Front Lever? Muscle-Up? Körperkomposition?</p></div></div>
+    <div class="phase"><div class="ph-num">2</div><div class="ph-body"><div class="ph-name">Körperdaten</div><p style="color:var(--muted);font-size:12px;margin-top:6px">Gewicht (92kg Standard), Körpergröße, Körperfettanteil (geschätzt). Basis für Intensitätsberechnung.</p></div></div>
+    <div class="phase"><div class="ph-num">3</div><div class="ph-body"><div class="ph-name">LUF-Level Assessment</div><p style="color:var(--muted);font-size:12px;margin-top:6px">Erfahrungsebene im Calisthenics: Beginner / Intermediate / Advanced / Elite.</p></div></div>
+    <div class="phase"><div class="ph-num">4</div><div class="ph-body"><div class="ph-name">Verletzungshistorie</div><p style="color:var(--muted);font-size:12px;margin-top:6px">Bestehende oder alte Verletzungen (Hüfte, Schulter, Ellbogen). Beeinflusst Übungsauswahl + Kill-Switch-Schwellenwert.</p></div></div>
+    <div class="phase"><div class="ph-num">5</div><div class="ph-body"><div class="ph-name">Plan-Output</div><p style="color:var(--muted);font-size:12px;margin-top:6px">Individualisiertes 12-Set Dual-Skill Logbuch. GTG-Protokoll. Export als Wochenplan.</p></div></div>
+  </div>
+
+  <div class="section-sub" style="margin-top:24px">Wissensquellen des Atlas Coach während Onboarding</div>
+  <div class="grid g3">
+    <div class="card"><h4 class="kb-label" style="color:var(--phase2)">Neurophysiologie</h4><p>ZNS Neuronale Adaptation · Erholungsmechanismen · CNS-Fatigue Schwellenwerte (72h Fenster)</p></div>
+    <div class="card"><h4 class="kb-label" style="color:var(--phase3)">Biomechanik</h4><p>Gelenkmechanik · Muskel-Synergiemuster · SSC-Isometrie · Prilepin-Tabelle · Scapula-Stabilisierung</p></div>
+    <div class="card"><h4 class="kb-label" style="color:var(--phase4)">Trainingsmethodik</h4><p>GTG-Protokoll · 12-Set Limit · Dual-Skill Periodisierung · Evidenzbasiertes Progression-Modell</p></div>
+  </div>
+</section>
+
+<!-- ============ C4 ============ -->
+<section id="view-c4" class="view">
+  <div class="section-title">C4 Komponenten-Architektur</div>
+  <div class="section-sub">Level 1–3 · 16 EA-Pakete · 3 Systemgrenzen</div>
+
+  <div class="section-sub">C4 L1 SYSTEM CONTEXT</div>
+  <div class="grid g4" style="margin-bottom:20px">
+    <div class="card"><div class="pill planned">Extern</div><h3>👤 Athlet (Sascha)</h3><p>Primärer Nutzer</p></div>
+    <div class="card"><div class="pill live">Live</div><h3>📱 ATLAS PWA</h3><p>React/TypeScript Frontend</p></div>
+    <div class="card"><div class="pill live">Google</div><h3>🌩 Gemini API</h3><p>Atlas Coach Intelligence</p></div>
+    <div class="card"><div class="pill live">Live</div><h3>🏗 Firebase Hosting</h3><p>PWA Deployment</p></div>
+    <div class="card"><div class="pill stub">Stub</div><h3>🎥 MediaPipe</h3><p>Pose Estimation</p></div>
+  </div>
+
+  <div class="section-sub">C4 L2 CONTAINER — Frontend Layer</div>
+  <div class="grid g3" style="margin-bottom:20px">
+    <div class="card"><div class="pill live">Live</div><h3>🖼 ModularShell</h3><p>STITCH Design System</p></div>
+    <div class="card"><div class="pill live">Live</div><h3>🎛 MainHub</h3><p>Tab Orchestrator (4 Tabs)</p></div>
+    <div class="card"><div class="pill live">Live</div><h3>📊 PerformanceDashboard</h3><p>ZNS + SSC Viz</p></div>
+    <div class="card"><div class="pill live">Live</div><h3>📝 LogbookGrid</h3><p>Set-Input + Pain-Slider</p></div>
+    <div class="card"><div class="pill live">Live</div><h3>🎭 Onboarding</h3><p>Profil-Ersterfassung</p></div>
+  </div>
+
+  <div class="section-sub">C4 L3 ENGINE LAYER — Domain Engines</div>
+  <div class="grid g3" style="margin-bottom:20px">
+    <div class="card"><div class="pill live">Live</div><h3>⚡ SessionManager</h3><p>Workout State Machine</p></div>
+    <div class="card"><div class="pill live">Live</div><h3>🧠 ZNSManager</h3><p>72h Neural Recovery Engine</p></div>
+    <div class="card"><div class="pill live">Live</div><h3>📐 SSCEngine</h3><p>TUT / Prilepin Analyse</p></div>
+    <div class="card"><div class="pill live">Live</div><h3>🔗 AtlasCoTChain</h3><p>Chain-of-Thought Wrapper</p></div>
+    <div class="card"><div class="pill stub">Stub</div><h3>📹 VisionInterface</h3><p>Gelenkwinkel-Analyse</p></div>
+  </div>
+
+  <div class="section-sub">C4 L3 DATA LAYER — Persistence &amp; Knowledge</div>
+  <div class="grid g3">
+    <div class="card"><div class="pill live">Live</div><h3>📚 ATLAS_KNOWLEDGE_BASE</h3><p>Wissens-Graph</p></div>
+    <div class="card"><div class="pill live">Live</div><h3>🏋️ ExerciseDB</h3><p>Biomechanisch getaggt</p></div>
+    <div class="card"><div class="pill live">Live</div><h3>👤 ProfileManager</h3><p>Nutzerprofil + Ziele</p></div>
+    <div class="card"><div class="pill live">Live</div><h3>💾 LogbookService</h3><p>LocalStorage Persistence</p></div>
+    <div class="card"><div class="pill live">Live</div><h3>🗃 plans/exercises</h3><p>Seed Data</p></div>
+  </div>
+</section>
+
+<!-- ============ DATENFLUSS ============ -->
+<section id="view-data" class="view">
+  <div class="section-title">Datenfluss-Diagramm</div>
+  <div class="section-sub">Gerichtete Verbindungen zwischen allen Systemkomponenten</div>
+  <div class="dataflow">
+    <div class="df"><div class="from">LogbookGrid</div><div class="mid"><div class="type">Event Stream</div><div class="desc">Echtzeit-Telemetrie pro Set</div></div><span class="sig">logSet(exerciseId, reps, weight, painScore)</span><div class="to">SessionManager</div></div>
+    <div class="df"><div class="from">SessionManager</div><div class="mid"><div class="type">State Push</div><div class="desc">Aggregiertes Volumen + ZNS-Impact-Multiplier, Berechnung der systemischen Erschöpfung</div></div><div class="to">ZNSManager</div></div>
+    <div class="df"><div class="from">SessionManager</div><div class="mid"><div class="type">Calc Request</div><div class="desc">Load + TUT-Daten pro Übung, Berechnung des Prilepin-Sweetspot</div></div><div class="to">SSCEngine</div></div>
+    <div class="df"><div class="from">ZNSManager</div><div class="mid"><div class="type">⚠️ Alert Event</div><div class="desc">triggerKillSwitch() bei Überschreitung, latestAlert → LogbookGrid</div></div><div class="to">SessionManager (Kill-Switch)</div></div>
+    <div class="df"><div class="from">VisionInterface</div><div class="mid"><div class="type">RAG Query</div><div class="desc">Erkannte Formfehler + Gelenkwinkel, Abgleich mit Evidenz-Literatur</div></div><div class="to">ATLAS_KNOWLEDGE_BASE</div></div>
+    <div class="df"><div class="from">ATLAS_KNOWLEDGE_BASE</div><div class="mid"><div class="type">Instruction Output</div><div class="desc">Optimierte Coaching-Cues, biomechanische Ratschläge</div></div><div class="to">AtlasCoTChain → Coach Tab</div></div>
+    <div class="df"><div class="from">ProfileManager</div><div class="mid"><div class="type">Profile Load</div><div class="desc">Profil-Daten: Level, Verletzungen, Ziele, beeinflusst Kill-Switch-Schwellenwert</div></div><div class="to">MainHub + SessionManager</div></div>
+    <div class="df"><div class="from">SessionManager</div><div class="mid"><div class="type">Persistence</div><div class="desc">saveSession(stats) bei Session-Ende, historische Daten für Trend-Analyse</div></div><div class="to">LogbookService</div></div>
+    <div class="df"><div class="from">AtlasCoTChain</div><div class="mid"><div class="type">API Call</div><div class="desc">Strukturierter CoT-Prompt mit ZNS + SSC + Biomechanik, Gemini 3.1 Pro für Coaching Intelligence</div></div><div class="to">Gemini API (Cloud)</div></div>
+  </div>
+</section>
+
+<!-- ============ KNOWLEDGE BASE ============ -->
+<section id="view-kbase" class="view">
+  <div class="section-title">ATLAS Knowledge Base</div>
+  <div class="section-sub">Wissenschaftliche Wissensbasis · ~20 Unterordner · RAG-fähig</div>
+  <div class="kb">
+    <div class="card"><h4 class="kb-label">🧠 ZNS_Neuronale_Adaptation</h4><p>CNS-Fatigue · Recovery-Mechanismen · Kill-Switch Schwellenwerte</p></div>
+    <div class="card"><h4 class="kb-label">📐 SSC_Isometrie</h4><p>Stretch-Shortening Cycle · Isometrische Haltezeiten · TUT-Zonen</p></div>
+    <div class="card"><h4 class="kb-label">🔬 sst_science</h4><p>Sweet Spot Training · Prilepin-Tabelle · Intensitätszonen 60–70%</p></div>
+    <div class="card"><h4 class="kb-label">🦴 biomechanics</h4><p>Gelenkmechanik · Muskel-Synergiemuster · Scapula-Stabilisierung</p></div>
+    <div class="card"><h4 class="kb-label">🔄 neural_recovery</h4><p>72h Recovery-Fenster · Schlafqualität · CNS-Monitoring</p></div>
+    <div class="card"><h4 class="kb-label">⚡ form_triggers</h4><p>Trigger-Punkte für Form-Fehler · Korrektive Maßnahmen</p></div>
+    <div class="card"><h4 class="kb-label">📚 exercise_library</h4><p>Übungs-Referenzen · Progressions-Pfade · Varianten</p></div>
+    <div class="card"><h4 class="kb-label">💪 Physiologie_Core</h4><p>Muskelphysiologie · Hypertrophie · Kraftadaptation</p></div>
+    <div class="card"><h4 class="kb-label">🎯 Methoden</h4><p>GTG · 12-Set Dual-Skill · Periodisierung · Wochenplanung</p></div>
+    <div class="card"><h4 class="kb-label">📋 claude 12 set</h4><p>12-Set Framework · Claude-generierte Protokolle</p></div>
+    <div class="card"><h4 class="kb-label">⏱ 5_5_5_cluster_timer</h4><p>Cluster-Set Timer · 5-5-5 Protokoll · Rest-Pause Methodik</p></div>
+    <div class="card"><h4 class="kb-label">📖 erweiterte_evidenz.md</h4><p>Erweiterte Evidenzlage · Meta-Analysen · Studienzusammenfassungen</p></div>
+  </div>
+
+  <div class="section-sub" style="margin-top:24px">📄 Wichtige Quelldokumente</div>
+  <ul class="docs">
+    <li><b>Atlas_Report_GESAMT_147seiten.pdf</b><p>Vollständige Systemdokumentation</p></li>
+    <li><b>Atlas Datenbankschema (SQL).pdf</b><p>PostgreSQL + pgvector Schema</p></li>
+    <li><b>Atlas — Alle Diagramme visuell skizzen.pdf</b><p>UML/EA Diagramme</p></li>
+    <li><b>Evidenzbasierte_Sport_Calisthenics_Kompendium.md</b><p>Evidenz-Basis</p></li>
+    <li><b>evaluierung_schwachstellen.md</b><p>System-Schwachstellen-Analyse</p></li>
+    <li><b>Atlas_v2_Elemente.csv</b><p>Alle EA-Elemente (402 Einträge)</p></li>
+  </ul>
+</section>
+
+<!-- ============ TECH STACK ============ -->
+<section id="view-stack" class="view">
+  <div class="section-title">Tech Stack</div>
+  <div class="section-sub">Architektur · Laufende vs. geplante Komponenten</div>
+  <table>
+    <thead><tr><th>Layer</th><th>Technik</th><th>Zweck</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag" style="background:rgba(16,185,129,.1);color:#34d399">Frontend</span></td><td>React 19 · Vite 7 · Tailwind 4</td><td>SPA / PWA</td><td><span class="pill live">LIVE</span></td></tr>
+      <tr><td><span class="tag" style="background:rgba(6,182,212,.1);color:#06b6d4">Hosting</span></td><td>Firebase Hosting · gen-lang-client</td><td>Statische PWA Deployment · CDN</td><td><span class="pill live">LIVE</span></td></tr>
+      <tr><td><span class="tag" style="background:rgba(245,158,11,.1);color:#f59e0b">Target DB</span></td><td>PostgreSQL 15 · pgvector · Supabase</td><td>Semantische Suche · RAG · Session-Historie (Ziel)</td><td><span class="pill planned">GEPLANT</span></td></tr>
+      <tr><td><span class="tag" style="background:rgba(59,130,246,.1);color:#3b82f6">Target Backend</span></td><td>FastAPI · Python 3.12 · Cloud Run</td><td>REST API · Session-Verarbeitung · Vision-Endpoint</td><td><span class="pill planned">GEPLANT</span></td></tr>
+      <tr><td><span class="tag" style="background:rgba(16,185,129,.1);color:#34d399">Target Auth</span></td><td>Supabase Auth · JWT · Apple/Google OAuth</td><td>Multi-Tier User Management · Commercial Access</td><td><span class="pill planned">GEPLANT</span></td></tr>
+      <tr><td><span class="tag" style="background:rgba(139,92,246,.1);color:#8b5cf6">CI/CD</span></td><td>GitHub Actions · Cloud Run Auto-Deploy</td><td>Automatische Deployments bei Push to main</td><td><span class="pill planned">GEPLANT</span></td></tr>
+    </tbody>
+  </table>
+  <div style="margin-top:24px;background:var(--bg1);border:1px solid var(--border);border-radius:16px;padding:20px">
+    <div style="font-size:10px;font-weight:800;color:var(--primary);letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px">🔗 Primäre Referenzen</div>
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:11px">
+      <div>📁 <b style="color:#fff">Produktions-Codebase:</b> <code style="color:var(--primary);font-family:'JetBrains Mono',monospace">/Users/saschalagler/cali-coach-atlas-final/src</code></div>
+      <div>🌐 <b style="color:#fff">Live Firebase URL:</b> <code style="color:var(--phase1);font-family:'JetBrains Mono',monospace">https://cali-coach-atlas.web.app/</code></div>
+      <div>📚 <b style="color:#fff">Knowledge Base:</b> <code style="color:var(--phase2);font-family:'JetBrains Mono',monospace">/Desktop/Atlas Cali Plan/lauri/ATLAS_KNOWLEDGE_BASE/</code></div>
+      <div>🗂 <b style="color:#fff">EA Diagramme (HTML):</b> <code style="color:var(--phase3);font-family:'JetBrains Mono',monospace">/Desktop/Atlas Cali Plan/lauri/new altas full alles files/HTML_Gesamt/</code></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+function showView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('view-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>

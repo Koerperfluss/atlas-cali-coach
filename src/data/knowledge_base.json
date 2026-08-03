@@ -1,76 +1,197 @@
 {
-  "oranchuk_hypertrophy": [
-    {
-      "muscleLength": "Long (Stretch)",
-      "ratePerWeek": "0.86% - 1.69%",
-      "frequency": "2-3x/week",
-      "minIntensity": "60% MVC",
-      "details": "Maximally hypertrophic. E.g. Full Planche is better for tendon adaptation and muscle growth than Tuck Planche."
+    "oranchuk_hypertrophy": [
+        {
+            "muscleLength": "Long (Stretch)",
+            "ratePerWeek": "0.86% - 1.69%",
+            "frequency": "2-3x/week",
+            "minIntensity": "60% MVC",
+            "details": "Maximally hypertrophic. E.g. Full Planche is better for tendon adaptation and muscle growth than Tuck Planche."
+        },
+        {
+            "muscleLength": "Middle",
+            "ratePerWeek": "0.35% - 0.75%",
+            "frequency": "2-3x/week",
+            "minIntensity": "50% MVC",
+            "details": "Moderate hypertrophy response."
+        },
+        {
+            "muscleLength": "Short (Contraction)",
+            "ratePerWeek": "0.08% - 0.83%",
+            "frequency": "2-3x/week",
+            "minIntensity": "40% MVC",
+            "details": "Low hypertrophy response, only useful for specific endpoint contractions."
+        }
+    ],
+    "sommers_ssc_rules": {
+        "targetVolumeSeconds": 60,
+        "intensityMinPercent": 50,
+        "intensityMaxPercent": 80,
+        "prilepinSweetspotMin": 60,
+        "prilepinSweetspotMax": 70,
+        "cycleDurationWeeks": [
+            8,
+            12
+        ]
     },
-    {
-      "muscleLength": "Middle",
-      "ratePerWeek": "0.35% - 0.75%",
-      "frequency": "2-3x/week",
-      "minIntensity": "50% MVC",
-      "details": "Moderate hypertrophy response."
+    "mdpi_biomechanics": {
+        "armSpanHardnessIncreasePercent": [
+            6,
+            15
+        ],
+        "bodyLengthHardnessIncreasePercent": [
+            8,
+            20
+        ],
+        "torsoLengthHardnessIncreasePercent": [
+            5,
+            12
+        ],
+        "bodyWeightInfluence": "Linear",
+        "description": "Morphological deviations will scale the actual RPE/intensity of holds. Taller or long-limbed athletes need higher band assistance to match the same relative intensity."
     },
-    {
-      "muscleLength": "Short (Contraction)",
-      "ratePerWeek": "0.08% - 0.83%",
-      "frequency": "2-3x/week",
-      "minIntensity": "40% MVC",
-      "details": "Low hypertrophy response, only useful for specific endpoint contractions."
-    }
-  ],
-  "sommers_ssc_rules": {
-    "targetVolumeSeconds": 60,
-    "intensityMinPercent": 50,
-    "intensityMaxPercent": 80,
-    "prilepinSweetspotMin": 60,
-    "prilepinSweetspotMax": 70,
-    "cycleDurationWeeks": [8, 12]
-  },
-  "mdpi_biomechanics": {
-    "armSpanHardnessIncreasePercent": [6, 15],
-    "bodyLengthHardnessIncreasePercent": [8, 20],
-    "torsoLengthHardnessIncreasePercent": [5, 12],
-    "bodyWeightInfluence": "Linear",
-    "description": "Morphological deviations will scale the actual RPE/intensity of holds. Taller or long-limbed athletes need higher band assistance to match the same relative intensity."
-  },
-  "push_pull_balance": {
-    "optimalRatio": [1.0, 1.2],
-    "imbalanceThreshold": 1.5,
-    "risks": {
-      "shoulderImpingementIncreasePercent": 45,
-      "scapulaDyskinesisIncreasePercent": 60,
-      "rotatorCuffTendinopathyIncreasePercent": 35
-    }
-  },
-  "surface_emg": [
-    {
-      "surface": "Hard Floor",
-      "flexorDigitorumEMG": 61,
-      "triceps": "Stable",
-      "deltoid": "Stable"
+    "push_pull_balance": {
+        "optimalRatio": [
+            1.0,
+            1.2
+        ],
+        "imbalanceThreshold": 1.5,
+        "risks": {
+            "shoulderImpingementIncreasePercent": 45,
+            "scapulaDyskinesisIncreasePercent": 60,
+            "rotatorCuffTendinopathyIncreasePercent": 35
+        }
     },
-    {
-      "surface": "Soft Mat",
-      "flexorDigitorumEMG": 55,
-      "triceps": "-3%",
-      "deltoid": "-1%"
+    "surface_emg": [
+        {
+            "surface": "Hard Floor",
+            "flexorDigitorumEMG": 61,
+            "triceps": "Stable",
+            "deltoid": "Stable"
+        },
+        {
+            "surface": "Soft Mat",
+            "flexorDigitorumEMG": 55,
+            "triceps": "-3%",
+            "deltoid": "-1%"
+        },
+        {
+            "surface": "Rings (Unstable)",
+            "flexorDigitorumEMG": 45,
+            "triceps": "Stable",
+            "deltoid": "Stable",
+            "note": "24% less finger flexor load but extremely high neural/shoulder challenge."
+        },
+        {
+            "surface": "Parallettes",
+            "flexorDigitorumEMG": 48,
+            "triceps": "-2%",
+            "deltoid": "+4%"
+        }
+    ],
+    "core_volume": {
+        "beginnerSetsPerWeek": "8-12",
+        "intermediateSetsPerWeek": "12-16",
+        "advancedSetsPerWeek": "16-20",
+        "frequencyPerWeek": "3-4x",
+        "source": "Core Volume Recommendations (Meta-Analysis 2020)"
     },
-    {
-      "surface": "Rings (Unstable)",
-      "flexorDigitorumEMG": 45,
-      "triceps": "Stable",
-      "deltoid": "Stable",
-      "note": "24% less finger flexor load but extremely high neural/shoulder challenge."
+    "rfd_intent": {
+        "ballistic": {
+            "rfdGainPerWeek": "1.2-13.4%",
+            "hypertrophy": "Moderate",
+            "optimalFor": [
+                "Strength",
+                "Sprinting"
+            ]
+        },
+        "explosive": {
+            "rfdGainPerWeek": "0.8-6.5%",
+            "hypertrophy": "Mod-High",
+            "optimalFor": [
+                "Balanced"
+            ]
+        },
+        "controlled": {
+            "rfdGainPerWeek": "0.2-1.5%",
+            "hypertrophy": "High",
+            "optimalFor": [
+                "Hypertrophy",
+                "Stability"
+            ]
+        },
+        "conclusion": "Psychological intent during a hold changes the adaptation."
     },
-    {
-      "surface": "Parallettes",
-      "flexorDigitorumEMG": 48,
-      "triceps": "-2%",
-      "deltoid": "+4%"
-    }
-  ]
+    "wrist_strategy": {
+        "wristCorrectionPercent": 70,
+        "shoulderCorrectionPercent": 30,
+        "pressHandstandShoulderFlexionStrength": "1.2-1.5x bodyweight",
+        "source": "Prassas (1988)"
+    },
+    "gtg_protocol": {
+        "frequencyPerWeek": "5-7x",
+        "setsPerSession": "3-5",
+        "intensityPercent": "40-60% of max",
+        "minRestMinutes": 15,
+        "idealRestHours": "1-3h",
+        "totalDailyVolumePercent": "50-70% of max",
+        "durationWeeks": "4-8",
+        "pushUpsGainPercent": {
+            "gtg": 37,
+            "density": 18
+        },
+        "pullUpsGainPercent": {
+            "gtg": 28,
+            "density": 15
+        },
+        "highFrequencyStrengthGainDelta": "15-20% vs low frequency at equal volume",
+        "source": "MTI Mini-Study 2020; Pedersen et al. 2024"
+    },
+    "hiit_concurrent": {
+        "strengthInterferencePercent": "-8 to -12%",
+        "hypertrophyInterference": "none",
+        "vo2maxGainPercent": "+6.5% vs continuous",
+        "frequencyPerWeek": "2-3x",
+        "recommendedProtocol": "4x4 min @ 90-95% HRmax, placed after strength work",
+        "source": "Vechin et al. 2021 / Lundberg et al. 2022"
+    },
+    "core_stability_categories": [
+        {
+            "category": "Anti-Extension",
+            "goal": "Prevent lumbar arching",
+            "examples": [
+                "Hollow Body",
+                "Plank",
+                "Ab Wheel",
+                "Dragon Flag"
+            ]
+        },
+        {
+            "category": "Anti-Flexion",
+            "goal": "Prevent spinal rounding",
+            "examples": [
+                "Arch Body",
+                "Back Extension",
+                "Superman"
+            ]
+        },
+        {
+            "category": "Anti-Rotation",
+            "goal": "Resist twisting",
+            "examples": [
+                "Pallof Press",
+                "Side Plank",
+                "Bird Dog",
+                "Dead Bug"
+            ]
+        },
+        {
+            "category": "Anti-Lateral Flexion",
+            "goal": "Resist side-bending",
+            "examples": [
+                "Copenhagen Plank",
+                "Suitcase Carry",
+                "Side Bends"
+            ]
+        }
+    ]
 }

@@ -1,0 +1,6 @@
+{
+  "atlas_sessions": "[{ \"sessionId\": \"s1\", \"date\": \"2026-07-30T08:00:00Z\", \"title\": \"Pull Tag\", \"exercises\": [ { \"name\": \"Weighted Pullup\", \"sets\": [ { \"reps\": 5, \"weight\": 20, \"rpe\": 8 }, { \"reps\": 4, \"weight\": 20, \"rpe\": 9 } ] } ] }]",
+  "atlas_profile": "{ \"name\": \"Sascha\", \"bodyweight_kg\": 78, \"level\": 2 }",
+  "atlas_week": "3",
+  "atlas_is_outdoor": "false"
+}

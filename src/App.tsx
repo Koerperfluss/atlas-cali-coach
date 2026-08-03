@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { Onboarding } from './ui/onboarding/Onboarding';
 import type { UserProfile } from './services/ProfileManager';
+import exercisesData from './data/exercises.json';
 
 // --- Test-/Bypass-Modus (für freies Navigieren & Testen) ---
 // Aktiv per URL-Parameter ?test=1 / ?dev=1 / ?skip=1 oder über den
@@ -56,107 +57,25 @@ interface WorkoutSession {
 interface Exercise {
   id: string;
   name: string;
-  category: 'Skill' | 'Strength' | 'Rehab' | 'Core' | 'Handstand';
-  targetJoints: string;
-  muscles: string[];
-  znsFactor: 'Hoch' | 'Mittel' | 'Gering';
-  description: string;
-  cues: string[];
+  type: string;
+  default_sets: number;
+  default_reps_or_hold: string;
+  zns_impact_multiplier: number;
+  markers: {
+    muscleGroup: string;
+    primaryMarkers: string[];
+    jointAngles: Record<string, number>;
+  };
+  science: {
+    ssc_target_volume?: string;
+    push_pull_ratio?: string;
+    optimal_intensity: string;
+    cue: string;
+  };
 }
 
-// --- Exercise Database ---
-const EXERCISE_DATABASE: Exercise[] = [
-  {
-    id: "adv-tuck-planche",
-    name: "Advanced Tuck Planche Hold",
-    category: "Skill",
-    targetJoints: "Schulter, Handgelenke",
-    muscles: ["Serratus Anterior", "Deltagruppe", "Rotatorenmanschette", "Core"],
-    znsFactor: "Hoch",
-    description: "Statische Halteübung für den Planche-Skill. Knie auf Hüfthöhe geöffnet, Rücken gerundet.",
-    cues: ["Schultern weit vor den Händen", "Scapula maximal protrahieren", "Becken in PPT (Posterior Pelvic Tilt)", "Ellbogen komplett gelockt"]
-  },
-  {
-    id: "half-lay-fl",
-    name: "Half-Lay Front Lever Hold",
-    category: "Skill",
-    targetJoints: "Schulter, LWS",
-    muscles: ["Latissimus Dorsi", "Teres Major", "Hintere Schulter", "Core"],
-    znsFactor: "Hoch",
-    description: "Statische Halteübung für den Front Lever. Ein Bein gestreckt, ein Bein im Knie 90° angewinkelt.",
-    cues: ["Depression & Retraktion der Scapula", "Stange aktiv zum Po ziehen", "Hüfte komplett gestreckt halten", "Blick zur Stange"]
-  },
-  {
-    id: "weighted-dips",
-    name: "Weighted Dips (Ringe)",
-    category: "Strength",
-    targetJoints: "Ellbogen, Schulter",
-    muscles: ["Triceps Brachii", "Pectoralis Major", "Vordere Schulter"],
-    znsFactor: "Hoch",
-    description: "Dips mit Zusatzgewicht an Ringen zur Überladung der horizontalen Druckkraft.",
-    cues: ["Ringe eng am Körper halten", "3s exzentrische Phase beim Ablassen", "Schultern am tiefsten Punkt aktiv nach unten pressen"]
-  },
-  {
-    id: "weighted-pullups",
-    name: "Weighted Pull-Ups",
-    category: "Strength",
-    targetJoints: "Schulter, Ellbogen",
-    muscles: ["Latissimus Dorsi", "Biceps Brachii", "Trapezius"],
-    znsFactor: "Hoch",
-    description: "Klimmzüge mit Zusatzgewicht zur Steigerung der vertikalen Zugkraft.",
-    cues: ["Explosiv nach oben ziehen", "Brust berührt die Stange", "Keine LWS-Kompensation (Bauch flach halten)"]
-  },
-  {
-    id: "pistol-squats",
-    name: "Pistol Squats (einbeinig)",
-    category: "Strength",
-    targetJoints: "Knie, Hüfte, Sprunggelenk",
-    muscles: ["Quadriceps Femoris", "Gluteus Maximus", "Hamstrings"],
-    znsFactor: "Mittel",
-    description: "Einbeinige Kniebeuge zur asymmetrischen Kräftigung der Beine und Verbesserung der Stabilität.",
-    cues: ["Knie aktiv über die Fußspitze führen", "Oberkörper aufrecht halten", "Freies Bein vorne komplett gestreckt halten"]
-  },
-  {
-    id: "nordic-curls",
-    name: "Nordic Curls (exzentrisch)",
-    category: "Strength",
-    targetJoints: "Knie, Hüfte",
-    muscles: ["Hamstrings", "Gastrocnemius", "Gluteal-Gruppe"],
-    znsFactor: "Hoch",
-    description: "Exzentrisch betonte Kniebeuger-Übung zur Kniegelenksstabilisierung und Hamstring-Kräftigung.",
-    cues: ["Hüfte komplett gestreckt halten (Anti-Beugung)", "3-5s exzentrisches Ablassen", "Hände vor der Brust bereit zum Abfangen"]
-  },
-  {
-    id: "glute-trigger",
-    name: "Glute Trigger (Lacrosse-Ball)",
-    category: "Rehab",
-    targetJoints: "Hüfte (Iliosakralgelenk)",
-    muscles: ["Piriformis", "Gluteus Medius", "Hüft-Außenrotatoren"],
-    znsFactor: "Gering",
-    description: "Punktuelle Druckmassage zur Beseitigung von Schutzspannungen im Hüftbereich.",
-    cues: ["Lacrosse-Ball in die 'Mulde' hinter dem Trochanter Major legen", "Tief einsinken lassen und atmen", "2 Min. pro Seite halten"]
-  },
-  {
-    id: "hip-distraction",
-    name: "Banded Hip Distraction",
-    category: "Rehab",
-    targetJoints: "Hüftgelenk",
-    muscles: ["Hüftkapsel", "Iliopsoas (Stretch)"],
-    znsFactor: "Gering",
-    description: "Laterale Gelenk-Distraktion mit Superband zur Neuzentrierung des Oberschenkelkopfes.",
-    cues: ["Superband zieht Hüfte nach lateral-dorsal", "Becken kontrolliert nach innen wiegen", "Erzeugt spürbaren Gelenkraum"]
-  },
-  {
-    id: "wall-walk-hs",
-    name: "Wall Walk (Handstand)",
-    category: "Handstand",
-    targetJoints: "Schulter, Handgelenke",
-    muscles: ["Deltagruppe", "Trapezius", "Core-Muskulatur"],
-    znsFactor: "Mittel",
-    description: "Füße an der Wand hochlaufen, um die Überkopf-Blockierung zu deblockieren und Kraft aufzubauen.",
-    cues: ["Schulter aktiv nach oben rausschieben", "Bauch flach und angespannt lassen", "Langsam und kontrolliert zurücklaufen"]
-  }
-];
+// --- Exercise Database (loaded from exercises.json) ---
+const EXERCISE_DATABASE: Exercise[] = exercisesData.exercises as Exercise[];
 
 export default function App() {
   // --- UI Layer Shell (4 Tabs) ---
@@ -371,105 +290,79 @@ export default function App() {
 
   // --- Video Analysis & Pose Estimation ---
   const [selectedSkillForAnalysis, setSelectedSkillForAnalysis] = React.useState<'Planche' | 'Front Lever'>('Planche');
-  const [videoFileUploaded, setVideoFileUploaded] = React.useState<boolean>(false);
+  const [videoFile, setVideoFile] = React.useState<File | null>(null);
+  const [videoUrl, setVideoUrl] = React.useState<string | null>(null);
   const [isAnalyzingPose, setIsAnalyzingPose] = React.useState(false);
   const [poseAnalysisReport, setPoseAnalysisReport] = React.useState('');
-  const canvasRef = React.useRef<HTMLCanvasElement | null>(null);
+  const [analysisProgress, setAnalysisProgress] = React.useState('');
+  const videoInputRef = React.useRef<HTMLInputElement | null>(null);
+  const videoPreviewRef = React.useRef<HTMLVideoElement | null>(null);
 
-  // Simple visual simulation of joint skeleton lines on Canvas
-  React.useEffect(() => {
-    let animationFrameId: number;
-    let frameCount = 0;
-
-    const drawSkeleton = () => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.strokeStyle = '#06b6d4';
-      ctx.lineWidth = 3;
-      ctx.fillStyle = '#FF7300';
-
-      // Simulate a stick figure in horizontal hold
-      const timeOffset = Math.sin(frameCount * 0.1) * 3;
-      
-      // Joint coordinates
-      const shoulder = { x: 80, y: 80 };
-      const hip = { x: 180 + timeOffset, y: 80 + timeOffset * 0.2 };
-      const knee = { x: 230 + timeOffset * 1.5, y: 80 + timeOffset * 0.5 };
-      const ankle = { x: 280 + timeOffset * 2, y: 80 + timeOffset * 0.8 };
-      const hand = { x: 80, y: 150 };
-
-      // Draw bones
-      ctx.beginPath();
-      ctx.moveTo(shoulder.x, shoulder.y);
-      ctx.lineTo(hip.x, hip.y);
-      ctx.lineTo(knee.x, knee.y);
-      ctx.lineTo(ankle.x, ankle.y);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.moveTo(shoulder.x, shoulder.y);
-      ctx.lineTo(hand.x, hand.y);
-      ctx.stroke();
-
-      // Draw joint markers
-      [shoulder, hip, knee, ankle, hand].forEach(pt => {
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 6, 0, 2 * Math.PI);
-        ctx.fill();
-      });
-
-      // Label angles
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '10px monospace';
-      ctx.fillText(`Becken-Winkel: ${Math.round(180 - Math.abs(timeOffset))}°`, hip.x - 40, hip.y - 15);
-      ctx.fillText(`Schulter-Offset: ${Math.round(45 + timeOffset)}px`, shoulder.x - 30, shoulder.y - 15);
-
-      frameCount++;
-      if (isAnalyzingPose) {
-        animationFrameId = requestAnimationFrame(drawSkeleton);
-      }
-    };
-
-    if (isAnalyzingPose) {
-      drawSkeleton();
+  const handleVideoSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file && file.type.startsWith('video/')) {
+      setVideoFile(file);
+      setVideoUrl(URL.createObjectURL(file));
+      setPoseAnalysisReport('');
     }
+  };
 
-    return () => cancelAnimationFrame(animationFrameId);
-  }, [isAnalyzingPose]);
+  const handleVideoDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    const file = e.dataTransfer.files?.[0];
+    if (file && file.type.startsWith('video/')) {
+      setVideoFile(file);
+      setVideoUrl(URL.createObjectURL(file));
+      setPoseAnalysisReport('');
+    }
+  };
+  void handleVideoDrop; // ready for drag-and-drop UI
 
   const startVideoAnalysis = async () => {
-    if (!videoFileUploaded) {
+    if (!videoFile) {
       alert("Bitte lade zuerst ein Video der Ausführung hoch.");
       return;
     }
     setIsAnalyzingPose(true);
     setPoseAnalysisReport('');
+    setAnalysisProgress('Initialisiere Video-KI Engine...');
 
-    // Call Gemini API to write a biomechanical feedback based on mock coordinates
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey || 'AIzaSyDbGh5CKuvHTEw94-2i-SczuzDlji2l7gA'}`;
-    const analysisPrompt = `Führe eine biomechanische Video-Analyse für ${profile?.name || 'Saschas'} ${selectedSkillForAnalysis} durch.
-    Simuliere die Gelenkwinkel aus Pose Landmarks: Beckenwinkel zeigt eine leichte Krümmung von 12° Abweichung, die Schulterprotraktion sinkt nach 6 Sekunden ab.
-    Erkläre präzise den Weak Link (Kettenschwäche) und gib 2 konkrete Cues zur sofortigen Fehlerkorrektur.`;
-
+    // Use the real VisionInterface service (MediaPipe + biomechanical analysis)
     try {
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: analysisPrompt }] }]
-        })
-      });
-      const data = await res.json();
-      const report = data.candidates?.[0]?.content?.parts?.[0]?.text || "Auswertung beendet. Keine Fehler gefunden.";
+      const exerciseId = selectedSkillForAnalysis === 'Planche' ? 'planche-hold' : 'fl-hold';
+      const { VisionInterface } = await import('./services/VisionInterface');
+
+      setAnalysisProgress('Extrahiere Keypoint-Koordinaten (MediaPipe)...');
+      const result = await VisionInterface.analyzeVideo(
+        videoFile,
+        exerciseId
+      );
+
+      setAnalysisProgress('Generiere biomechanische Telemetrie...');
+      const report = [
+        `📊 Analyse-Ergebnis für ${selectedSkillForAnalysis}:`,
+        `Overall Score: ${Math.round(result.overallScore * 100)}/100`,
+        `Time Under Tension: ${result.tut}s / ${result.duration}s`,
+        `Status: ${result.status}`,
+        `PPT-Stabilität: ${result.pptStabilityScore}/100`,
+        `Scapula-Stabilität: ${result.scapulaStabilityScore}/100`,
+        ``,
+        `⚠️ Gefundene Anomalien:`,
+        ...result.anomalies.map(a => `  • ${a}`),
+        ``,
+        `🎯 Korrektur-Empfehlungen:`,
+        ...result.corrections.map((c, i) => `  ${i + 1}. ${c}`),
+      ].join('\n');
+
       setPoseAnalysisReport(report);
     } catch (e) {
-      setPoseAnalysisReport("Pose-Estimation complete. Beckenwinkel: 168° (Kompensation in LWS detektiert). Schulter-Depression sinkt ab Sekunde 4. Empfehlung: Bandspannung um 10% erhöhen.");
+      console.error('[VisionInterface] Analyse-Fehler:', e);
+      setPoseAnalysisReport(
+        `❌ Analyse fehlgeschlagen: ${e instanceof Error ? e.message : 'Unbekannter Fehler'}.\n\nTipp: Stelle sicher, dass eine Internetverbindung besteht (MediaPipe wird aus dem CDN geladen). Das Video muss im Browser abspielbar sein (MP4/WebM).`
+      );
     } finally {
       setIsAnalyzingPose(false);
+      setAnalysisProgress('');
     }
   };
 
@@ -490,28 +383,58 @@ export default function App() {
     alert("Trainingseinheit erfolgreich archiviert und ZNS kalibriert!");
   };
 
-  // --- Exercises per active day ---
+  // --- Exercises per active day (dynamisch aus EXERCISE_DATABASE + Profil) ---
   const getExercisesForDay = () => {
+    const bw = parseInt(bodyweight) || profile?.weight || 75;
+    const level = lufLevel || profile?.experienceLevel || 'INTERMEDIATE';
+
+    // Hilfsfunktion: Suche Übung aus der echten Datenbank
+    const findEx = (id: string) => EXERCISE_DATABASE.find(e => e.id === id);
+
+    // Hilfsfunktion: Berechne empfohlenes Zusatzgewicht aus Körpergewicht
+    // (Advanced: ~55% BW bei Dips, ~45% BW bei Pull-ups; Intermediate: ~35%/25%)
+    const calcWeight = (exerciseType: 'dip' | 'pullup') => {
+      const factor = level === 'ADVANCED' || level === 'ELITE'
+        ? (exerciseType === 'dip' ? 0.55 : 0.45)
+        : level === 'BEGINNER'
+          ? (exerciseType === 'dip' ? 0.15 : 0.10)
+          : (exerciseType === 'dip' ? 0.35 : 0.25);
+      return Math.round(bw * factor);
+    };
+
+    // Hilfsfunktion: Holle Cues aus Datenbank
+    const cues = (id: string) => {
+      const ex = findEx(id);
+      return ex ? ex.cues : [];
+    };
+
+    // Hilfsfunktion: Hole Name aus Datenbank
+    const exName = (id: string, fallback: string) => findEx(id)?.name || fallback;
+
     if (selectedDay === 'tag1') {
+      const dipWeight = calcWeight('dip');
+      const plancheProg = PLANCHE_PROGRESSIONS[plancheProgIndex];
       return [
-        { id: "wall-walk-hs", name: "Wall Walks & Handstand Hold", target: "4 Sätze × 25s Hold | RPE 7.5", sets: 4 },
-        { id: "adv-planche", name: `Advanced Tuck Planche Hold (${PLANCHE_PROGRESSIONS[plancheProgIndex].name})`, target: `Set 1 (Top-Set) · Ziel-TUT: ${PLANCHE_PROGRESSIONS[plancheProgIndex].ws[0]}-${PLANCHE_PROGRESSIONS[plancheProgIndex].ws[1]}s @ RPE 8`, sets: 4 },
-        { id: "weighted-dips", name: "Weighted Dips (Ringe)", target: "4 Sätze × 6 Reps +50kg @ RPE 8", sets: 4 },
-        { id: "horizontal-rows", name: "Horizontal Inverted Rows", target: "4 Sätze × 12 Reps @ RIR 2", sets: 4 }
+        { id: "wall-walk-hs", name: exName("wall-walk-hs", "Wall Walks & Handstand Hold"), target: "4 Sätze × 25s Hold | RPE 7.5", sets: 4, muscles: findEx("wall-walk-hs")?.muscles || [], znsFactor: findEx("wall-walk-hs")?.znsFactor || "Mittel", cues: cues("wall-walk-hs") },
+        { id: "adv-planche", name: `${exName("adv-tuck-planche", "Advanced Tuck Planche Hold")} (${plancheProg.name})`, target: `Set 1 (Top-Set) · Ziel-TUT: ${plancheProg.ws[0]}-${plancheProg.ws[1]}s @ RPE 8`, sets: 4, muscles: findEx("adv-tuck-planche")?.muscles || [], znsFactor: findEx("adv-tuck-planche")?.znsFactor || "Hoch", cues: cues("adv-tuck-planche") },
+        { id: "weighted-dips", name: exName("weighted-dips", "Weighted Dips (Ringe)"), target: `4 Sätze × 6 Reps +${dipWeight}kg @ RPE 8`, sets: 4, muscles: findEx("weighted-dips")?.muscles || [], znsFactor: findEx("weighted-dips")?.znsFactor || "Hoch", cues: cues("weighted-dips") },
+        { id: "horizontal-rows", name: "Horizontal Inverted Rows", target: "4 Sätze × 12 Reps @ RIR 2", sets: 4, muscles: ["Latissimus", "Rhomboids", "Rear Delt"], znsFactor: "Mittel", cues: ["Scapula retrahieren", "Ellbogen zum Rumpf", "Tiefste Position kontrollieren"] }
       ];
     } else if (selectedDay === 'tag2') {
       return [
-        { id: "pistol-squats", name: "Pistol Squats (Körpergewicht)", target: "4 Sätze × 6-8 Reps je Seite @ RPE 8", sets: 4 },
-        { id: "nordic-curls", name: "Nordic Hamstring Curls", target: "4 Sätze × 5 Reps @ RPE 9", sets: 4 },
-        { id: "dragon-flags", name: "Dragon Flags (exzentrisch)", target: "3 Sätze × 8 Reps (5s ablassen)", sets: 3 },
-        { id: "side-planks", name: "Side Planks (Anti-Lateral Flexion)", target: "3 Sätze × 45s je Seite", sets: 3 }
+        { id: "pistol-squats", name: exName("pistol-squats", "Pistol Squats (Körpergewicht)"), target: "4 Sätze × 6-8 Reps je Seite @ RPE 8", sets: 4, muscles: findEx("pistol-squats")?.muscles || [], znsFactor: findEx("pistol-squats")?.znsFactor || "Mittel", cues: cues("pistol-squats") },
+        { id: "nordic-curls", name: exName("nordic-curls", "Nordic Hamstring Curls"), target: "4 Sätze × 5 Reps @ RPE 9", sets: 4, muscles: findEx("nordic-curls")?.muscles || [], znsFactor: findEx("nordic-curls")?.znsFactor || "Hoch", cues: cues("nordic-curls") },
+        { id: "dragon-flags", name: "Dragon Flags (exzentrisch)", target: "3 Sätze × 8 Reps (5s ablassen)", sets: 3, muscles: ["Rectus Abdominis", "Obliques"], znsFactor: "Hoch", cues: ["Hüfte gestreckt", "LWS flach", "5s exzentrisch"] },
+        { id: "side-planks", name: "Side Planks (Anti-Lateral Flexion)", target: "3 Sätze × 45s je Seite", sets: 3, muscles: ["Obliques", "QL"], znsFactor: "Gering", cues: ["Hüfte hoch", "Gerade Linie", "Atmung stabil"] }
       ];
     } else {
+      const pullupWeight = calcWeight('pullup');
+      const flProg = FL_PROGRESSIONS[flProgIndex];
       return [
-        { id: "half-lay-fl", name: `Half-Lay Front Lever Hold (${FL_PROGRESSIONS[flProgIndex].name})`, target: `Set 1 (Top-Set) · Ziel-TUT: ${FL_PROGRESSIONS[flProgIndex].ws[0]}-${FL_PROGRESSIONS[flProgIndex].ws[1]}s @ RPE 8`, sets: 4 },
-        { id: "weighted-pullups", name: "Weighted Pull-Ups (Bar)", target: "4 Sätze × 6 Reps +40kg @ RPE 8", sets: 4 },
-        { id: "pike-pushups", name: "Pike Push-Ups (elevated)", target: "4 Sätze × 10-12 Reps @ RPE 8", sets: 4 },
-        { id: "hollow-body", name: "Hollow Body Hold", target: "3 Sätze × 45s @ RPE 7", sets: 3 }
+        { id: "half-lay-fl", name: `${exName("half-lay-fl", "Half-Lay Front Lever Hold")} (${flProg.name})`, target: `Set 1 (Top-Set) · Ziel-TUT: ${flProg.ws[0]}-${flProg.ws[1]}s @ RPE 8`, sets: 4, muscles: findEx("half-lay-fl")?.muscles || [], znsFactor: findEx("half-lay-fl")?.znsFactor || "Hoch", cues: cues("half-lay-fl") },
+        { id: "weighted-pullups", name: exName("weighted-pullups", "Weighted Pull-Ups (Bar)"), target: `4 Sätze × 6 Reps +${pullupWeight}kg @ RPE 8`, sets: 4, muscles: findEx("weighted-pullups")?.muscles || [], znsFactor: findEx("weighted-pullups")?.znsFactor || "Hoch", cues: cues("weighted-pullups") },
+        { id: "pike-pushups", name: "Pike Push-Ups (elevated)", target: "4 Sätze × 10-12 Reps @ RPE 8", sets: 4, muscles: ["Deltagruppe", "Triceps"], znsFactor: "Mittel", cues: ["Ellbogen nach vorne", "Kopf tiefer als Hände", "Kontrolliert ablassen"] },
+        { id: "hollow-body", name: "Hollow Body Hold", target: "3 Sätze × 45s @ RPE 7", sets: 3, muscles: ["Rectus Abdominis", "Transversus"], znsFactor: "Gering", cues: ["LWS flach auf Boden", "Arme über Kopf", "Beine gestreckt"] }
       ];
     }
   };
@@ -522,7 +445,7 @@ export default function App() {
   const triggerCueModal = (exName: string) => {
     const ex = EXERCISE_DATABASE.find(e => exName.toLowerCase().includes(e.name.toLowerCase()) || e.name.toLowerCase().includes(exName.toLowerCase()));
     if (ex) {
-      setCueModalText(`💡 Biomechanische Cues für ${ex.name}:\n\n` + ex.cues.map(c => `• ${c}`).join('\n'));
+      setCueModalText(`💡 Biomechanische Cues für ${ex.name}:\n\n• ${ex.science.cue}`);
     } else {
       setCueModalText(`💡 Halte die Körperspannung aufrecht, richte das Becken auf (PPT) und vermeide ein Absinken des Rumpfes.`);
     }
@@ -739,30 +662,52 @@ export default function App() {
                 
                 <div>
                   <label className="block text-[8px] text-zinc-500 uppercase font-black mb-1.5">Video Upload</label>
+                  <input
+                    type="file"
+                    accept="video/*"
+                    ref={videoInputRef}
+                    onChange={handleVideoSelect}
+                    className="hidden"
+                  />
                   <button 
-                    onClick={() => setVideoFileUploaded(true)}
+                    onClick={() => videoInputRef.current?.click()}
                     className={`w-full py-2 rounded-xl text-xs font-black uppercase tracking-wider border transition-all flex items-center justify-center gap-2 ${
-                      videoFileUploaded 
+                      videoFile
                         ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' 
                         : 'bg-white/5 border-white/10 text-zinc-400 hover:bg-white/10'
                     }`}
                   >
                     <Upload size={14} />
-                    {videoFileUploaded ? "Geladen ✓" : "Upload Video"}
+                    {videoFile ? "Video geladen ✓" : "Upload Video"}
                   </button>
                 </div>
               </div>
 
-              {/* Skeleton Canvas Loop */}
+              {/* Video Preview */}
+              {videoUrl && !isAnalyzingPose && (
+                <div className="w-full rounded-2xl border border-white/10 overflow-hidden">
+                  <video
+                    ref={videoPreviewRef}
+                    src={videoUrl}
+                    controls
+                    className="w-full max-h-[300px] object-contain bg-black"
+                  />
+                </div>
+              )}
+
+              {/* Analysis Progress */}
               {isAnalyzingPose && (
-                <div className="w-full aspect-video bg-black/90 rounded-2xl border border-white/10 flex flex-col items-center justify-center relative overflow-hidden">
-                  <canvas ref={canvasRef} width="320" height="180" className="w-full h-full object-contain" />
+                <div className="w-full aspect-video bg-black/90 rounded-2xl border border-cyan-500/20 flex flex-col items-center justify-center relative overflow-hidden">
                   <div className="absolute inset-0 bg-cyan-950/20 animate-pulse pointer-events-none" />
+                  <div className="relative z-10 text-center space-y-3">
+                    <div className="w-12 h-12 rounded-full border-2 border-cyan-500 border-t-transparent animate-spin mx-auto" />
+                    <span className="text-[10px] text-cyan-400 font-black uppercase tracking-widest block">{analysisProgress || 'Analysiere...'}</span>
+                  </div>
                 </div>
               )}
 
               {/* Analysis Trigger & Outputs */}
-              {videoFileUploaded && !isAnalyzingPose && (
+              {videoFile && !isAnalyzingPose && (
                 <button 
                   onClick={startVideoAnalysis}
                   className="w-full bg-cyan-500 hover:bg-cyan-400 text-black font-black text-xs py-3 rounded-2xl uppercase tracking-wider shadow-lg shadow-cyan-500/10 transition-all"
@@ -1145,35 +1090,33 @@ export default function App() {
                     <div>
                       <h4 className="text-xs font-black text-white uppercase tracking-tight">{ex.name}</h4>
                       <span className={`inline-block text-[8px] font-black uppercase mt-1 px-2.5 py-0.5 rounded-full ${
-                        ex.category === 'Skill' 
+                        ex.type === 'ISOMETRIC' 
                           ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20' 
-                          : ex.category === 'Strength' 
+                          : ex.type === 'STRENGTH' 
                             ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20' 
                             : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
                       }`}>
-                        {ex.category}
+                        {ex.type}
                       </span>
                     </div>
                     <div className="text-right">
                       <span className="text-[8px] text-zinc-500 uppercase block font-bold">ZNS-Faktor</span>
-                      <span className={`text-[10px] font-black uppercase ${ex.znsFactor === 'Hoch' ? 'text-red-500' : ex.znsFactor === 'Mittel' ? 'text-amber-500' : 'text-emerald-500'}`}>
-                        {ex.znsFactor}
+                      <span className={`text-[10px] font-black uppercase ${ex.zns_impact_multiplier >= 2.0 ? 'text-red-500' : ex.zns_impact_multiplier >= 1.8 ? 'text-amber-500' : 'text-emerald-500'}`}>
+                        ×{ex.zns_impact_multiplier}
                       </span>
                     </div>
                   </div>
 
                   <div className="text-[10.5px] text-zinc-400 leading-relaxed pt-2 border-t border-white/5 space-y-2">
-                    <div><span className="text-zinc-500 font-bold uppercase text-[9px] mr-1">Zielgelenke:</span> {ex.targetJoints}</div>
-                    <div><span className="text-zinc-500 font-bold uppercase text-[9px] mr-1">Muskeln:</span> {ex.muscles.join(', ')}</div>
-                    <div><span className="text-zinc-500 font-bold uppercase text-[9px] mr-1">Beschreibung:</span> {ex.description}</div>
+                    <div><span className="text-zinc-500 font-bold uppercase text-[9px] mr-1">Gelenkwinkel:</span> {Object.entries(ex.markers.jointAngles).map(([joint, angle]) => `${joint} ${angle}°`).join(', ')}</div>
+                    <div><span className="text-zinc-500 font-bold uppercase text-[9px] mr-1">Muskeln:</span> {ex.markers.muscleGroup} · {ex.markers.primaryMarkers.join(', ')}</div>
+                    <div><span className="text-zinc-500 font-bold uppercase text-[9px] mr-1">Intensität:</span> {ex.science.optimal_intensity}{ex.science.ssc_target_volume ? ` · Ziel-Volumen: ${ex.science.ssc_target_volume}` : ex.science.push_pull_ratio ? ` · Push/Pull: ${ex.science.push_pull_ratio}` : ''}</div>
                     <div className="bg-black/40 p-3 rounded-2xl border border-white/5 space-y-1">
-                      <span className="text-[#f59e0b] font-black text-[9px] uppercase tracking-wide block">Ausführung Cues</span>
-                      {ex.cues.map((c, cIdx) => (
-                        <div key={cIdx} className="text-[9.5px] text-zinc-400 flex items-start gap-1">
-                          <span className="text-[#f59e0b] mt-0.5">•</span>
-                          <span>{c}</span>
-                        </div>
-                      ))}
+                      <span className="text-[#f59e0b] font-black text-[9px] uppercase tracking-wide block">Ausführung Cue</span>
+                      <div className="text-[9.5px] text-zinc-400 flex items-start gap-1">
+                        <span className="text-[#f59e0b] mt-0.5">•</span>
+                        <span>{ex.science.cue}</span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -1343,19 +1286,19 @@ export default function App() {
               <div className="space-y-2 text-[10.5px] font-semibold text-zinc-400">
                 <div className="flex justify-between border-b border-white/5 pb-2">
                   <span>Planche 1RM:</span>
-                  <span className="text-white font-mono">Straddle (1s)</span>
+                  <span className="text-white font-mono">{PLANCHE_PROGRESSIONS[plancheProgIndex].name} ({PLANCHE_PROGRESSIONS[plancheProgIndex].ws[0]}-{PLANCHE_PROGRESSIONS[plancheProgIndex].ws[1]}s)</span>
                 </div>
                 <div className="flex justify-between border-b border-white/5 pb-2">
                   <span>Front Lever 1RM:</span>
-                  <span className="text-white font-mono">Half-Lay (5s)</span>
+                  <span className="text-white font-mono">{FL_PROGRESSIONS[flProgIndex].name} ({FL_PROGRESSIONS[flProgIndex].ws[0]}-{FL_PROGRESSIONS[flProgIndex].ws[1]}s)</span>
                 </div>
                 <div className="flex justify-between border-b border-white/5 pb-2">
                   <span>Weighted Dips:</span>
-                  <span className="text-white font-mono">+50kg @ 4x6</span>
+                  <span className="text-white font-mono">+{Math.round((parseInt(bodyweight) || profile?.weight || 75) * (lufLevel === 'ADVANCED' || lufLevel === 'ELITE' ? 0.55 : lufLevel === 'BEGINNER' ? 0.15 : 0.35))}kg @ 4x6</span>
                 </div>
                 <div className="flex justify-between pb-1">
                   <span>Weighted Pull-Ups:</span>
-                  <span className="text-white font-mono">+40kg @ 4x6</span>
+                  <span className="text-white font-mono">+{Math.round((parseInt(bodyweight) || profile?.weight || 75) * (lufLevel === 'ADVANCED' || lufLevel === 'ELITE' ? 0.45 : lufLevel === 'BEGINNER' ? 0.10 : 0.25))}kg @ 4x6</span>
                 </div>
               </div>
             </div>
