@@ -18,6 +18,31 @@ import {
 import { Onboarding } from './ui/onboarding/Onboarding';
 import type { UserProfile } from './services/ProfileManager';
 
+// --- Test-/Bypass-Modus (für freies Navigieren & Testen) ---
+// Aktiv per URL-Parameter ?test=1 / ?dev=1 / ?skip=1 oder über den
+// "Testmodus"-Button im Onboarding. Umgeht das Anamnesen-Formular,
+// damit du alle Ansichten frei durchklicken testen kannst.
+const isBypassMode = () => {
+  if (typeof window === 'undefined') return false;
+  const p = new URLSearchParams(window.location.search);
+  return p.has('test') || p.has('dev') || p.has('skip');
+};
+
+const makeTestProfile = (): UserProfile => ({
+  id: 'test-user',
+  name: 'Testathlet',
+  experienceLevel: 'INTERMEDIATE',
+  goal: 'SKILL_ACQUISITION',
+  currentNeuralCapacity: 100,
+  onboardingComplete: true,
+  preferredLanguage: 'DE',
+  injuryHistory: [],
+  weight: 75,
+  height: 180,
+  armSpan: 180,
+  torsoLength: 70,
+});
+
 // --- Types ---
 interface WorkoutSession {
   date: string;
@@ -140,7 +165,9 @@ export default function App() {
   // --- Profile State ---
   const [profile, setProfile] = React.useState<UserProfile | null>(() => {
     const raw = localStorage.getItem('atlas_user_profile');
-    return raw ? JSON.parse(raw) : null;
+    if (raw) return JSON.parse(raw);
+    if (isBypassMode()) return makeTestProfile();
+    return null;
   });
 
   // --- API Configuration & Local Storage ---
@@ -502,7 +529,7 @@ export default function App() {
   };
 
   if (!profile) {
-    return <Onboarding onComplete={(p) => setProfile(p)} />;
+    return <Onboarding onComplete={(p) => setProfile(p)} onSkip={() => setProfile(makeTestProfile())} />;
   }
 
   return (

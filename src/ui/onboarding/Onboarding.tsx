@@ -10,7 +10,7 @@ interface ChatMessage {
     actionType?: 'api_key' | 'biometrics' | 'injuries' | 'confirm';
 }
 
-export const Onboarding = ({ onComplete }: { onComplete: (profile: UserProfile) => void }) => {
+export const Onboarding = ({ onComplete, onSkip }: { onComplete: (profile: UserProfile) => void; onSkip?: () => void }) => {
     const [messages, setMessages] = useState<ChatMessage[]>([]);
     const [input, setInput] = useState('');
     const [loading, setLoading] = useState(false);
@@ -282,9 +282,19 @@ export const Onboarding = ({ onComplete }: { onComplete: (profile: UserProfile) 
                             <p className="text-[8px] text-zinc-500 font-bold uppercase tracking-wider mt-0.5">Interaktive Biomechanische Diagnostik</p>
                         </div>
                     </div>
-                    <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
-                        <Sparkles size={10} className="text-emerald-500" />
-                        <span className="text-[7.5px] font-black text-emerald-400 uppercase tracking-widest">Active Consultation</span>
+                    <div className="flex items-center gap-2">
+                        <button
+                            type="button"
+                            onClick={() => onSkip?.()}
+                            className="px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 text-amber-400 text-[8px] font-black uppercase tracking-widest transition-all"
+                            title="Anamnese überspringen und alle Ansichten freischalten"
+                        >
+                            Testmodus öffnen
+                        </button>
+                        <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+                            <Sparkles size={10} className="text-emerald-500" />
+                            <span className="text-[7.5px] font-black text-emerald-400 uppercase tracking-widest">Active Consultation</span>
+                        </div>
                     </div>
                 </div>
 
