@@ -89,6 +89,216 @@
                 "optimal_intensity": "85%",
                 "cue": "Drive up through the palms, finish with shoulders to ears."
             }
+        },
+        {
+            "id": "wall_walk_hs",
+            "name": "Wall Walk & Handstand Hold",
+            "type": "SKILL",
+            "default_sets": 4,
+            "default_reps_or_hold": "25s",
+            "zns_impact_multiplier": 1.5,
+            "markers": {
+                "muscleGroup": "Shoulders/Core",
+                "primaryMarkers": ["Overhead Lockout", "Hollow Body", "Wall Walk Control"],
+                "jointAngles": { "shoulder": 180, "hip": 0 }
+            },
+            "science": {
+                "ssc_target_volume": "60s",
+                "optimal_intensity": "70%",
+                "cue": "Schulter aktiv nach oben schieben, Bauch flach, langsam kontrolliert."
+            }
+        },
+        {
+            "id": "adv_tuck_planche",
+            "name": "Advanced Tuck Planche Hold",
+            "type": "ISOMETRIC",
+            "default_sets": 4,
+            "default_reps_or_hold": "5s",
+            "zns_impact_multiplier": 2.8,
+            "markers": {
+                "muscleGroup": "Shoulders/Chest/Core",
+                "primaryMarkers": ["Scapula Protraction", "PPT", "Straight Arm Lock", "Rounded Back"],
+                "jointAngles": { "shoulder": 45, "elbow": 180, "hip": 90 }
+            },
+            "science": {
+                "ssc_target_volume": "60s",
+                "optimal_intensity": "60-70%",
+                "cue": "Schultern weit vor den Händen, Scapula maximal protrahieren, Becken PPT."
+            }
+        },
+        {
+            "id": "half_lay_fl",
+            "name": "Half-Lay Front Lever Hold",
+            "type": "ISOMETRIC",
+            "default_sets": 4,
+            "default_reps_or_hold": "5s",
+            "zns_impact_multiplier": 2.5,
+            "markers": {
+                "muscleGroup": "Back/Core",
+                "primaryMarkers": ["Scapula Depression", "Retraction", "Open Hip", "Lat Engagement"],
+                "jointAngles": { "shoulder": 0, "hip": 180 }
+            },
+            "science": {
+                "ssc_target_volume": "60s",
+                "optimal_intensity": "60-70%",
+                "cue": "Depression & Retraktion der Scapula, Stange zum Po ziehen, Hüfte gestreckt."
+            }
+        },
+        {
+            "id": "weighted_dips",
+            "name": "Weighted Dips (Ringe)",
+            "type": "STRENGTH",
+            "default_sets": 4,
+            "default_reps_or_hold": "6",
+            "zns_impact_multiplier": 1.9,
+            "markers": {
+                "muscleGroup": "Chest/Triceps/Shoulders",
+                "primaryMarkers": ["Depth below 90°", "Rings Close to Body", "Scapula Depression", "3s Eccentric"],
+                "jointAngles": { "elbow": 90, "shoulder": 45 }
+            },
+            "science": {
+                "push_pull_ratio": "1:1",
+                "optimal_intensity": "75-80%",
+                "cue": "Ringe eng am Körper, 3s exzentrisch, Schultern am tiefsten Punkt pressen."
+            }
+        },
+        {
+            "id": "weighted_pullups",
+            "name": "Weighted Pull-Ups (Bar)",
+            "type": "STRENGTH",
+            "default_sets": 4,
+            "default_reps_or_hold": "6",
+            "zns_impact_multiplier": 1.8,
+            "markers": {
+                "muscleGroup": "Back/Biceps",
+                "primaryMarkers": ["Full ROM", "Dead Hang Start", "Chin over bar", "Explosive Pull"],
+                "jointAngles": { "elbow": 0, "shoulder": 180 }
+            },
+            "science": {
+                "push_pull_ratio": "1:1",
+                "optimal_intensity": "80-85%",
+                "cue": "Explosiv nach oben, Brust berührt Stange, keine LWS-Kompensation."
+            }
+        },
+        {
+            "id": "inv_row",
+            "name": "Horizontal Inverted Rows",
+            "type": "STRENGTH",
+            "default_sets": 4,
+            "default_reps_or_hold": "12",
+            "zns_impact_multiplier": 1.2,
+            "markers": {
+                "muscleGroup": "Back/Rhomboids",
+                "primaryMarkers": ["Scapula Retraction", "Elbows to Ribs", "Full ROM"],
+                "jointAngles": { "elbow": 0, "shoulder": 0 }
+            },
+            "science": {
+                "push_pull_ratio": "1:1",
+                "optimal_intensity": "RIR 2",
+                "cue": "Scapula retrahieren, Ellbogen zum Rumpf, tiefste Position kontrollieren."
+            }
+        },
+        {
+            "id": "pistol_squats",
+            "name": "Pistol Squats (einbeinig)",
+            "type": "STRENGTH",
+            "default_sets": 4,
+            "default_reps_or_hold": "6-8",
+            "zns_impact_multiplier": 1.6,
+            "markers": {
+                "muscleGroup": "Quads/Glutes/Hamstrings",
+                "primaryMarkers": ["Knee over Toe", "Upright Torso", "Free Leg Extended"],
+                "jointAngles": { "knee": 90, "hip": 90 }
+            },
+            "science": {
+                "optimal_intensity": "RPE 8",
+                "cue": "Knie aktiv über Fußspitze, Oberkörper aufrecht, freies Bein gestreckt."
+            }
+        },
+        {
+            "id": "nordic_curls",
+            "name": "Nordic Hamstring Curls (exzentrisch)",
+            "type": "STRENGTH",
+            "default_sets": 4,
+            "default_reps_or_hold": "5",
+            "zns_impact_multiplier": 2.0,
+            "markers": {
+                "muscleGroup": "Hamstrings/Glutes",
+                "primaryMarkers": ["Hip Extension Lock", "3-5s Eccentric", "Core Brace"],
+                "jointAngles": { "knee": 0, "hip": 0 }
+            },
+            "science": {
+                "optimal_intensity": "RPE 9",
+                "cue": "Hüfte komplett gestreckt halten, 3-5s exzentrisches Ablassen."
+            }
+        },
+        {
+            "id": "pike_pushup",
+            "name": "Pike Push-Ups (elevated)",
+            "type": "STRENGTH",
+            "default_sets": 4,
+            "default_reps_or_hold": "10-12",
+            "zns_impact_multiplier": 1.4,
+            "markers": {
+                "muscleGroup": "Shoulders/Triceps",
+                "primaryMarkers": ["Elbows Forward", "Head Below Hands", "Controlled Descent"],
+                "jointAngles": { "shoulder": 180, "elbow": 90 }
+            },
+            "science": {
+                "optimal_intensity": "RPE 8",
+                "cue": "Ellbogen nach vorne, Kopf tiefer als Hände, kontrolliert ablassen."
+            }
+        },
+        {
+            "id": "dragon_flag",
+            "name": "Dragon Flags (exzentrisch)",
+            "type": "SKILL",
+            "default_sets": 3,
+            "default_reps_or_hold": "8",
+            "zns_impact_multiplier": 2.1,
+            "markers": {
+                "muscleGroup": "Core/Abs",
+                "primaryMarkers": ["Hip Straight", "LWS Flat", "5s Eccentric"],
+                "jointAngles": { "hip": 0, "spine": 0 }
+            },
+            "science": {
+                "optimal_intensity": "RPE 9",
+                "cue": "Hüfte gestreckt, LWS flach, 5s exzentrisch ablassen."
+            }
+        },
+        {
+            "id": "hollow_body",
+            "name": "Hollow Body Hold",
+            "type": "SKILL",
+            "default_sets": 3,
+            "default_reps_or_hold": "45s",
+            "zns_impact_multiplier": 0.8,
+            "markers": {
+                "muscleGroup": "Core/Transversus",
+                "primaryMarkers": ["LWS Flat on Floor", "Arms Overhead", "Legs Extended"],
+                "jointAngles": { "hip": 0, "spine": 0 }
+            },
+            "science": {
+                "optimal_intensity": "RPE 7",
+                "cue": "LWS flach auf Boden, Arme über Kopf, Beine gestreckt."
+            }
+        },
+        {
+            "id": "side_plank",
+            "name": "Side Planks (Anti-Lateral Flexion)",
+            "type": "SKILL",
+            "default_sets": 3,
+            "default_reps_or_hold": "45s",
+            "zns_impact_multiplier": 0.5,
+            "markers": {
+                "muscleGroup": "Obliques/QL",
+                "primaryMarkers": ["Hip High", "Straight Line", "Stable Breathing"],
+                "jointAngles": { "spine": 0 }
+            },
+            "science": {
+                "optimal_intensity": "RPE 7",
+                "cue": "Hüfte hoch, gerade Linie, Atmung stabil."
+            }
         }
     ]
 }

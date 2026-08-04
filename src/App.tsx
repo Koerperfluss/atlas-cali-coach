@@ -18,6 +18,9 @@ import {
 import { Onboarding } from './ui/onboarding/Onboarding';
 import type { UserProfile } from './services/ProfileManager';
 import exercisesData from './data/exercises.json';
+import { SessionManager, type ExerciseSet } from './core/SessionManager';
+import { ZNSManager } from './core/ZNSManager';
+import { LogbookService } from './services/LogbookService';
 
 // --- Test-/Bypass-Modus (für freies Navigieren & Testen) ---
 // Aktiv per URL-Parameter ?test=1 / ?dev=1 / ?skip=1 oder über den
@@ -75,7 +78,7 @@ interface Exercise {
 }
 
 // --- Exercise Database (loaded from exercises.json) ---
-const EXERCISE_DATABASE: Exercise[] = exercisesData.exercises as Exercise[];
+const EXERCISE_DATABASE: Exercise[] = exercisesData.exercises as unknown as Exercise[];
 
 export default function App() {
   // --- UI Layer Shell (4 Tabs) ---
@@ -95,17 +98,28 @@ export default function App() {
   });
   
   const [history, setHistory] = React.useState<WorkoutSession[]>(() => {
+    // Load from LogbookService domain engine
+    const sessions = LogbookService.loadSessions();
+    if (sessions.length > 0) {
+      return sessions.map(s => {
+        const date = new Date(s.timestamp).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+        const maxImpact = s.logs.length > 0 ? Math.max(...s.logs.map(l => l.znsImpact)) : 0;
+        return {
+          date,
+          pain: Math.min(maxImpact, 10),
+          ql: 0,
+          glute: 0,
+          fear: 0,
+          workout: Object.keys(s.exerciseStats)[0] || 'session'
+        } as WorkoutSession;
+      });
+    }
+    // Fallback: legacy localStorage
     const raw = localStorage.getItem('sascha_rehab_history');
     if (raw) {
       try { return JSON.parse(raw); } catch { return []; }
     }
-    // Baseline historical telemetry
-    return [
-      { date: '22.06', pain: 3, ql: 4, glute: 5, fear: 2, workout: 'tag1' },
-      { date: '25.06', pain: 2, ql: 3, glute: 7, fear: 1, workout: 'tag2' },
-      { date: '28.06', pain: 2, ql: 2, glute: 8, fear: 1, workout: 'tag3' },
-      { date: '01.07', pain: 1, ql: 1, glute: 9, fear: 0, workout: 'tag1' }
-    ];
+    return [];
   });
 
   React.useEffect(() => {
@@ -143,9 +157,14 @@ export default function App() {
   
   // Real-Time Set input logger
   const [loggedSets, setLoggedSets] = React.useState<Record<string, { repsOrTut: string; weight: string; pain: string; rpe: string }>>({});
+
+  // Domain engine instances & set-tracking
+  const sessionManager = SessionManager.getInstance();
+  const loggedSetKeys = React.useRef<Set<string>>(new Set());
+  const sessionStartedRef = React.useRef(false);
   
-  // ZNS Fatigue Metrics & Kill-Switch
-  const [znsFatigue, setZnsFatigue] = React.useState(25); // percentage (0-100)
+  // ZNS Fatigue Metrics & Kill-Switch (derived from ZNSManager: 100 = fresh → 0 = exhausted)
+  const [znsFatigue, setZnsFatigue] = React.useState(() => 100 - ZNSManager.getCurrentScore());
   const [killSwitchTriggered, setKillSwitchTriggered] = React.useState(false);
   const [stopAlertText, setStopAlertText] = React.useState('');
 
@@ -163,13 +182,22 @@ export default function App() {
     return () => clearInterval(interval);
   }, [sessionActive, killSwitchTriggered]);
 
+  // Sync React state with SessionManager domain engine
+  React.useEffect(() => {
+    const unsubscribe = sessionManager.subscribe((state) => {
+      setKillSwitchTriggered(state.isLocked);
+      setZnsFatigue(100 - ZNSManager.getCurrentScore());
+    });
+    return unsubscribe;
+  }, []);
+
   const formatTime = (sec: number) => {
     const m = Math.floor(sec / 60);
     const s = sec % 60;
     return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
   };
 
-  // --- Real-time fatigue calculation when sets are logged ---
+  // --- Real-time set logging via SessionManager domain engine ---
   const handleSetLogChange = (exerciseId: string, setIdx: number, field: 'repsOrTut' | 'weight' | 'pain' | 'rpe', value: string) => {
     const key = `${exerciseId}-s${setIdx}`;
     const updated = {
@@ -181,40 +209,44 @@ export default function App() {
     };
     setLoggedSets(updated);
 
-    // Calculate ZNS Fatigue and check for Kill-Switch
-    // If pain is high (>=8) on any active set, or total accumulated fatigue crosses 85%, trigger Stop-Alert
-    let highestPain = 0;
-    let accumulatedFatigue = 25; // baseline
+    // Process through SessionManager domain engine when reps are entered
+    const setData = updated[key];
+    const repsOrTutNum = parseInt(setData.repsOrTut) || 0;
 
-    Object.entries(updated).forEach(([setKey, setVal]) => {
-      // Avoid unused variable warnings
-      if (setKey) {
-        const painVal = parseInt(setVal.pain) || 0;
-        const rpeVal = parseInt(setVal.rpe) || 7;
-        if (painVal > highestPain) highestPain = painVal;
+    // Only log a set once — when reps are first entered
+    if (!loggedSetKeys.current.has(key) && repsOrTutNum > 0) {
+      loggedSetKeys.current.add(key);
 
-        // Incremental fatigue formula
-        accumulatedFatigue += (rpeVal - 6) * 6 + painVal * 8;
+      const exercise = EXERCISE_DATABASE.find(e => e.id === exerciseId);
+      const exerciseType = exercise?.type || 'STRENGTH';
+
+      const exerciseSet: ExerciseSet = {
+        id: key,
+        exerciseId,
+        reps: repsOrTutNum,
+        weight: parseFloat(setData.weight) || 0,
+        tut: repsOrTutNum,
+        intensity: parseInt(setData.rpe) || 7,
+        painLevel: parseInt(setData.pain) || 0,
+      };
+
+      const result = sessionManager.logSet(exerciseSet, exerciseType);
+
+      // Sync stop alert from engine result (znsFatigue & killSwitch handled by subscription)
+      if (result.status === 'STOP') {
+        setStopAlertText(`🛑 NEURAL STOP-ALERT: ${result.message}`);
+      } else if (result.status === 'WARNING') {
+        setStopAlertText(`⚠️ ${result.message}`);
       }
-    });
-
-    if (accumulatedFatigue > 100) accumulatedFatigue = 100;
-    setZnsFatigue(accumulatedFatigue);
-
-    if (highestPain >= 8) {
-      setKillSwitchTriggered(true);
-      setStopAlertText(`🛑 NEURAL STOP-ALERT: Akuter Schmerzwert von ${highestPain}/10 detektiert! ZNS-Bremse riegelt das Training ab zur Vermeidung von strukturellen Schädigungen.`);
-    } else if (accumulatedFatigue >= 85) {
-      setKillSwitchTriggered(true);
-      setStopAlertText(`🛑 NEURAL STOP-ALERT: Systemische ZNS-Erschöpfung liegt bei ${accumulatedFatigue}%! Deine motorische Ansteuerung bricht ein. Training beendet.`);
     }
   };
 
   // --- Reset ZNS / Manual Bypass ---
   const resetZnsBremse = () => {
-    setKillSwitchTriggered(false);
-    setZnsFatigue(30);
+    sessionManager.initializeSession();
+    loggedSetKeys.current.clear();
     setLoggedSets({});
+    setStopAlertText('');
   };
 
   // --- Atem-Coach (3-Schritt-IAP) State ---
@@ -368,6 +400,13 @@ export default function App() {
 
   // --- Save Workout Log entry ---
   const saveWorkout = () => {
+    // End and persist session via domain engines
+    sessionManager.endSession();
+    LogbookService.saveSession(sessionManager.getSessionStats());
+    sessionManager.initializeSession();
+    loggedSetKeys.current.clear();
+    sessionStartedRef.current = false;
+
     const newSession: WorkoutSession = {
       date: new Date().toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }),
       pain: statusPain,
@@ -380,6 +419,7 @@ export default function App() {
     setLoggedSets({});
     setElapsedSeconds(0);
     setSessionActive(false);
+    setStopAlertText('');
     alert("Trainingseinheit erfolgreich archiviert und ZNS kalibriert!");
   };
 
@@ -402,10 +442,23 @@ export default function App() {
       return Math.round(bw * factor);
     };
 
-    // Hilfsfunktion: Holle Cues aus Datenbank
+    // Hilfsfunktion: Hole Cues aus Datenbank
     const cues = (id: string) => {
       const ex = findEx(id);
-      return ex ? ex.cues : [];
+      return ex ? [ex.science.cue] : [];
+    };
+
+    // Hilfsfunktion: Hole Muskeln aus Datenbank
+    const exMuscles = (id: string): string[] => {
+      const ex = findEx(id);
+      return ex ? [ex.markers.muscleGroup, ...ex.markers.primaryMarkers] : [];
+    };
+
+    // Hilfsfunktion: Hole ZNS-Faktor aus Datenbank
+    const exZns = (id: string, fallback: string): string => {
+      const ex = findEx(id);
+      if (!ex) return fallback;
+      return ex.zns_impact_multiplier >= 2.0 ? "Hoch" : ex.zns_impact_multiplier >= 1.8 ? "Mittel" : "Gering";
     };
 
     // Hilfsfunktion: Hole Name aus Datenbank
@@ -415,15 +468,15 @@ export default function App() {
       const dipWeight = calcWeight('dip');
       const plancheProg = PLANCHE_PROGRESSIONS[plancheProgIndex];
       return [
-        { id: "wall-walk-hs", name: exName("wall-walk-hs", "Wall Walks & Handstand Hold"), target: "4 Sätze × 25s Hold | RPE 7.5", sets: 4, muscles: findEx("wall-walk-hs")?.muscles || [], znsFactor: findEx("wall-walk-hs")?.znsFactor || "Mittel", cues: cues("wall-walk-hs") },
-        { id: "adv-planche", name: `${exName("adv-tuck-planche", "Advanced Tuck Planche Hold")} (${plancheProg.name})`, target: `Set 1 (Top-Set) · Ziel-TUT: ${plancheProg.ws[0]}-${plancheProg.ws[1]}s @ RPE 8`, sets: 4, muscles: findEx("adv-tuck-planche")?.muscles || [], znsFactor: findEx("adv-tuck-planche")?.znsFactor || "Hoch", cues: cues("adv-tuck-planche") },
-        { id: "weighted-dips", name: exName("weighted-dips", "Weighted Dips (Ringe)"), target: `4 Sätze × 6 Reps +${dipWeight}kg @ RPE 8`, sets: 4, muscles: findEx("weighted-dips")?.muscles || [], znsFactor: findEx("weighted-dips")?.znsFactor || "Hoch", cues: cues("weighted-dips") },
+        { id: "wall-walk-hs", name: exName("wall-walk-hs", "Wall Walks & Handstand Hold"), target: "4 Sätze × 25s Hold | RPE 7.5", sets: 4, muscles: exMuscles("wall-walk-hs"), znsFactor: exZns("wall-walk-hs", "Mittel"), cues: cues("wall-walk-hs") },
+        { id: "adv-planche", name: `${exName("adv-tuck-planche", "Advanced Tuck Planche Hold")} (${plancheProg.name})`, target: `Set 1 (Top-Set) · Ziel-TUT: ${plancheProg.ws[0]}-${plancheProg.ws[1]}s @ RPE 8`, sets: 4, muscles: exMuscles("adv-tuck-planche"), znsFactor: exZns("adv-tuck-planche", "Hoch"), cues: cues("adv-tuck-planche") },
+        { id: "weighted-dips", name: exName("weighted-dips", "Weighted Dips (Ringe)"), target: `4 Sätze × 6 Reps +${dipWeight}kg @ RPE 8`, sets: 4, muscles: exMuscles("weighted-dips"), znsFactor: exZns("weighted-dips", "Hoch"), cues: cues("weighted-dips") },
         { id: "horizontal-rows", name: "Horizontal Inverted Rows", target: "4 Sätze × 12 Reps @ RIR 2", sets: 4, muscles: ["Latissimus", "Rhomboids", "Rear Delt"], znsFactor: "Mittel", cues: ["Scapula retrahieren", "Ellbogen zum Rumpf", "Tiefste Position kontrollieren"] }
       ];
     } else if (selectedDay === 'tag2') {
       return [
-        { id: "pistol-squats", name: exName("pistol-squats", "Pistol Squats (Körpergewicht)"), target: "4 Sätze × 6-8 Reps je Seite @ RPE 8", sets: 4, muscles: findEx("pistol-squats")?.muscles || [], znsFactor: findEx("pistol-squats")?.znsFactor || "Mittel", cues: cues("pistol-squats") },
-        { id: "nordic-curls", name: exName("nordic-curls", "Nordic Hamstring Curls"), target: "4 Sätze × 5 Reps @ RPE 9", sets: 4, muscles: findEx("nordic-curls")?.muscles || [], znsFactor: findEx("nordic-curls")?.znsFactor || "Hoch", cues: cues("nordic-curls") },
+        { id: "pistol-squats", name: exName("pistol-squats", "Pistol Squats (Körpergewicht)"), target: "4 Sätze × 6-8 Reps je Seite @ RPE 8", sets: 4, muscles: exMuscles("pistol-squats"), znsFactor: exZns("pistol-squats", "Mittel"), cues: cues("pistol-squats") },
+        { id: "nordic-curls", name: exName("nordic-curls", "Nordic Hamstring Curls"), target: "4 Sätze × 5 Reps @ RPE 9", sets: 4, muscles: exMuscles("nordic-curls"), znsFactor: exZns("nordic-curls", "Hoch"), cues: cues("nordic-curls") },
         { id: "dragon-flags", name: "Dragon Flags (exzentrisch)", target: "3 Sätze × 8 Reps (5s ablassen)", sets: 3, muscles: ["Rectus Abdominis", "Obliques"], znsFactor: "Hoch", cues: ["Hüfte gestreckt", "LWS flach", "5s exzentrisch"] },
         { id: "side-planks", name: "Side Planks (Anti-Lateral Flexion)", target: "3 Sätze × 45s je Seite", sets: 3, muscles: ["Obliques", "QL"], znsFactor: "Gering", cues: ["Hüfte hoch", "Gerade Linie", "Atmung stabil"] }
       ];
@@ -431,8 +484,8 @@ export default function App() {
       const pullupWeight = calcWeight('pullup');
       const flProg = FL_PROGRESSIONS[flProgIndex];
       return [
-        { id: "half-lay-fl", name: `${exName("half-lay-fl", "Half-Lay Front Lever Hold")} (${flProg.name})`, target: `Set 1 (Top-Set) · Ziel-TUT: ${flProg.ws[0]}-${flProg.ws[1]}s @ RPE 8`, sets: 4, muscles: findEx("half-lay-fl")?.muscles || [], znsFactor: findEx("half-lay-fl")?.znsFactor || "Hoch", cues: cues("half-lay-fl") },
-        { id: "weighted-pullups", name: exName("weighted-pullups", "Weighted Pull-Ups (Bar)"), target: `4 Sätze × 6 Reps +${pullupWeight}kg @ RPE 8`, sets: 4, muscles: findEx("weighted-pullups")?.muscles || [], znsFactor: findEx("weighted-pullups")?.znsFactor || "Hoch", cues: cues("weighted-pullups") },
+        { id: "half-lay-fl", name: `${exName("half-lay-fl", "Half-Lay Front Lever Hold")} (${flProg.name})`, target: `Set 1 (Top-Set) · Ziel-TUT: ${flProg.ws[0]}-${flProg.ws[1]}s @ RPE 8`, sets: 4, muscles: exMuscles("half-lay-fl"), znsFactor: exZns("half-lay-fl", "Hoch"), cues: cues("half-lay-fl") },
+        { id: "weighted-pullups", name: exName("weighted-pullups", "Weighted Pull-Ups (Bar)"), target: `4 Sätze × 6 Reps +${pullupWeight}kg @ RPE 8`, sets: 4, muscles: exMuscles("weighted-pullups"), znsFactor: exZns("weighted-pullups", "Hoch"), cues: cues("weighted-pullups") },
         { id: "pike-pushups", name: "Pike Push-Ups (elevated)", target: "4 Sätze × 10-12 Reps @ RPE 8", sets: 4, muscles: ["Deltagruppe", "Triceps"], znsFactor: "Mittel", cues: ["Ellbogen nach vorne", "Kopf tiefer als Hände", "Kontrolliert ablassen"] },
         { id: "hollow-body", name: "Hollow Body Hold", target: "3 Sätze × 45s @ RPE 7", sets: 3, muscles: ["Rectus Abdominis", "Transversus"], znsFactor: "Gering", cues: ["LWS flach auf Boden", "Arme über Kopf", "Beine gestreckt"] }
       ];
@@ -789,7 +842,15 @@ export default function App() {
                 </span>
               </div>
               <button 
-                onClick={() => setSessionActive(!sessionActive)}
+                onClick={() => {
+                  if (!sessionActive && !sessionStartedRef.current) {
+                    sessionManager.initializeSession();
+                    loggedSetKeys.current.clear();
+                    setStopAlertText('');
+                    sessionStartedRef.current = true;
+                  }
+                  setSessionActive(!sessionActive);
+                }}
                 className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all ${
                   sessionActive 
                     ? 'bg-rose-500/25 border border-rose-500/30 text-rose-400' 
